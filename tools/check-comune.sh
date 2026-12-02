@@ -1,0 +1,16 @@
+#!/bin/sh
+# Controlla che i file comuni di questo sito siano identici a quelli di fiatone-comune.
+# Usato dal workflow di pubblicazione: se fallisce, esegui `sh tools/sync-comune.sh`, controlla e ripubblica.
+set -eu
+RAW="https://raw.githubusercontent.com/danittm/fiatone-comune/main"
+bad=0
+for pair in common.css:public/common.css REGOLE_COMUNI.md:REGOLE_COMUNI.md; do
+  from="${pair%%:*}"; to="${pair#*:}"
+  if ! curl -fsSL "$RAW/$from" | cmp -s - "$to"; then
+    echo "::error::$to non è allineato a fiatone-comune/$from. Esegui: sh tools/sync-comune.sh"
+    bad=1
+  fi
+done
+if ! grep -rq 'common.css?v=' public; then echo "::error::nessuna pagina carica common.css"; bad=1; fi
+[ "$bad" = 0 ] && echo "File comuni allineati a fiatone-comune."
+exit "$bad"

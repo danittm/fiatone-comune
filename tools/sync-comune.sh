@@ -1,0 +1,20 @@
+#!/bin/sh
+# Copia i file comuni di fiatone-comune in questo sito (Lito o Traccia) e aggiorna il ?v= di common.css.
+# Uso, dalla radice del repository del sito:
+#   sh tools/sync-comune.sh            # scarica da GitHub (repository pubblico)
+#   sh tools/sync-comune.sh ../fiatone-comune   # usa una copia locale del repository comune
+set -eu
+SRC="${1:-}"
+RAW="https://raw.githubusercontent.com/danittm/fiatone-comune/main"
+FILES="common.css:public/common.css REGOLE_COMUNI.md:REGOLE_COMUNI.md tools/sync-comune.sh:tools/sync-comune.sh tools/check-comune.sh:tools/check-comune.sh"
+for pair in $FILES; do
+  from="${pair%%:*}"; to="${pair#*:}"
+  mkdir -p "$(dirname "$to")"
+  if [ -n "$SRC" ]; then cp "$SRC/$from" "$to.tmp"; else curl -fsSL "$RAW/$from" -o "$to.tmp"; fi
+  mv "$to.tmp" "$to"
+done
+if command -v sha1sum >/dev/null; then V=$(sha1sum public/common.css | cut -c1-8); else V=$(shasum public/common.css | cut -c1-8); fi
+for f in $(grep -rl 'common.css?v=' public --include=*.html --include=*.php 2>/dev/null); do
+  sed -i.bak "s/common\.css?v=[A-Za-z0-9.]*/common.css?v=$V/g" "$f" && rm -f "$f.bak"
+done
+echo "File comuni aggiornati (common.css v=$V). Controlla, poi commit e push."
