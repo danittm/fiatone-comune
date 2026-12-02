@@ -4,13 +4,17 @@
 set -eu
 RAW="https://raw.githubusercontent.com/danittm/fiatone-comune/main"
 bad=0
-for pair in common.css:public/common.css REGOLE_COMUNI.md:REGOLE_COMUNI.md; do
+CSS=yes
+[ -f comune.conf ] && grep -q '^CSS=no' comune.conf && CSS=no
+PAIRS="REGOLE_COMUNI.md:REGOLE_COMUNI.md"
+[ "$CSS" = yes ] && PAIRS="common.css:public/common.css $PAIRS"
+for pair in $PAIRS; do
   from="${pair%%:*}"; to="${pair#*:}"
   if ! curl -fsSL -H "Cache-Control: no-cache" "$RAW/$from?t=$(date +%s)" | cmp -s - "$to"; then
     echo "::error::$to non è allineato a fiatone-comune/$from. Esegui: sh tools/sync-comune.sh"
     bad=1
   fi
 done
-if ! grep -rq 'common.css?v=' public; then echo "::error::nessuna pagina carica common.css"; bad=1; fi
+if [ "$CSS" = yes ] && ! grep -rq 'common.css?v=' public; then echo "::error::nessuna pagina carica common.css"; bad=1; fi
 [ "$bad" = 0 ] && echo "File comuni allineati a fiatone-comune."
 exit "$bad"

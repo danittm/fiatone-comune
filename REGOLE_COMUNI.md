@@ -1,9 +1,11 @@
-# Regole comuni di Lito e Traccia
+# Regole comuni di Lito, Traccia e del sito Fiatone
 
-Fonte unica di ciò che Lito (`danittm/lito`, https://fiatone.it/lito/) e Traccia
-(`danittm/traccia`, https://fiatone.it/traccia/) devono avere uguale.
+Fonte unica di ciò che Lito (`danittm/lito`, https://fiatone.it/lito/), Traccia
+(`danittm/traccia`, https://fiatone.it/traccia/) e il sito principale Fiatone
+(`danittm/fiatone`, https://fiatone.it/) devono avere uguale. Le sezioni 1-4 riguardano i due prodotti;
+la procedura di lavoro, la pubblicazione (5) e "Dove si lavora" (6) valgono per tutti e tre; il sito principale ha la sezione 7.
 Repository: https://github.com/danittm/fiatone-comune (pubblico: niente segreti, niente dati dei clienti).
-Questo file viene copiato identico nei due siti da `tools/sync-comune.sh`: modificalo solo qui.
+Questo file viene copiato identico nei tre siti da `tools/sync-comune.sh`: modificalo solo qui.
 
 ## Regola d'oro
 
@@ -12,11 +14,12 @@ nella stessa sessione. Se non si può (permessi, tempo), scrivilo tra i prossimi
 
 Ordine di lavoro:
 1. modifica qui (`common.css` o questo file) → commit e push su `fiatone-comune`;
-2. in Lito e in Traccia: `git pull`, `sh tools/sync-comune.sh`, test, commit e push;
+2. in Lito, Traccia e Fiatone: `git pull`, `sh tools/sync-comune.sh`, test, commit e push;
 3. per ciò che non è un file comune (testi, logiche, codice PHP/JS simile): applica la modifica a mano in entrambi.
 
 Chi lavora con Claude non deve fare nulla a mano: **Claude fa commit, push e sincronizzazione** in tutti e tre
-i repository (comune, Lito, Traccia) nella stessa sessione, e verifica i siti online.
+i repository (comune, Lito, Traccia, Fiatone) nella stessa sessione, e verifica i siti online. Se la sessione non può
+scrivere in un repository, ci pensa la rete di sicurezza qui sotto entro 15 minuti: verificalo comunque.
 
 Rete di sicurezza automatica, in ciascun sito:
 - workflow **"Sincronizza fiatone-comune"** (ogni 15 minuti e su richiesta): se i file comuni sono cambiati li copia,
@@ -28,7 +31,7 @@ Rete di sicurezza automatica, in ciascun sito:
 
 | File nel comune | Copia nei siti | Contenuto |
 |---|---|---|
-| `common.css` | `public/common.css` | token (colori, font, raggi), topbar e marchio, hero, eyebrow, pulsanti, sezioni, card "come funziona", configuratore (pannello, passi, riepilogo prezzi), consensi, avvisi Sandbox, pagamento, recensioni, FAQ, pagine legali, pagina ordine, footer scuro, banner di Natale |
+| `common.css` | `public/common.css` (non nel sito principale, che ha `CSS=no` in `comune.conf`) | token (colori, font, raggi), topbar e marchio, hero, eyebrow, pulsanti, sezioni, card "come funziona", configuratore (pannello, passi, riepilogo prezzi), consensi, avvisi Sandbox, pagamento, recensioni, FAQ, pagine legali, pagina ordine, footer scuro, banner di Natale |
 | `REGOLE_COMUNI.md` | `REGOLE_COMUNI.md` | queste regole |
 | `tools/sync-comune.sh`, `tools/check-comune.sh` | stessi percorsi | sincronizzazione e controllo |
 | `sync-comune.yml` | `.github/workflows/sync-comune.yml` | sincronizzazione automatica (copiato a mano: i workflow non si aggiornano da soli) |
@@ -77,19 +80,35 @@ va spostata in `common.css`.
 
 ## 5. Pubblicazione (uguale)
 
+- Struttura: i file pubblicati stanno in `public/`; tutto il resto (istruzioni, stato, strumenti, test) resta solo su GitHub.
 - Workflow: test → controllo file comuni → SFTP su Register.it (porta 2222, ProFTPD mod_sftp), chiave del server fissata:
   `ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGj4nl1VyTFwbKGtoG5c1dA0i45E0Rz0YsdTiHhObHlXEtlyyD4d68DNMcNFE7W/Krao8zeqRKIeq6vac2OeFus=`
   (SHA256:IEGR6eSSbYY353PGFZtbDaJTKDnIe0tQxA3jABv47xg). Se cambia, il deploy si ferma: verificarla prima di aggiornarla.
 - Script esterni (CDN) sempre con `integrity` (SRI) e `crossorigin`.
 - Ogni push su `main` pubblica: prima i test, poi commit, push e verifica del sito.
+- Stesso server e utente per i tre siti: `fiaton.ftp.tb-hosting.com`, `fiatoneit@fiatoneit`, secret `FTP_PASSWORD` in ciascun repository.
+  Cartelle: `/www/` (sito principale), `/www/lito/`, `/www/traccia/`; il workflow si ferma se la cartella non è quella del suo sito.
+- Il deploy non cancella dal server i file tolti dal repository e non tocca le cartelle degli altri siti.
 
 ## 6. Dove si lavora
 
-- Ogni sito ha le sue istruzioni (`CLAUDE.md`/`AGENTS.md`) e il suo file di stato (`STATO.md` per Traccia,
-  `STATO_PROGETTO.md` per Lito): lì vanno le decisioni sul singolo prodotto.
-- Le decisioni che valgono per entrambi vanno qui, con la data, e poi sincronizzate.
+- Ogni sito ha le sue istruzioni (`CLAUDE.md`/`AGENTS.md`) e il suo file di stato (`STATO.md` per Traccia e Fiatone,
+  `STATO_PROGETTO.md` per Lito): lì vanno le decisioni sul singolo sito.
+- A inizio lavoro: leggere il file di stato, `git pull --ff-only`, `sh tools/check-comune.sh`. A fine lavoro: aggiornare il file di stato
+  (Stato e Prossimi passi) e committarlo col codice.
+- Le decisioni che valgono per più siti vanno qui, con la data, e poi sincronizzate.
+
+## 7. Sito principale fiatone.it
+
+- Landing per gli organizzatori di gare (agenzia fotografica Fiatone) + `foto/` (reindirizzamento del QR alla galleria).
+  Grafica propria (stile Apple), non usa `common.css`.
+- Footer con link a Lito e Traccia facoltativo; marchio e colori: arancione `#FF5A1F`, nero `#0B0B0C`, chiaro `#F5F5F7`.
+- Tono verso gli organizzatori: italiano, "voi" rivolto all'associazione, parla l'agenzia ("noi"), emozionale/sportivo;
+  parole vietate: gratis, vendita, incassi, guadagno, anticipo (controllate dai test). Niente numeri né promesse non confermati.
 
 ## Registro delle decisioni comuni
 
 - 02/12/2026 — Creato `fiatone-comune`; Traccia allineata a Lito (grafica, testi, legale, checkout, Sandbox, deploy SFTP).
 - 02/12/2026 — Commit, push e sincronizzazione li fa Claude; nei siti sincronizzazione automatica ogni 15 minuti e alla pubblicazione.
+- 02/12/2026 — Il sito principale `danittm/fiatone` entra nel sistema comune: stessa procedura, `public/`, test, SFTP con chiave fissata,
+  `STATO.md`, sincronizzazione delle regole; niente `common.css` (`comune.conf` con `CSS=no`).
