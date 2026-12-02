@@ -28,10 +28,11 @@ Parole che indicano il progetto:
 
 ## Lavori aperti (sintesi, dettagli nei file di stato)
 
-- **Fiatone**: verificare la prima pubblicazione SFTP; applicare i nuovi testi della landing; foto vere delle gare podistiche.
+- **Fiatone**: foto vere delle gare podistiche; togliere i vecchi secret FTP; pulizia del CSS non usato.
 - **Lito**: bloccanti prima delle vendite (test Sandbox completi, schedulazione della manutenzione ordini, alimentazione del kit LED,
   conformità, testi legali, termini MakerWorld). Il live non va attivato finché non sono chiusi.
 - **Traccia**: prove di stampa; recensione e controlli dall'ordine di prova TR-261202-PTM; punti di sicurezza aperti; poi PayPal Live.
+- **Tutti e tre**: header di sicurezza (HSTS, X-Frame-Options, X-Content-Type-Options, CSP) mancanti su fiatone.it, Lito e Traccia.
 - **Comune**: nessun lavoro aperto.
 
 ## Controllo di coerenza (a ogni cambiamento)
@@ -49,6 +50,9 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 
+- 02/12/2026 — **Audit regia**: Mac e GitHub allineati; `sync-comune.yml` nuovo (`git add -A`) in Lito e Traccia;
+  spedizione di Traccia uniformata a Lito (9,90 €); `.gitignore` nel comune; tolti dal Mac `Fiatone-ssl/` (non usata)
+  e `lito/Claude outputs/`. (comune, Lito, Traccia)
 - 02/12/2026 — **Cartelle**: `~/lito-private` (dati locali di Lito) spostata in `~/Fiatone/lito-private`, accanto a
   `traccia-private/`; esclusa dal `.gitignore` di Fiatone. (Fiatone `eebd2b5`, comune)
 - 02/12/2026 — **Cartelle**: Lito spostato da `~/Litofanie` a `~/Fiatone/lito`, come Traccia (repository e remoto
