@@ -10,7 +10,7 @@ FILES="common.css:public/common.css REGOLE_COMUNI.md:REGOLE_COMUNI.md tools/sync
 for pair in $FILES; do
   from="${pair%%:*}"; to="${pair#*:}"
   mkdir -p "$(dirname "$to")"
-  if [ -n "$SRC" ]; then cp "$SRC/$from" "$to.tmp"; else curl -fsSL "$RAW/$from" -o "$to.tmp"; fi
+  if [ -n "$SRC" ]; then cp "$SRC/$from" "$to.tmp"; else curl -fsSL -H "Cache-Control: no-cache" "$RAW/$from?t=$(date +%s)" -o "$to.tmp"; fi
   mv "$to.tmp" "$to"
 done
 if command -v sha1sum >/dev/null; then V=$(sha1sum public/common.css | cut -c1-8); else V=$(shasum public/common.css | cut -c1-8); fi

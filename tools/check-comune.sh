@@ -6,7 +6,7 @@ RAW="https://raw.githubusercontent.com/danittm/fiatone-comune/main"
 bad=0
 for pair in common.css:public/common.css REGOLE_COMUNI.md:REGOLE_COMUNI.md; do
   from="${pair%%:*}"; to="${pair#*:}"
-  if ! curl -fsSL "$RAW/$from" | cmp -s - "$to"; then
+  if ! curl -fsSL -H "Cache-Control: no-cache" "$RAW/$from?t=$(date +%s)" | cmp -s - "$to"; then
     echo "::error::$to non è allineato a fiatone-comune/$from. Esegui: sh tools/sync-comune.sh"
     bad=1
   fi
