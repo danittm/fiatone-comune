@@ -1,4 +1,4 @@
-/* fiatone-comune · common.css (v1)
+/* fiatone-comune · common.css (v2)
    Grafica di base condivisa da Lito e Traccia (token, componenti, pagine legali, ordine, footer).
    FONTE UNICA: https://github.com/danittm/fiatone-comune — non modificare la copia nei siti:
    cambia il file nel repository comune, poi esegui tools/sync-comune.sh in Lito e in Traccia. */
@@ -69,35 +69,37 @@ h3 { font-size: 21px; line-height: 1.25; letter-spacing: -.025em; }
   background: color-mix(in srgb, var(--white) 90%, transparent);
   backdrop-filter: saturate(180%) blur(18px);
 }
+/* Marchio: icona (img/<sito>-icona.svg) + nome in Archivo Black, come il logo Fiatone.
+   Font OFL in sottoinsieme: public/fonts/archivo-black-logo.woff2 e archivo-500-logo.woff2 (vedi REGOLE_COMUNI.md, sez. 8). */
+@font-face { font-family: "Archivo Black"; src: url("fonts/archivo-black-logo.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Archivo Logo"; src: url("fonts/archivo-500-logo.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   color: var(--ink);
   text-decoration: none;
+  font-family: "Archivo Black", var(--display);
   font-size: 20px;
-  font-weight: 720;
+  font-weight: 400;
   line-height: 1.05;
-  letter-spacing: -.04em;
+  letter-spacing: -.01em;
 }
 .brand-mark {
   width: 40px;
   height: 40px;
-  display: grid;
+  display: block;
   flex: none;
-  place-items: center;
-  border-radius: 13px;
-  color: #fff;
-  background: var(--accent);
-  font: 700 24px/1 var(--display);
 }
+.brand-mark img { display: block; width: 100%; height: 100%; }
 .brand small {
   display: block;
   margin-top: 4px;
   color: var(--muted);
+  font-family: "Archivo Logo", var(--body);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: .04em;
+  letter-spacing: 0;
 }
 .topbar nav { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 34px); }
 .topbar nav a {

@@ -42,7 +42,7 @@ va spostata in `common.css`.
 
 ## 2. Aspetto e comunicazione (da tenere uguali a mano)
 
-- Marchio: quadrato arancione arrotondato + nome in minuscolo + "by fiatone.it" (Lito "l.", Traccia linea del profilo).
+- Marchio: icona + nome in Archivo Black + "by fiatone.it" (Lito "Lito", Traccia "traccia"): regole complete nella sezione 8.
 - Struttura della home: topbar (Come funziona, prodotto, Domande, pulsante "Crea il tuo/la tua") → hero (eyebrow,
   titolo su due righe con punto finale, testo, prezzo "+ spedizione in Italia", pulsante scuro + pulsante contorno,
   nota modalità pagamento, timbro "STAMPATO/A IN 3D ✳") → banner di Natale → Come funziona (3 card 01-02-03) →
@@ -106,9 +106,37 @@ va spostata in `common.css`.
 - Tono verso gli organizzatori: italiano, "voi" rivolto all'associazione, parla l'agenzia ("noi"), emozionale/sportivo;
   parole vietate: gratis, vendita, incassi, guadagno, anticipo (controllate dai test). Niente numeri né promesse non confermati.
 
+## 8. Marchio comune (Fiatone, Lito, Traccia)
+
+Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia sono prodotti "by fiatone.it".
+- Carattere: **Archivo Black** (font OFL) per nomi e iniziali; Archivo 500 per "by fiatone.it".
+- Colori: arancione `#FF5A1F` (solo per i simboli del logo), nero `#0B0B0C`, grigio `#5F6670` per "by fiatone.it"
+  (`#A9AFB8` su fondo scuro). L'arancione più scuro dei siti (`--accent` in `common.css`) resta per pulsanti e testi:
+  serve al contrasto, non fa parte del logo.
+- Logotipo: nome + simbolo arancione a destra, come "fiatone" + tre linee. Fiatone "fiatone" (minuscolo), Lito "Lito",
+  Traccia "traccia". Sotto, "by fiatone.it" (non nel logo Fiatone).
+- Icona: quadrato nero con angoli arrotondati (raggio 22%), iniziale bianca in Archivo Black + simbolo arancione a destra.
+  Simboli: Fiatone tre linee di velocità; Traccia linea altimetrica; Lito mosaico di luce 3×3 (quadratini a intensità diverse).
+  Lito usa la "L" maiuscola, un po' più piccola delle altre iniziali perché è larga.
+- File: `logo/` di ciascun repository (logotipo colore/bianco/nero in SVG, PNG e PDF, simbolo, icona 512, avatar social 1080).
+  Lito e Traccia si rigenerano con `logo/genera_loghi.py`. In Traccia `logo/` resta solo sul Mac (escluso da git in locale).
+- Nei siti: `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `img/<sito>-icona.svg` nell'intestazione, font in `public/fonts/`.
+  Le regole CSS del marchio stanno in `common.css`. La lettera PDF di Traccia disegna il logotipo da codice (`api/_pdf.php`).
+- Un cambiamento al marchio di un sito si riflette negli altri due nella stessa sessione.
+
+## 9. Regia dei tre progetti
+
+- Le richieste dell'utente passano dalla **regia** (skill `regia-fiatone`), che riconosce il progetto (Fiatone, Lito, Traccia,
+  comune), lavora nel repository giusto con le sue istruzioni e controlla la coerenza con gli altri due.
+- Il quadro dei tre progetti, i lavori aperti e il registro dei cambiamenti trasversali stanno in `REGIA.md`, in questo repository
+  (non viene copiato nei siti). Va aggiornato a ogni cambiamento che tocca più di un progetto o che un altro progetto deve sapere.
+
 ## Registro delle decisioni comuni
 
 - 02/12/2026 — Creato `fiatone-comune`; Traccia allineata a Lito (grafica, testi, legale, checkout, Sandbox, deploy SFTP).
 - 02/12/2026 — Commit, push e sincronizzazione li fa Claude; nei siti sincronizzazione automatica ogni 15 minuti e alla pubblicazione.
 - 02/12/2026 — Il sito principale `danittm/fiatone` entra nel sistema comune: stessa procedura, `public/`, test, SFTP con chiave fissata,
   `STATO.md`, sincronizzazione delle regole; niente `common.css` (`comune.conf` con `CSS=no`).
+- 02/12/2026 — Marchio comune (sezione 8): Archivo Black, arancione `#FF5A1F`, icone con iniziale + simbolo su quadrato nero
+  per Lito e Traccia, regole CSS del marchio in `common.css` (v2), font in `public/fonts/`.
+- 02/12/2026 — Nasce la regia dei tre progetti (sezione 9): skill `regia-fiatone` e registro `REGIA.md` in questo repository.

@@ -1,0 +1,58 @@
+# Regia dei progetti Fiatone
+
+Quadro unico di **Fiatone**, **Lito** e **Traccia** per la regia (skill `regia-fiatone`, vedi `REGOLE_COMUNI.md` sez. 9).
+Qui ci sono la mappa, i lavori aperti in sintesi e il registro dei cambiamenti che toccano più progetti.
+Lo stato dettagliato di ciascun progetto resta nel suo file di stato: questo file rimanda a quelli e non li ripete.
+Repository pubblico: niente segreti, password o dati dei clienti.
+
+## Mappa
+
+| | Fiatone | Lito | Traccia | Comune |
+|---|---|---|---|---|
+| Cos'è | agenzia fotografica: landing per organizzatori di gare + `foto/` (QR verso la galleria) | litofanie fotografiche a colori stampate in 3D | medagliere 3D con la traccia della gara (GPX) | regole, `common.css`, script condivisi |
+| Sito | https://fiatone.it/ | https://fiatone.it/lito/ | https://fiatone.it/traccia/ | — |
+| Repository | `danittm/fiatone` | `danittm/lito` (privato) | `danittm/traccia` | `danittm/fiatone-comune` (pubblico) |
+| Cartella sul Mac | `~/Fiatone` | `~/Litofanie` | `~/Fiatone/traccia` | `~/Fiatone/fiatone-comune` |
+| Istruzioni | `CLAUDE.md` | `AGENTS.md` (+ `CLAUDE.md`) | `CLAUDE.md` | `CLAUDE.md` |
+| Stato | `STATO.md` | `STATO_PROGETTO.md` (+ `COLLAUDI.md`) | `STATO.md` | registro in `REGOLE_COMUNI.md` |
+| Test | `sh tests/site_test.sh` | `php tests/api_test.php` | `php tests/api_test.php` | — |
+| Project claude.ai | "Fiatone" | "Lito" | — | — |
+| Fase | online, testi da rifare | prototipo, solo Sandbox, vendite spente | Sandbox, prove di stampa in corso | — |
+
+Parole che indicano il progetto:
+- **Fiatone**: organizzatori, gare (come cliente dell'agenzia), foto delle gare, galleria, QR, Fotop, Pixieset, landing, proposta, agenzia.
+- **Lito**: litofania, foto da retroilluminare, LED, pannelli, ritaglio, Make My Lithophane, MakerWorld, cornice.
+- **Traccia**: medagliere, GPX, percorso, profilo altimetrico, Strava/Garmin, STL, barretta, medaglie, lettera A5.
+- **Comune** (o tutti e tre): marchio, logo, colori, font, `common.css`, testi legali, privacy, condizioni, checkout, PayPal, deploy, Register.it, SFTP.
+- Se una richiesta è ambigua, la regia chiede a quale progetto si riferisce prima di toccare file.
+
+## Lavori aperti (sintesi, dettagli nei file di stato)
+
+- **Fiatone**: verificare la prima pubblicazione SFTP; applicare i nuovi testi della landing; foto vere delle gare podistiche.
+- **Lito**: bloccanti prima delle vendite (test Sandbox completi, schedulazione della manutenzione ordini, alimentazione del kit LED,
+  conformità, testi legali, termini MakerWorld). Il live non va attivato finché non sono chiusi.
+- **Traccia**: prove di stampa; recensione e controlli dall'ordine di prova TR-261202-PTM; punti di sicurezza aperti; poi PayPal Live.
+- **Comune**: nessun lavoro aperto.
+
+## Controllo di coerenza (a ogni cambiamento)
+
+Prima di chiudere un lavoro su un progetto, la regia si chiede se lo stesso cambiamento serve negli altri:
+1. Marchio e grafica (sez. 2 e 8): icona, logo, colori, font, intestazione, footer.
+2. Testi legali e privacy (sez. 3): Lito e Traccia uguali nella sostanza.
+3. Checkout, Sandbox, email, recensioni, pannello (sez. 4).
+4. Pubblicazione, test, segreti (sez. 5).
+5. Tono di voce: prodotti in seconda persona; Fiatone verso gli organizzatori con il "voi" e le parole vietate (sez. 7).
+Se serve, applica il cambiamento a tutti i progetti coinvolti nella stessa sessione; se non si può, lo scrive tra i
+prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
+
+## Registro dei cambiamenti trasversali
+
+Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+
+- 02/12/2026 — **Regia**: nasce questo file e la skill `regia-fiatone`. (comune)
+- 02/12/2026 — **Marchio comune**: logo e icone di Lito e Traccia nella linea di Fiatone (Archivo Black, `#FF5A1F`,
+  iniziale + simbolo su quadrato nero); favicon e icona nell'intestazione; nome in Archivo Black nei siti; nuovo logotipo
+  nella lettera PDF di Traccia; regole CSS del marchio spostate in `common.css` v2. (Lito `fdc219a` `d3951e9`,
+  Traccia `54badbc` `15e9252`, comune)
+- 02/12/2026 — Il sito principale Fiatone entra nel sistema comune. (Fiatone, comune)
+- 02/12/2026 — Traccia allineata a Lito: grafica, testi, legale, checkout, Sandbox, deploy SFTP. (Lito, Traccia, comune)
