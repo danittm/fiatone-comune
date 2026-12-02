@@ -11,7 +11,7 @@ Repository pubblico: niente segreti, password o dati dei clienti.
 |---|---|---|---|---|
 | Cos'è | agenzia fotografica: landing per organizzatori di gare + `foto/` (QR verso la galleria) | litofanie fotografiche a colori stampate in 3D | medagliere 3D con la traccia della gara (GPX) | regole, `common.css`, script condivisi |
 | Sito | https://fiatone.it/ | https://fiatone.it/lito/ | https://fiatone.it/traccia/ | — |
-| Repository | `danittm/fiatone` | `danittm/lito` (privato) | `danittm/traccia` | `danittm/fiatone-comune` (pubblico) |
+| Repository | `danittm/fiatone` (privato) | `danittm/lito` (privato) | `danittm/traccia` (privato) | `danittm/fiatone-comune` (pubblico) |
 | Cartella sul Mac | `~/Fiatone` | `~/Fiatone/lito` | `~/Fiatone/traccia` | `~/Fiatone/fiatone-comune` |
 | Istruzioni | `CLAUDE.md` | `AGENTS.md` (+ `CLAUDE.md`) | `CLAUDE.md` | `CLAUDE.md` |
 | Stato | `STATO.md` | `STATO_PROGETTO.md` (+ `COLLAUDI.md`) | `STATO.md` | registro in `REGOLE_COMUNI.md` |
