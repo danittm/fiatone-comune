@@ -12,7 +12,7 @@ Repository pubblico: niente segreti, password o dati dei clienti.
 | Cos'è | agenzia fotografica: landing per organizzatori di gare + `foto/` (QR verso la galleria) | litofanie fotografiche a colori stampate in 3D | medagliere 3D con la traccia della gara (GPX) | regole, `common.css`, script condivisi |
 | Sito | https://fiatone.it/ | https://fiatone.it/lito/ | https://fiatone.it/traccia/ | — |
 | Repository | `danittm/fiatone` | `danittm/lito` (privato) | `danittm/traccia` | `danittm/fiatone-comune` (pubblico) |
-| Cartella sul Mac | `~/Fiatone` | `~/Litofanie` | `~/Fiatone/traccia` | `~/Fiatone/fiatone-comune` |
+| Cartella sul Mac | `~/Fiatone` | `~/Fiatone/lito` | `~/Fiatone/traccia` | `~/Fiatone/fiatone-comune` |
 | Istruzioni | `CLAUDE.md` | `AGENTS.md` (+ `CLAUDE.md`) | `CLAUDE.md` | `CLAUDE.md` |
 | Stato | `STATO.md` | `STATO_PROGETTO.md` (+ `COLLAUDI.md`) | `STATO.md` | registro in `REGOLE_COMUNI.md` |
 | Test | `sh tests/site_test.sh` | `php tests/api_test.php` | `php tests/api_test.php` | — |
@@ -49,6 +49,8 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 
+- 02/12/2026 — **Cartelle**: Lito spostato da `~/Litofanie` a `~/Fiatone/lito`, come Traccia (repository e remoto
+  `danittm/lito` invariati; `lito/` già escluso dal `.gitignore` di Fiatone). (comune)
 - 02/12/2026 — **Regia**: nasce questo file e la skill `regia-fiatone`. (comune)
 - 02/12/2026 — **Marchio comune**: logo e icone di Lito e Traccia nella linea di Fiatone (Archivo Black, `#FF5A1F`,
   iniziale + simbolo su quadrato nero); favicon e icona nell'intestazione; nome in Archivo Black nei siti; nuovo logotipo
