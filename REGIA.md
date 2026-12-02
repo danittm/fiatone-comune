@@ -49,6 +49,8 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 
+- 02/12/2026 — **Cartelle**: `~/lito-private` (dati locali di Lito) spostata in `~/Fiatone/lito-private`, accanto a
+  `traccia-private/`; esclusa dal `.gitignore` di Fiatone. (Fiatone `eebd2b5`, comune)
 - 02/12/2026 — **Cartelle**: Lito spostato da `~/Litofanie` a `~/Fiatone/lito`, come Traccia (repository e remoto
   `danittm/lito` invariati; `lito/` già escluso dal `.gitignore` di Fiatone). (comune)
 - 02/12/2026 — **Regia**: nasce questo file e la skill `regia-fiatone`. (comune)
