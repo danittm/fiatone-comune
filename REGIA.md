@@ -32,6 +32,8 @@ Parole che indicano il progetto:
 - **Lito**: bloccanti prima delle vendite (test Sandbox completi, schedulazione della manutenzione ordini, alimentazione del kit LED,
   conformità, testi legali, termini MakerWorld). Il live non va attivato finché non sono chiusi.
 - **Traccia**: prove di stampa; recensione e controlli dall'ordine di prova TR-261202-PTM; punti di sicurezza aperti; poi PayPal Live.
+- **Tutti e tre**: l'utente crea l'Environment `produzione` (solo `main`) in fiatone, lito e traccia, ci sposta i secret
+  del deploy, cambia la password FTP su Register.it e la aggiorna nei tre repository; poi si ripubblicano i siti.
 - **Comune**: nessun lavoro aperto.
 
 ## Controllo di coerenza (a ogni cambiamento)
@@ -49,6 +51,8 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 
+- 02/12/2026 — **Deploy**: job `deploy` con `environment: produzione` nei tre siti, per limitare i secret a `main`.
+  (comune, Lito, Traccia, Fiatone)
 - 02/12/2026 — **Header di sicurezza** comuni in `headers.php` (copia `public/_headers.php`), inclusi da `index.php`,
   pannello, pagine PHP e API; il controllo dei file comuni verifica che siano inclusi. (comune, Lito, Traccia, Fiatone)
 - 02/12/2026 — **Audit regia**: Mac e GitHub allineati; `sync-comune.yml` nuovo (`git add -A`) in Lito e Traccia;

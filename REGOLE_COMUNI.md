@@ -90,6 +90,8 @@ va spostata in `common.css`.
   `index.html`), pannello `admin/index.php`, pagine `.php` e `api/_lib.php`. nginx ignora `.htaccess`: le pagine `.html`
   aperte direttamente non hanno header; HSTS vale comunque per tutto fiatone.it dalla prima visita.
 - Ogni push su `main` pubblica: prima i test, poi commit, push e verifica del sito.
+- Il job `deploy` usa l'Environment GitHub `produzione` (solo branch `main`): `FTP_PASSWORD` e gli altri secret
+  del deploy stanno lì, non tra i secret del repository. Password FTP lunga, casuale, diversa da quella del pannello Register.it.
 - Stesso server e utente per i tre siti: `fiaton.ftp.tb-hosting.com`, `fiatoneit@fiatoneit`, secret `FTP_PASSWORD` in ciascun repository.
   Cartelle: `/www/` (sito principale), `/www/lito/`, `/www/traccia/`; il workflow si ferma se la cartella non è quella del suo sito.
 - Il deploy non cancella dal server i file tolti dal repository e non tocca le cartelle degli altri siti.
@@ -146,3 +148,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 02/12/2026 — Nasce la regia dei tre progetti (sezione 9): skill `regia-fiatone` e registro `REGIA.md` in questo repository.
 - 02/12/2026 — Header di sicurezza comuni (`headers.php` → `public/_headers.php`), inclusi da `index.php`, pannello, pagine PHP e API;
   spedizione uguale nei due prodotti: 9,90 €.
+- 02/12/2026 — Secret del deploy nell'Environment GitHub `produzione`, limitato a `main`, nei tre siti; password FTP da ruotare.
