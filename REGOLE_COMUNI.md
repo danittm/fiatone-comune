@@ -94,6 +94,7 @@ va spostata in `common.css`.
   del deploy stanno lì, non tra i secret del repository. Password FTP lunga, casuale, diversa da quella del pannello Register.it.
 - Stesso server e utente per i tre siti: `fiaton.ftp.tb-hosting.com`, `fiatoneit@fiatoneit`, secret `FTP_PASSWORD` in ciascun repository.
   Cartelle: `/www/` (sito principale), `/www/lito/`, `/www/traccia/`; il workflow si ferma se la cartella non è quella del suo sito.
+- lftp parte con `set cmd:fail-exit yes`: un errore di caricamento ferma il workflow (prima un `rm -f` finale poteva nasconderlo).
 - Il deploy non cancella dal server i file tolti dal repository e non tocca le cartelle degli altri siti.
 
 ## 6. Dove si lavora
