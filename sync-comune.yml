@@ -1,0 +1,35 @@
+# Allinea automaticamente i file comuni da danittm/fiatone-comune (pubblico).
+# Gira ogni 15 minuti e su richiesta. Se trova differenze: commit (github-actions[bot]), push e pubblicazione del sito.
+name: Sincronizza fiatone-comune
+
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-comune
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Copia i file comuni
+        run: sh tools/sync-comune.sh
+      - name: Commit, push e pubblicazione se cambiati
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Già allineato."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/common.css REGOLE_COMUNI.md tools/sync-comune.sh tools/check-comune.sh public
+          git commit -m "Sincronizza file comuni da fiatone-comune"
+          git push
+          gh workflow run deploy.yml --ref main

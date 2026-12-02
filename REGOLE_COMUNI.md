@@ -15,8 +15,14 @@ Ordine di lavoro:
 2. in Lito e in Traccia: `git pull`, `sh tools/sync-comune.sh`, test, commit e push;
 3. per ciò che non è un file comune (testi, logiche, codice PHP/JS simile): applica la modifica a mano in entrambi.
 
-Il workflow di pubblicazione di ciascun sito esegue `tools/check-comune.sh`: se `public/common.css` o
-`REGOLE_COMUNI.md` non sono identici a quelli di questo repository, **la pubblicazione si ferma**.
+Chi lavora con Claude non deve fare nulla a mano: **Claude fa commit, push e sincronizzazione** in tutti e tre
+i repository (comune, Lito, Traccia) nella stessa sessione, e verifica i siti online.
+
+Rete di sicurezza automatica, in ciascun sito:
+- workflow **"Sincronizza fiatone-comune"** (ogni 15 minuti e su richiesta): se i file comuni sono cambiati li copia,
+  fa commit e push (github-actions[bot]) e ripubblica il sito;
+- workflow di **pubblicazione**: usa sempre i file comuni più recenti al momento del caricamento e segnala
+  con un avviso se la copia nel repository è indietro.
 
 ## 1. File identici (sincronizzati in automatico)
 
@@ -25,6 +31,7 @@ Il workflow di pubblicazione di ciascun sito esegue `tools/check-comune.sh`: se 
 | `common.css` | `public/common.css` | token (colori, font, raggi), topbar e marchio, hero, eyebrow, pulsanti, sezioni, card "come funziona", configuratore (pannello, passi, riepilogo prezzi), consensi, avvisi Sandbox, pagamento, recensioni, FAQ, pagine legali, pagina ordine, footer scuro, banner di Natale |
 | `REGOLE_COMUNI.md` | `REGOLE_COMUNI.md` | queste regole |
 | `tools/sync-comune.sh`, `tools/check-comune.sh` | stessi percorsi | sincronizzazione e controllo |
+| `sync-comune.yml` | `.github/workflows/sync-comune.yml` | sincronizzazione automatica (copiato a mano: i workflow non si aggiornano da soli) |
 
 Ogni pagina pubblica carica `common.css?v=…` e poi lo `style.css` del sito, che contiene **solo** i componenti
 propri del prodotto (Lito: foto, ritaglio, LED; Traccia: 3D, GPX, colori, schede). Una regola che serve a entrambi
@@ -85,3 +92,4 @@ va spostata in `common.css`.
 ## Registro delle decisioni comuni
 
 - 02/12/2026 — Creato `fiatone-comune`; Traccia allineata a Lito (grafica, testi, legale, checkout, Sandbox, deploy SFTP).
+- 02/12/2026 — Commit, push e sincronizzazione li fa Claude; nei siti sincronizzazione automatica ogni 15 minuti e alla pubblicazione.
