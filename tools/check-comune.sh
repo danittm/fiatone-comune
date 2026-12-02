@@ -6,7 +6,7 @@ RAW="https://raw.githubusercontent.com/danittm/fiatone-comune/main"
 bad=0
 CSS=yes
 [ -f comune.conf ] && grep -q '^CSS=no' comune.conf && CSS=no
-PAIRS="REGOLE_COMUNI.md:REGOLE_COMUNI.md"
+PAIRS="REGOLE_COMUNI.md:REGOLE_COMUNI.md headers.php:public/_headers.php"
 [ "$CSS" = yes ] && PAIRS="common.css:public/common.css $PAIRS"
 for pair in $PAIRS; do
   from="${pair%%:*}"; to="${pair#*:}"
@@ -15,6 +15,7 @@ for pair in $PAIRS; do
     bad=1
   fi
 done
+if ! grep -rqE "require[^;]*_headers\.php" public; then echo "::error::nessuna pagina include _headers.php"; bad=1; fi
 if [ "$CSS" = yes ] && ! grep -rq 'common.css?v=' public; then echo "::error::nessuna pagina carica common.css"; bad=1; fi
 [ "$bad" = 0 ] && echo "File comuni allineati a fiatone-comune."
 exit "$bad"

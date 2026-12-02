@@ -9,7 +9,7 @@ SRC="${1:-}"
 RAW="https://raw.githubusercontent.com/danittm/fiatone-comune/main"
 CSS=yes
 [ -f comune.conf ] && grep -q '^CSS=no' comune.conf && CSS=no
-FILES="REGOLE_COMUNI.md:REGOLE_COMUNI.md tools/sync-comune.sh:tools/sync-comune.sh tools/check-comune.sh:tools/check-comune.sh"
+FILES="REGOLE_COMUNI.md:REGOLE_COMUNI.md tools/sync-comune.sh:tools/sync-comune.sh tools/check-comune.sh:tools/check-comune.sh headers.php:public/_headers.php"
 [ "$CSS" = yes ] && FILES="common.css:public/common.css $FILES"
 for pair in $FILES; do
   from="${pair%%:*}"; to="${pair#*:}"

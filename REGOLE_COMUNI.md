@@ -33,6 +33,7 @@ Rete di sicurezza automatica, in ciascun sito:
 |---|---|---|
 | `common.css` | `public/common.css` (non nel sito principale, che ha `CSS=no` in `comune.conf`) | token (colori, font, raggi), topbar e marchio, hero, eyebrow, pulsanti, sezioni, card "come funziona", configuratore (pannello, passi, riepilogo prezzi), consensi, avvisi Sandbox, pagamento, recensioni, FAQ, pagine legali, pagina ordine, footer scuro, banner di Natale |
 | `REGOLE_COMUNI.md` | `REGOLE_COMUNI.md` | queste regole |
+| `headers.php` | `public/_headers.php` | header di sicurezza (HSTS, nosniff, X-Frame-Options, Referrer-Policy, CSP minima, Permissions-Policy) |
 | `tools/sync-comune.sh`, `tools/check-comune.sh` | stessi percorsi | sincronizzazione e controllo |
 | `sync-comune.yml` | `.github/workflows/sync-comune.yml` | sincronizzazione automatica (copiato a mano: i workflow non si aggiornano da soli) |
 
@@ -85,6 +86,9 @@ va spostata in `common.css`.
   `ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGj4nl1VyTFwbKGtoG5c1dA0i45E0Rz0YsdTiHhObHlXEtlyyD4d68DNMcNFE7W/Krao8zeqRKIeq6vac2OeFus=`
   (SHA256:IEGR6eSSbYY353PGFZtbDaJTKDnIe0tQxA3jABv47xg). Se cambia, il deploy si ferma: verificarla prima di aggiornarla.
 - Script esterni (CDN) sempre con `integrity` (SRI) e `crossorigin`.
+- Header di sicurezza: ogni sito include `_headers.php` nelle pagine servite da PHP: `public/index.php` (legge
+  `index.html`), pannello `admin/index.php`, pagine `.php` e `api/_lib.php`. nginx ignora `.htaccess`: le pagine `.html`
+  aperte direttamente non hanno header; HSTS vale comunque per tutto fiatone.it dalla prima visita.
 - Ogni push su `main` pubblica: prima i test, poi commit, push e verifica del sito.
 - Stesso server e utente per i tre siti: `fiaton.ftp.tb-hosting.com`, `fiatoneit@fiatoneit`, secret `FTP_PASSWORD` in ciascun repository.
   Cartelle: `/www/` (sito principale), `/www/lito/`, `/www/traccia/`; il workflow si ferma se la cartella non è quella del suo sito.
@@ -140,3 +144,5 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 02/12/2026 — Marchio comune (sezione 8): Archivo Black, arancione `#FF5A1F`, icone con iniziale + simbolo su quadrato nero
   per Lito e Traccia, regole CSS del marchio in `common.css` (v2), font in `public/fonts/`.
 - 02/12/2026 — Nasce la regia dei tre progetti (sezione 9): skill `regia-fiatone` e registro `REGIA.md` in questo repository.
+- 02/12/2026 — Header di sicurezza comuni (`headers.php` → `public/_headers.php`), inclusi da `index.php`, pannello, pagine PHP e API;
+  spedizione uguale nei due prodotti: 9,90 €.
