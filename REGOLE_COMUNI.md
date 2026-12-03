@@ -64,6 +64,11 @@ va spostata in `common.css`.
   (PayPal, corriere, Register.it, email dell'hosting, eventuali servizi del prodotto), conservazione, recensioni,
   diritti, cookie. Data "Ultimo aggiornamento" in fondo.
 - Checkout: consenso esplicito a privacy e condizioni.
+- Conservazione: i dati del cliente (nome, email, telefono, indirizzo, note, nome sul prodotto) diventano anonimi
+  26 mesi dopo la chiusura dell'ordine (consegna o annullamento; 2 anni di garanzia legale + margine), in automatico;
+  restano codice, date, importi e dati non personali. I file di produzione hanno tempi propri del prodotto
+  (Lito: foto 7 giorni dopo la consegna; Traccia: STL e anteprime 90 giorni dopo la chiusura). Copia su Drive: stessi tempi,
+  pulizia manuale almeno una volta l'anno. La privacy scrive i tempi in chiaro.
 
 ## 4. Logiche comuni (da tenere uguali a mano)
 
@@ -162,3 +167,5 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 02/12/2026 — Secret del deploy nell'Environment GitHub `produzione`, limitato a `main`, nei tre siti; password FTP da ruotare.
 - 03/12/2026 — Sezione "Idee future" nel file di stato di ogni sito (sezione 9).
 - 03/12/2026 — Colori PLA: riferimento Bambu Lab PLA Basic in `COLORI_PLA.md` (sezione 10).
+- 03/12/2026 — Conservazione dei dati (sezione 3): dati del cliente anonimi a 26 mesi dalla chiusura; file con tempi del prodotto
+  (Traccia 90 giorni, Lito 7 giorni); Drive ripulito a mano ogni anno. Applicato in Traccia; Lito da adeguare prima del live.
