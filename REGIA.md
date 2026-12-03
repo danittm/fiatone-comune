@@ -56,7 +56,8 @@ Se serve, applica il cambiamento a tutti i progetti coinvolti nella stessa sessi
 prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 
 ## Registro dei cambiamenti trasversali
-- 03/12/2026 — **Accessibilità e leggibilità**: Traccia (`da18e68`) con recensioni nascoste se vuote, ruoli ARIA su schede e 3D, alt distinti, pulsanti colore a 44 px; comune (`common.css`) con etichetta «STAMPATO IN 3D» a 12 px e nota del banner a 13 px. Lito da allineare alle stesse correzioni. (comune, Traccia)
+- 03/12/2026 — **Focus e recensioni**: `common.css` con focus arancione anche su `[tabindex]`; Lito nasconde la sezione recensioni finché non ce ne sono di approvate, come Traccia. (comune, Lito, Traccia)
+- 03/12/2026 — **Accessibilità e leggibilità**: Traccia (`da18e68`) con recensioni nascoste se vuote, ruoli ARIA su schede e 3D, alt distinti, pulsanti colore a 44 px; comune (`common.css`) con etichetta «STAMPATO IN 3D» a 12 px e nota del banner a 13 px. (comune, Traccia)
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 
