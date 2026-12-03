@@ -143,6 +143,11 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
   con data, stato (da valutare, rimandata, scartata) e note. Un'idea nuova che non si fa subito va lì, non nei prossimi passi;
   quando si decide di farla passa nei prossimi passi. Le idee che toccano più progetti si citano anche in `REGIA.md`.
 
+## 10. Colori dei filamenti
+
+- Per le stampe in PLA i nomi e i codici dei colori si prendono dalla tabella Bambu Lab PLA Basic in `COLORI_PLA.md`
+  (in questo repository, non copiato nei siti). Nome italiano verso il cliente, nome della bobina tra parentesi dove serve al laboratorio.
+
 ## Registro delle decisioni comuni
 
 - 02/12/2026 — Creato `fiatone-comune`; Traccia allineata a Lito (grafica, testi, legale, checkout, Sandbox, deploy SFTP).
@@ -156,3 +161,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
   spedizione uguale nei due prodotti: 9,90 €.
 - 02/12/2026 — Secret del deploy nell'Environment GitHub `produzione`, limitato a `main`, nei tre siti; password FTP da ruotare.
 - 03/12/2026 — Sezione "Idee future" nel file di stato di ogni sito (sezione 9).
+- 03/12/2026 — Colori PLA: riferimento Bambu Lab PLA Basic in `COLORI_PLA.md` (sezione 10).
