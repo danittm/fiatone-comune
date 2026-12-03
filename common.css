@@ -190,7 +190,7 @@ h1 em, h2 em { color: var(--accent-dark); font-weight: inherit; }
   align-items: center;
   gap: 10px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 650;
   letter-spacing: .1em;
 }
@@ -412,7 +412,7 @@ footer > div a:hover { color: #fff; }
 .xmas-copy .button { align-self: flex-start; }
 .button-light { color: var(--ink, #15171c); background: #fff; }
 .button-light:hover { background: #f3ece3; }
-.xmas-note { font-size: 12px !important; opacity: .7; margin: 6px 0 0 !important; }
+.xmas-note { font-size: 13px !important; opacity: .7; margin: 6px 0 0 !important; }
 @media (max-width: 900px) {
   .xmas-banner::after { display: none; }
   .xmas-copy { position: static; width: auto; padding: 32px 22px 38px; }

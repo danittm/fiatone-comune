@@ -56,6 +56,7 @@ Se serve, applica il cambiamento a tutti i progetti coinvolti nella stessa sessi
 prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 
 ## Registro dei cambiamenti trasversali
+- 03/12/2026 — **Accessibilità e leggibilità**: Traccia (`da18e68`) con recensioni nascoste se vuote, ruoli ARIA su schede e 3D, alt distinti, pulsanti colore a 44 px; comune (`common.css`) con etichetta «STAMPATO IN 3D» a 12 px e nota del banner a 13 px. Lito da allineare alle stesse correzioni. (comune, Traccia)
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 
