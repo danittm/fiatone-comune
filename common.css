@@ -410,8 +410,8 @@ footer > div a:hover { color: #fff; }
 .xmas-copy p { margin: 0 0 18px; color: #eadfd2; font-size: 17px; line-height: 1.55; }
 .xmas-copy .xmas-deadline { padding: 10px 14px; border-left: 3px solid #f5a27a; background: rgba(255,255,255,.08); color: #fff; font-size: 15px; }
 .xmas-copy .button { align-self: flex-start; }
-.button-light { color: var(--ink, #15171c); background: #fff; }
-.button-light:hover { background: #f3ece3; }
+.button-light { color: #15171c; background: #fff; } /* colori fissi: il banner è scuro anche in modalità chiara, il testo non deve seguire --ink */
+.button-light:hover { color: #15171c; background: #f3ece3; }
 .xmas-note { font-size: 13px !important; opacity: .7; margin: 6px 0 0 !important; }
 @media (max-width: 900px) {
   .xmas-banner::after { display: none; }

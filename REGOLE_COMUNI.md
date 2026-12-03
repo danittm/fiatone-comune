@@ -171,3 +171,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
   (Traccia 90 giorni, Lito 7 giorni); Drive ripulito a mano ogni anno. Applicato in Traccia; Lito da adeguare prima del live.
 - 03/12/2026 — Leggibilità: etichetta «STAMPATO/A IN 3D» a 12 px (era 10) e nota del banner di Natale a 13 px (era 12), in `common.css`; Lito e Traccia sincronizzati.
 - 03/12/2026 — Focus da tastiera arancione anche sugli elementi con `tabindex` (es. anteprima 3D di Traccia), in `common.css`. Recensioni: in Lito e Traccia la sezione resta nascosta finché non ci sono recensioni approvate.
+- 03/12/2026 — Pulsante chiaro del banner di Natale con testo scuro fisso (in modalità scura era bianco su bianco); simbolo ✳ sempre come testo (`&#xFE0E;`), non come emoji verde su iPhone.
