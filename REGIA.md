@@ -50,6 +50,10 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 
+- 03/12/2026 — **Registro dell'ordine** nei pannelli: tappe con spunta e cronologia completa (stati, email con esito,
+  versioni o nuove foto, Drive); orario di conferma dei pagamenti in sospeso. Email ai cambi di stato invariate
+  (solo Spedito e Consegnato). Fiatone: nessun pannello. (Traccia `37e79e3`, Lito, comune)
+
 - 03/12/2026 — **Versioni dell'ordine** nel pannello di Traccia (console di modifica, codici con lettera, ricarica da
   leggimi.txt; `aed6c6d`) e stampa piatta tolta (`12a73d8`). Fiatone: non applicabile. Lito: solo la parte dati
   cliente e storico sarebbe utile, rimandata a dopo i bloccanti. (Traccia; Lito e comune solo note)

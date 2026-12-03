@@ -77,6 +77,8 @@ va spostata in `common.css`.
 - Ordine: link privato di monitoraggio (token nell'hash), stati con storico, email di spedizione e richiesta recensione.
 - Recensioni: pubblicate solo con consenso e dopo moderazione (solo spam, offese, dati personali).
 - Pannello: stesso stile, limite di 8 tentativi ogni 15 minuti per IP, sessione con cookie tecnico.
+- Pannello: nella scheda dell'ordine un registro con tappe spuntate (ricevuto, pagamento, stati fino a consegnato) e
+  cronologia completa (stati, email con esito, modifiche o nuove foto). Email al cliente solo a Spedito e Consegnato.
 - Segreti solo nei GitHub Secrets; dati e chiavi fuori da `/www` (`/lito-private`, `/traccia-private`).
 
 ## 5. Pubblicazione (uguale)
