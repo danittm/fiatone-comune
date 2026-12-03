@@ -33,8 +33,8 @@ Parole che indicano il progetto:
   conformità, testi legali, termini MakerWorld). Il live non va attivato finché non sono chiusi.
   Con i testi legali: conservazione come Traccia (dati del cliente anonimi a 26 mesi, privacy con i tempi; regola sez. 3).
   Dopo i bloccanti: valutare le versioni dell'ordine come in Traccia (solo dati cliente e storico, rimandato il 03/12/2026).
-- **Traccia**: stampa dell'ordine di prova TR-261202-PTM e foto reali del prodotto per il sito; recensione e controlli dallo
-  stesso ordine; pulizia dei dati di prova; poi PayPal Live.
+- **Traccia**: recensione, email su smartphone e QR della lettera dall'ordine di prova TR-261202-PTM; pulizia dei dati di
+  prova; poi PayPal Live. Facoltativo: banner di Natale più festivo. Prove di stampa e foto del prodotto chiuse il 03/12/2026.
 - **Comune**: nessun lavoro aperto.
 
 ## Idee future
@@ -59,8 +59,12 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 
+- 03/12/2026 — **Immagini ritoccate con AI** (Traccia a1dd30f, 9e251fb): foto vere del medagliere ritoccate con Gemini/Nano
+  Banana, testi e date verificati contro l'originale, scene ricostruite con la nota «Immagine illustrativa» come in Lito; schema
+  dei Dettagli e 3D ricalcati sul prodotto vero. Stessa regola per le future immagini di Lito e Fiatone. (Traccia; nota per tutti)
 - 03/12/2026 — **Conservazione dei dati** (regola sez. 3): in Traccia STL e anteprime eliminati 90 giorni dopo la chiusura,
-  dati del cliente anonimi a 26 mesi, privacy aggiornata; Lito da adeguare con i testi legali, prima del live. (comune, Traccia, Lito)
+  dati del cliente anonimi a 26 mesi, privacy aggiornata; Lito da adeguare con i testi legali, prima del live. (comune 0e0514a,
+  Traccia 5a71cbb, Lito d93fb1f)
 - 03/12/2026 — **Colori PLA**: tabella Bambu Lab PLA Basic come riferimento in `COLORI_PLA.md` (sez. 10); in Traccia
   scelta rapida dei colori Bambu nel pannello. Lito: stesso riferimento per i PLA. Fiatone: non applicabile. (comune, Traccia)
 - 03/12/2026 — **Idee future**: sezione nel file di stato di ogni progetto (regola in `REGOLE_COMUNI.md` sez. 9);
