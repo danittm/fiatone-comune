@@ -31,6 +31,7 @@ Parole che indicano il progetto:
 - **Fiatone**: foto vere delle gare podistiche; togliere i vecchi secret FTP; pulizia del CSS non usato.
 - **Lito**: bloccanti prima delle vendite (test Sandbox completi, schedulazione della manutenzione ordini, alimentazione del kit LED,
   conformità, testi legali, termini MakerWorld). Il live non va attivato finché non sono chiusi.
+  Dopo i bloccanti: valutare le versioni dell'ordine come in Traccia (solo dati cliente e storico, rimandato il 03/12/2026).
 - **Traccia**: prove di stampa; recensione e controlli dall'ordine di prova TR-261202-PTM; punti di sicurezza aperti; poi PayPal Live.
 - **Comune**: nessun lavoro aperto.
 
@@ -48,6 +49,10 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+
+- 03/12/2026 — **Versioni dell'ordine** nel pannello di Traccia (console di modifica, codici con lettera, ricarica da
+  leggimi.txt; `aed6c6d`) e stampa piatta tolta (`12a73d8`). Fiatone: non applicabile. Lito: solo la parte dati
+  cliente e storico sarebbe utile, rimandata a dopo i bloccanti. (Traccia; Lito e comune solo note)
 
 - 02/12/2026 — **Password FTP** cambiata dall'utente e salvata nell'Environment `produzione` (solo `main`) dei tre
   repository; pubblicazioni verificate. lftp con `cmd:fail-exit`. (comune, Lito, Traccia, Fiatone)
