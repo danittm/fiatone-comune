@@ -35,6 +35,13 @@ Parole che indicano il progetto:
 - **Traccia**: prove di stampa; recensione e controlli dall'ordine di prova TR-261202-PTM; punti di sicurezza aperti; poi PayPal Live.
 - **Comune**: nessun lavoro aperto.
 
+## Idee future
+
+Le idee e le implementazioni da valutare più avanti stanno nella sezione **"Idee future"** del file di stato di ogni progetto
+(Fiatone `STATO.md`, Lito `STATO_PROGETTO.md`, Traccia `STATO.md`), una riga per idea con data, stato (da valutare,
+rimandata, scartata) e note. Qui solo le idee che toccano più progetti:
+- Link dalla home di fiatone.it a Lito e Traccia (Fiatone; Lito solo dopo il live).
+
 ## Controllo di coerenza (a ogni cambiamento)
 
 Prima di chiudere un lavoro su un progetto, la regia si chiede se lo stesso cambiamento serve negli altri:
@@ -49,6 +56,10 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+
+- 03/12/2026 — **Idee future**: sezione nel file di stato di ogni progetto (regola in `REGOLE_COMUNI.md` sez. 9);
+  spostate lì le voci "facoltativo"/"futuro" di Traccia e "da valutare dopo i bloccanti" di Lito. (comune, Lito, Traccia, Fiatone)
+- 03/12/2026 — **Colori disponibili** gestibili dalle Impostazioni del pannello di Traccia (`1af6514`). Lito: non applicabile. (Traccia)
 
 - 03/12/2026 — **Registro dell'ordine** nei pannelli: tappe con spunta e cronologia completa (stati, email con esito,
   versioni o nuove foto, Drive); orario di conferma dei pagamenti in sospeso. Email ai cambi di stato invariate

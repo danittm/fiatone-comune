@@ -139,6 +139,9 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
   comune), lavora nel repository giusto con le sue istruzioni e controlla la coerenza con gli altri due.
 - Il quadro dei tre progetti, i lavori aperti e il registro dei cambiamenti trasversali stanno in `REGIA.md`, in questo repository
   (non viene copiato nei siti). Va aggiornato a ogni cambiamento che tocca più di un progetto o che un altro progetto deve sapere.
+- Le idee e le implementazioni future di ogni sito stanno nella sezione **"Idee future"** del suo file di stato: una riga per idea
+  con data, stato (da valutare, rimandata, scartata) e note. Un'idea nuova che non si fa subito va lì, non nei prossimi passi;
+  quando si decide di farla passa nei prossimi passi. Le idee che toccano più progetti si citano anche in `REGIA.md`.
 
 ## Registro delle decisioni comuni
 
@@ -152,3 +155,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 02/12/2026 — Header di sicurezza comuni (`headers.php` → `public/_headers.php`), inclusi da `index.php`, pannello, pagine PHP e API;
   spedizione uguale nei due prodotti: 9,90 €.
 - 02/12/2026 — Secret del deploy nell'Environment GitHub `produzione`, limitato a `main`, nei tre siti; password FTP da ruotare.
+- 03/12/2026 — Sezione "Idee future" nel file di stato di ogni sito (sezione 9).
