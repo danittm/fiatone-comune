@@ -31,7 +31,7 @@ Parole che indicano il progetto:
 - **Fiatone**: foto vere delle gare podistiche; togliere i vecchi secret FTP; pulizia del CSS non usato.
 - **Lito**: bloccanti prima delle vendite (test Sandbox completi, schedulazione della manutenzione ordini, alimentazione del kit LED,
   conformità, testi legali, termini MakerWorld). Il live non va attivato finché non sono chiusi.
-  Con i testi legali: conservazione come Traccia (dati del cliente anonimi a 26 mesi, privacy con i tempi; regola sez. 3).
+  Conservazione come Traccia: fatta il 04/12/2026 (`410c838`); da verificare alla prima manutenzione automatica.
   Dopo i bloccanti: valutare le versioni dell'ordine come in Traccia (solo dati cliente e storico, rimandato il 03/12/2026).
 - **Traccia**: recensione, email su smartphone e QR della lettera dall'ordine di prova TR-261202-PTM; pulizia dei dati di
   prova; poi PayPal Live. Facoltativo: banner di Natale più festivo. Prove di stampa e foto del prodotto chiuse il 03/12/2026.
@@ -65,6 +65,7 @@ Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 - 03/12/2026 — **Immagini ritoccate con AI** (Traccia a1dd30f, 9e251fb): foto vere del medagliere ritoccate con Gemini/Nano
   Banana, testi e date verificati contro l'originale, scene ricostruite con la nota «Immagine illustrativa» come in Lito; schema
   dei Dettagli e 3D ricalcati sul prodotto vero. Stessa regola per le future immagini di Lito e Fiatone. (Traccia; nota per tutti)
+- 04/12/2026 — **Conservazione in Lito** (regola sez. 3): `public/api/_retention.php` anonimizza i dati del cliente a 26 mesi dalla chiusura, come Traccia; privacy Lito con i tempi; test in `tests/api_test.php`. Lito `410c838`.
 - 03/12/2026 — **Conservazione dei dati** (regola sez. 3): in Traccia STL e anteprime eliminati 90 giorni dopo la chiusura,
   dati del cliente anonimi a 26 mesi, privacy aggiornata; Lito da adeguare con i testi legali, prima del live. (comune 0e0514a,
   Traccia 5a71cbb, Lito d93fb1f)
