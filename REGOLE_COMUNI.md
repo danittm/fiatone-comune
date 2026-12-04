@@ -67,7 +67,7 @@ va spostata in `common.css`.
 - Conservazione: i dati del cliente (nome, email, telefono, indirizzo, note, nome sul prodotto) diventano anonimi
   26 mesi dopo la chiusura dell'ordine (consegna o annullamento; 2 anni di garanzia legale + margine), in automatico;
   restano codice, date, importi e dati non personali. I file di produzione hanno tempi propri del prodotto
-  (Lito: foto 7 giorni dopo la consegna; Traccia: STL e anteprime 90 giorni dopo la chiusura). Copia su Drive: stessi tempi,
+  (foto e STL: 90 giorni dopo la chiusura, uguale per tutti i prodotti). Copia su Drive: stessi tempi,
   pulizia manuale almeno una volta l'anno. La privacy scrive i tempi in chiaro.
 
 ## 4. Logiche comuni (da tenere uguali a mano)
@@ -167,8 +167,8 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 02/12/2026 — Secret del deploy nell'Environment GitHub `produzione`, limitato a `main`, nei tre siti; password FTP da ruotare.
 - 03/12/2026 — Sezione "Idee future" nel file di stato di ogni sito (sezione 9).
 - 03/12/2026 — Colori PLA: riferimento Bambu Lab PLA Basic in `COLORI_PLA.md` (sezione 10).
-- 03/12/2026 — Conservazione dei dati (sezione 3): dati del cliente anonimi a 26 mesi dalla chiusura; file con tempi del prodotto
-  (Traccia 90 giorni, Lito 7 giorni); Drive ripulito a mano ogni anno. Applicato in Traccia; Lito da adeguare prima del live.
+- 03/12/2026 — Conservazione dei dati (sezione 3): dati del cliente anonimi a 26 mesi dalla chiusura; file a 90 giorni dalla chiusura
+  per tutti i prodotti; Drive ripulito a mano ogni anno. Applicato in Traccia e Lito (04/12/2026).
 - 03/12/2026 — Leggibilità: etichetta «STAMPATO/A IN 3D» a 12 px (era 10) e nota del banner di Natale a 13 px (era 12), in `common.css`; Lito e Traccia sincronizzati.
 - 03/12/2026 — Focus da tastiera arancione anche sugli elementi con `tabindex` (es. anteprima 3D di Traccia), in `common.css`. Recensioni: in Lito e Traccia la sezione resta nascosta finché non ci sono recensioni approvate.
 - 03/12/2026 — Pulsante chiaro del banner di Natale con testo scuro fisso (in modalità scura era bianco su bianco); simbolo ✳ sempre come testo (`&#xFE0E;`), non come emoji verde su iPhone.
