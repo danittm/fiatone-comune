@@ -17,7 +17,7 @@ Repository pubblico: niente segreti, password o dati dei clienti.
 | Stato | `STATO.md` | `STATO_PROGETTO.md` (+ `COLLAUDI.md`) | `STATO.md` | registro in `REGOLE_COMUNI.md` |
 | Test | `sh tests/site_test.sh` | `php tests/api_test.php` | `php tests/api_test.php` | — |
 | Project claude.ai | "Fiatone" | "Lito" | — | — |
-| Fase | online, testi da rifare | prototipo, solo Sandbox, vendite spente | Sandbox, prove di stampa in corso | — |
+| Fase | online, testi da rifare | prototipo, solo Sandbox, vendite spente | in vendita, PayPal Live dal 07/12/2026 | — |
 
 Parole che indicano il progetto:
 - **Fiatone**: organizzatori, gare (come cliente dell'agenzia), foto delle gare, galleria, QR, Fotop, Pixieset, landing, proposta, agenzia.
@@ -33,8 +33,8 @@ Parole che indicano il progetto:
   conformità, testi legali, termini MakerWorld). Il live non va attivato finché non sono chiusi.
   Conservazione come Traccia: fatta il 04/12/2026 (`410c838`); da verificare alla prima manutenzione automatica.
   Dopo i bloccanti: valutare le versioni dell'ordine come in Traccia (solo dati cliente e storico, rimandato il 03/12/2026).
-- **Traccia**: recensione, email su smartphone e QR della lettera dall'ordine di prova TR-261202-PTM; pulizia dei dati di
-  prova; poi PayPal Live. Facoltativo: banner di Natale più festivo. Prove di stampa e foto del prodotto chiuse il 03/12/2026.
+- **Traccia**: in vendita (PayPal Live dal 07/12/2026, ordine vero di collaudo riuscito). Aperti: link tracking dei corrieri alla
+  prima spedizione; prova 3D su smartphone e GPX reali; pulizia facoltativa dei dati di prova. Facoltativo: banner di Natale più festivo.
 - **Comune**: nessun lavoro aperto.
 
 ## Idee future
