@@ -43,6 +43,7 @@ Le idee e le implementazioni da valutare più avanti stanno nella sezione **"Ide
 (Fiatone `STATO.md`, Lito `STATO_PROGETTO.md`, Traccia `STATO.md`), una riga per idea con data, stato (da valutare,
 rimandata, scartata) e note. Qui solo le idee che toccano più progetti:
 - Link dalla home di fiatone.it a Lito e Traccia (Fiatone; Lito solo dopo il live).
+- 07/12/2026 — Rimborsi PayPal visibili nel pannello, email di annullamento al cliente, modulo di contatto per assistenza e informazioni (Traccia e Lito) — da valutare. Dettagli in "Idee future" di `traccia/STATO.md`.
 
 ## Controllo di coerenza (a ogni cambiamento)
 
