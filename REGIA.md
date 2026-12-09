@@ -57,16 +57,18 @@ Se serve, applica il cambiamento a tutti i progetti coinvolti nella stessa sessi
 prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 
 ## Registro dei cambiamenti trasversali
-- 03/12/2026 — **Modalità scura su iPhone**: pulsante «Crea il tuo regalo» leggibile (testo scuro fisso in `common.css`); ✳ come testo e non emoji in Lito e Traccia. (comune, Lito, Traccia)
-- 03/12/2026 — **Focus e recensioni**: `common.css` con focus arancione anche su `[tabindex]`; Lito nasconde la sezione recensioni finché non ce ne sono di approvate, come Traccia. (comune, Lito, Traccia)
-- 03/12/2026 — **Accessibilità e leggibilità**: Traccia (`da18e68`) con recensioni nascoste se vuote, ruoli ARIA su schede e 3D, alt distinti, pulsanti colore a 44 px; comune (`common.css`) con etichetta «STAMPATO IN 3D» a 12 px e nota del banner a 13 px. (comune, Traccia)
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 
+- 09/12/2026 — **Riallineamento**: privacy di Lito con la stessa struttura di Traccia (conservazione separata, pagamenti
+  non conclusi a 7 giorni, link di monitoraggio); `actions/checkout@v5` anche nel deploy di Lito; registro riordinato. (Lito, comune)
+- 04/12/2026 — **Conservazione in Lito** (regola sez. 3): `public/api/_retention.php` anonimizza i dati del cliente a 26 mesi dalla chiusura, come Traccia; privacy Lito con i tempi; test in `tests/api_test.php`. Lito `410c838`.
+- 03/12/2026 — **Modalità scura su iPhone**: pulsante «Crea il tuo regalo» leggibile (testo scuro fisso in `common.css`); ✳ come testo e non emoji in Lito e Traccia. (comune, Lito, Traccia)
+- 03/12/2026 — **Focus e recensioni**: `common.css` con focus arancione anche su `[tabindex]`; Lito nasconde la sezione recensioni finché non ce ne sono di approvate, come Traccia. (comune, Lito, Traccia)
+- 03/12/2026 — **Accessibilità e leggibilità**: Traccia (`da18e68`) con recensioni nascoste se vuote, ruoli ARIA su schede e 3D, alt distinti, pulsanti colore a 44 px; comune (`common.css`) con etichetta «STAMPATO IN 3D» a 12 px e nota del banner a 13 px. (comune, Traccia)
 - 03/12/2026 — **Immagini ritoccate con AI** (Traccia a1dd30f, 9e251fb): foto vere del medagliere ritoccate con Gemini/Nano
   Banana, testi e date verificati contro l'originale, scene ricostruite con la nota «Immagine illustrativa» come in Lito; schema
   dei Dettagli e 3D ricalcati sul prodotto vero. Stessa regola per le future immagini di Lito e Fiatone. (Traccia; nota per tutti)
-- 04/12/2026 — **Conservazione in Lito** (regola sez. 3): `public/api/_retention.php` anonimizza i dati del cliente a 26 mesi dalla chiusura, come Traccia; privacy Lito con i tempi; test in `tests/api_test.php`. Lito `410c838`.
 - 03/12/2026 — **Conservazione dei dati** (regola sez. 3): in Traccia STL e anteprime eliminati 90 giorni dopo la chiusura,
   dati del cliente anonimi a 26 mesi, privacy aggiornata; Lito da adeguare con i testi legali, prima del live. (comune 0e0514a,
   Traccia 5a71cbb, Lito d93fb1f)
@@ -75,15 +77,12 @@ Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 - 03/12/2026 — **Idee future**: sezione nel file di stato di ogni progetto (regola in `REGOLE_COMUNI.md` sez. 9);
   spostate lì le voci "facoltativo"/"futuro" di Traccia e "da valutare dopo i bloccanti" di Lito. (comune, Lito, Traccia, Fiatone)
 - 03/12/2026 — **Colori disponibili** gestibili dalle Impostazioni del pannello di Traccia (`1af6514`). Lito: non applicabile. (Traccia)
-
 - 03/12/2026 — **Registro dell'ordine** nei pannelli: tappe con spunta e cronologia completa (stati, email con esito,
   versioni o nuove foto, Drive); orario di conferma dei pagamenti in sospeso. Email ai cambi di stato invariate
   (solo Spedito e Consegnato). Fiatone: nessun pannello. (Traccia `37e79e3`, Lito, comune)
-
 - 03/12/2026 — **Versioni dell'ordine** nel pannello di Traccia (console di modifica, codici con lettera, ricarica da
   leggimi.txt; `aed6c6d`) e stampa piatta tolta (`12a73d8`). Fiatone: non applicabile. Lito: solo la parte dati
   cliente e storico sarebbe utile, rimandata a dopo i bloccanti. (Traccia; Lito e comune solo note)
-
 - 02/12/2026 — **Password FTP** cambiata dall'utente e salvata nell'Environment `produzione` (solo `main`) dei tre
   repository; pubblicazioni verificate. lftp con `cmd:fail-exit`. (comune, Lito, Traccia, Fiatone)
 - 02/12/2026 — **Deploy**: job `deploy` con `environment: produzione` nei tre siti, per limitare i secret a `main`.
