@@ -17,7 +17,7 @@ Repository pubblico: niente segreti, password o dati dei clienti.
 | Stato | `STATO.md` | `STATO_PROGETTO.md` (+ `COLLAUDI.md`) | `STATO.md` | registro in `REGOLE_COMUNI.md` |
 | Test | `sh tests/site_test.sh` | `php tests/api_test.php` | `php tests/api_test.php` | — |
 | Project claude.ai | "Fiatone" | "Lito" | — | — |
-| Fase | online, testi da rifare | prototipo, solo Sandbox, vendite spente | in vendita, PayPal Live dal 07/12/2026 | — |
+| Fase | online, foto vere da sostituire | prototipo, solo Sandbox, vendite spente | in vendita, PayPal Live dal 07/12/2026 | — |
 
 Parole che indicano il progetto:
 - **Fiatone**: organizzatori, gare (come cliente dell'agenzia), foto delle gare, galleria, QR, Fotop, Pixieset, landing, proposta, agenzia.
@@ -26,15 +26,24 @@ Parole che indicano il progetto:
 - **Comune** (o tutti e tre): marchio, logo, colori, font, `common.css`, testi legali, privacy, condizioni, checkout, PayPal, deploy, Register.it, SFTP.
 - Se una richiesta è ambigua, la regia chiede a quale progetto si riferisce prima di toccare file.
 
-## Lavori aperti (sintesi, dettagli nei file di stato)
+## Lavori aperti (sintesi, dettagli nei file di stato; aggiornata il 09/12/2026)
 
-- **Fiatone**: foto vere delle gare podistiche; togliere i vecchi secret FTP; pulizia del CSS non usato.
-- **Lito**: bloccanti prima delle vendite (test Sandbox completi, schedulazione della manutenzione ordini da verificare online, alimentazione del kit LED,
-  conformità, testi legali, termini MakerWorld). Il live non va attivato finché non sono chiusi.
-  Conservazione come Traccia: fatta il 04/12/2026 (`410c838`); da verificare alla prima manutenzione automatica.
-  Dopo i bloccanti: valutare le versioni dell'ordine come in Traccia (solo dati cliente e storico, rimandato il 03/12/2026).
-- **Traccia**: in vendita (PayPal Live dal 07/12/2026, ordine vero di collaudo riuscito). Aperti: link tracking dei corrieri alla
-  prima spedizione; prova 3D su smartphone e GPX reali; pulizia facoltativa dei dati di prova. Facoltativo: banner di Natale più festivo.
+- **Fiatone**: sostituire le foto del sito con 6-8 foto vere di gare podistiche (oggi ciclismo, nuoto, equitazione);
+  togliere dal server i file non più usati; ripulire il CSS non usato. Prima gara coperta registrata: Vignola, 05/12/2026
+  (fuori dai test). Vecchi secret FTP già tolti il 02/12/2026.
+- **Lito**: prototipo, solo Sandbox, vendite spente. Il live non va attivato finché i bloccanti non sono chiusi:
+  - **Scheduler**: il cron di GitHub parte solo ~2 volte al giorno; dal 09/12/2026 la manutenzione ordini parte anche
+    dalle visite (max ogni 30 minuti), heartbeat per il live a 26 ore. Da verificare online: heartbeat aggiornato dopo una visita.
+  - **Collaudi aperti** (`COLLAUDI.md`): confronto del ritaglio con la foto caricata a MakerWorld; promemoria dello
+    scheduler (ritardo consegna, copie esterne); verifica della cancellazione a 90 giorni e degli ordini Sandbox a 7 giorni
+    senza visite; eliminazione manuale delle copie esterne (email, dispositivi, MakerWorld).
+  - **Conservazione dati**: foto e file a 90 giorni dalla chiusura, dati del cliente anonimi a 26 mesi, come Traccia
+    (`410c838`, 04/12/2026); privacy riallineata a Traccia il 09/12/2026. Da verificare con la prima cancellazione reale;
+    restano da verificare condizioni e trasferimenti verso MakerWorld.
+  - Dopo i bloccanti: versioni dell'ordine come in Traccia (rimandato il 03/12/2026).
+- **Traccia**: in vendita con PayPal Live dal 07/12/2026 (ordine vero di collaudo riuscito). Aperti: link tracking dei
+  corrieri alla prima spedizione; prova 3D su smartphone vero e GPX reali Strava/Garmin; pulizia facoltativa di ordini e
+  recensioni di prova; pulizia annuale della copia su Drive (entro dicembre 2027). Facoltativo: banner di Natale più festivo.
 - **Comune**: il cron di GitHub parte solo ~2 volte al giorno (verificato 09/12/2026 su Lito): "Sincronizza fiatone-comune"
   non gira davvero ogni 15 minuti come dice `REGOLE_COMUNI.md` sez. 1. Da decidere se correggere il testo o la rete di sicurezza.
 
