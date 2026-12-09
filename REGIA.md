@@ -44,6 +44,10 @@ Parole che indicano il progetto:
 - **Traccia**: in vendita con PayPal Live dal 07/12/2026 (ordine vero di collaudo riuscito). Aperti: link tracking dei
   corrieri alla prima spedizione; prova 3D su smartphone vero e GPX reali Strava/Garmin; pulizia facoltativa di ordini e
   recensioni di prova; pulizia annuale della copia su Drive (entro dicembre 2027). Facoltativo: banner di Natale più festivo.
+  **Regalo senza GPX** (09/12/2026): codice pubblicato e spento (`GIFTS_ENABLED`). Per accenderlo: prova Sandbox sul Mac,
+  verifica dei testi legali (`BOZZA_LEGALE_REGALO.md`), domanda a PayPal sulla protezione senza spedizione, poi 1 regalo vero
+  rimborsato. Il checkout dei pagamenti è stato riordinato (`paypal_capture_verified` + `finalize_order`): da controllare al
+  primo ordine vero.
 - **Comune**: il cron di GitHub parte solo ~2 volte al giorno (verificato 09/12/2026 su Lito): "Sincronizza fiatone-comune"
   non gira davvero ogni 15 minuti come dice `REGOLE_COMUNI.md` sez. 1. Da decidere se correggere il testo o la rete di sicurezza.
 
@@ -53,6 +57,8 @@ Le idee e le implementazioni da valutare più avanti stanno nella sezione **"Ide
 (Fiatone `STATO.md`, Lito `STATO_PROGETTO.md`, Traccia `STATO.md`), una riga per idea con data, stato (da valutare,
 rimandata, scartata) e note. Qui solo le idee che toccano più progetti:
 - Link dalla home di fiatone.it a Lito e Traccia (Fiatone; Lito solo dopo il live).
+- 09/12/2026 — Regalo senza GPX anche in Lito (buono prepagato, la foto la carica chi lo riceve) — da valutare dopo il live di Lito
+  e dopo la prova del regalo in Traccia. Nota in "Idee future" di `lito/STATO_PROGETTO.md`.
 - 07/12/2026 — Rimborsi PayPal visibili nel pannello, email di annullamento al cliente, modulo di contatto per assistenza e informazioni (Traccia e Lito) — da valutare. Dettagli in "Idee future" di `traccia/STATO.md`.
 
 ## Controllo di coerenza (a ogni cambiamento)
@@ -69,6 +75,10 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 09/12/2026 — **Regalo senza GPX in Traccia, spento** (`cdd27d3` riordino del checkout, `779a682` backend, `66de176` sito e
+  pannello): nuovo flusso di checkout (pagamento senza spedizione, link personale, riscatto che crea un ordine normale),
+  variabile `GIFTS_ENABLED` nel deploy, pagina `regalo.html`. Testi legali di Traccia avranno una sezione in più rispetto a
+  Lito (bozza non pubblicata, da far verificare). Lito: non applicato, idea da valutare. (Traccia; comune e Lito solo note)
 
 - 09/12/2026 — **Manutenzione dalle visite** (regola sez. 4): Lito e Traccia la avviano da negozio, pagamenti e pannello;
   il pannello di entrambi mostra «Ultima manutenzione». Fiatone: non applicabile. (comune, Lito, Traccia, Fiatone solo sync)
