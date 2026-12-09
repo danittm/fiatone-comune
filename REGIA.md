@@ -33,7 +33,7 @@ Parole che indicano il progetto:
   (fuori dai test). Vecchi secret FTP già tolti il 02/12/2026.
 - **Lito**: prototipo, solo Sandbox, vendite spente. Il live non va attivato finché i bloccanti non sono chiusi:
   - **Scheduler**: il cron di GitHub parte solo ~2 volte al giorno; dal 09/12/2026 la manutenzione ordini parte anche
-    dalle visite (max ogni 30 minuti), heartbeat per il live a 26 ore. Da verificare online: heartbeat aggiornato dopo una visita.
+    dalle visite (max ogni 30 minuti), heartbeat per il live a 26 ore. Verificato online il 09/12/2026 (pannello: «Ultima manutenzione» riuscita).
   - **Collaudi aperti** (`COLLAUDI.md`): confronto del ritaglio con la foto caricata a MakerWorld; promemoria dello
     scheduler (ritardo consegna, copie esterne); verifica della cancellazione a 90 giorni e degli ordini Sandbox a 7 giorni
     senza visite; eliminazione manuale delle copie esterne (email, dispositivi, MakerWorld).
