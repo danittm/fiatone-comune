@@ -44,7 +44,7 @@ Parole che indicano il progetto:
 - **Traccia**: in vendita con PayPal Live dal 07/12/2026 (ordine vero di collaudo riuscito). Aperti: link tracking dei
   corrieri alla prima spedizione; prova 3D su smartphone vero e GPX reali Strava/Garmin; pulizia facoltativa di ordini e
   recensioni di prova; pulizia annuale della copia su Drive (entro dicembre 2027). Facoltativo: banner di Natale più festivo.
-  **Regalo senza GPX** (09/12/2026): ACCESO (`GIFTS_ENABLED=true`) dopo la prova Sandbox sul Mac riuscita; testi legali
+  **Regalo senza GPX** (09/12/2026): da accendere con la variabile `GIFTS_ENABLED=true` (la imposta Daniele) dopo la prova Sandbox sul Mac riuscita; testi legali
   pubblicati senza verifica di un legale (scelta di Daniele). Resta: 1 regalo vero da 39,80 € rimborsato (Daniele, per ultimo). Il checkout dei pagamenti è stato riordinato (`paypal_capture_verified` + `finalize_order`): da controllare al
   primo ordine vero.
 - **Comune**: il cron di GitHub parte solo ~2 volte al giorno (verificato 09/12/2026 su Lito): "Sincronizza fiatone-comune"
@@ -74,7 +74,7 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
-- 09/12/2026 — **Regalo Traccia acceso**: prova Sandbox riuscita, condizioni sez. 7 e privacy con le parti del regalo
+- 09/12/2026 — **Regalo Traccia pronto da accendere**: prova Sandbox riuscita, condizioni sez. 7 e privacy con le parti del regalo
   (recesso 14 giorni finché non è usato). Condizioni e privacy di Traccia ora hanno una parte in più rispetto a Lito, che non
   vende regali. (Traccia)
 - 09/12/2026 — **Regalo senza GPX in Traccia, spento** (`cdd27d3` riordino del checkout, `779a682` backend, `66de176` sito e
