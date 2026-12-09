@@ -29,13 +29,14 @@ Parole che indicano il progetto:
 ## Lavori aperti (sintesi, dettagli nei file di stato)
 
 - **Fiatone**: foto vere delle gare podistiche; togliere i vecchi secret FTP; pulizia del CSS non usato.
-- **Lito**: bloccanti prima delle vendite (test Sandbox completi, schedulazione della manutenzione ordini, alimentazione del kit LED,
+- **Lito**: bloccanti prima delle vendite (test Sandbox completi, schedulazione della manutenzione ordini da verificare online, alimentazione del kit LED,
   conformità, testi legali, termini MakerWorld). Il live non va attivato finché non sono chiusi.
   Conservazione come Traccia: fatta il 04/12/2026 (`410c838`); da verificare alla prima manutenzione automatica.
   Dopo i bloccanti: valutare le versioni dell'ordine come in Traccia (solo dati cliente e storico, rimandato il 03/12/2026).
 - **Traccia**: in vendita (PayPal Live dal 07/12/2026, ordine vero di collaudo riuscito). Aperti: link tracking dei corrieri alla
   prima spedizione; prova 3D su smartphone e GPX reali; pulizia facoltativa dei dati di prova. Facoltativo: banner di Natale più festivo.
-- **Comune**: nessun lavoro aperto.
+- **Comune**: il cron di GitHub parte solo ~2 volte al giorno (verificato 09/12/2026 su Lito): "Sincronizza fiatone-comune"
+  non gira davvero ogni 15 minuti come dice `REGOLE_COMUNI.md` sez. 1. Da decidere se correggere il testo o la rete di sicurezza.
 
 ## Idee future
 
@@ -60,6 +61,9 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 
+- 09/12/2026 — **Scheduler di Lito**: il cron GitHub parte ~2 volte al giorno; la manutenzione ordini ora parte anche
+  dalle visite (negozio, pagamenti, pannello, max ogni 30 minuti), heartbeat per il live da 2 a 26 ore. Traccia fa già
+  la conservazione dalle visite. (Lito; nota per comune)
 - 09/12/2026 — **Riallineamento**: privacy di Lito con la stessa struttura di Traccia (conservazione separata, pagamenti
   non conclusi a 7 giorni, link di monitoraggio); `actions/checkout@v5` anche nel deploy di Lito; registro riordinato. (Lito, comune)
 - 04/12/2026 — **Conservazione in Lito** (regola sez. 3): `public/api/_retention.php` anonimizza i dati del cliente a 26 mesi dalla chiusura, come Traccia; privacy Lito con i tempi; test in `tests/api_test.php`. Lito `410c838`.
