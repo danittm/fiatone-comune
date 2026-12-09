@@ -84,6 +84,10 @@ va spostata in `common.css`.
 - Pannello: stesso stile, limite di 8 tentativi ogni 15 minuti per IP, sessione con cookie tecnico.
 - Pannello: nella scheda dell'ordine un registro con tappe spuntate (ricevuto, pagamento, stati fino a consegnato) e
   cronologia completa (stati, email con esito, modifiche o nuove foto). Email al cliente solo a Spedito e Consegnato.
+- Manutenzione automatica (pagamenti incerti, email da ritentare, conservazione dei dati): parte dalle visite
+  (negozio, pagamenti, pannello), dopo aver inviato la risposta, e non dipende solo dal cron di GitHub, che in pratica
+  parte circa 2 volte al giorno. Dopo un errore riprova al massimo ogni 30 minuti. Il pannello mostra «Ultima
+  manutenzione: data e ora, riuscita/non riuscita», in rosso se è fallita o troppo vecchia. Fiatone: non applicabile.
 - Segreti solo nei GitHub Secrets; dati e chiavi fuori da `/www` (`/lito-private`, `/traccia-private`).
 
 ## 5. Pubblicazione (uguale)
@@ -173,3 +177,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 03/12/2026 — Focus da tastiera arancione anche sugli elementi con `tabindex` (es. anteprima 3D di Traccia), in `common.css`. Recensioni: in Lito e Traccia la sezione resta nascosta finché non ci sono recensioni approvate.
 - 03/12/2026 — Pulsante chiaro del banner di Natale con testo scuro fisso (in modalità scura era bianco su bianco); simbolo ✳ sempre come testo (`&#xFE0E;`), non come emoji verde su iPhone.
 - 09/12/2026 — Sezione 5 corretta: `FTP_PASSWORD` sta nell'Environment `produzione` di ciascun repository, non tra i secret del repository (password già ruotata il 02/12/2026).
+- 09/12/2026 — Manutenzione dalle visite e riga «Ultima manutenzione» nel pannello (sezione 4), in Lito e Traccia. Il cron di GitHub non basta: parte circa 2 volte al giorno.

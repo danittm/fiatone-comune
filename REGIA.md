@@ -70,6 +70,8 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 
+- 09/12/2026 — **Manutenzione dalle visite** (regola sez. 4): Lito e Traccia la avviano da negozio, pagamenti e pannello;
+  il pannello di entrambi mostra «Ultima manutenzione». Fiatone: non applicabile. (comune, Lito, Traccia, Fiatone solo sync)
 - 09/12/2026 — **Scheduler di Lito**: il cron GitHub parte ~2 volte al giorno; la manutenzione ordini ora parte anche
   dalle visite (negozio, pagamenti, pannello, max ogni 30 minuti), heartbeat per il live da 2 a 26 ore. Traccia fa già
   la conservazione dalle visite. (Lito; nota per comune)
