@@ -99,7 +99,7 @@ va spostata in `common.css`.
 - Ogni push su `main` pubblica: prima i test, poi commit, push e verifica del sito.
 - Il job `deploy` usa l'Environment GitHub `produzione` (solo branch `main`): `FTP_PASSWORD` e gli altri secret
   del deploy stanno lì, non tra i secret del repository. Password FTP lunga, casuale, diversa da quella del pannello Register.it.
-- Stesso server e utente per i tre siti: `fiaton.ftp.tb-hosting.com`, `fiatoneit@fiatoneit`, secret `FTP_PASSWORD` in ciascun repository.
+- Stesso server e utente per i tre siti: `fiaton.ftp.tb-hosting.com`, `fiatoneit@fiatoneit`, secret `FTP_PASSWORD` nell'Environment `produzione` di ciascun repository.
   Cartelle: `/www/` (sito principale), `/www/lito/`, `/www/traccia/`; il workflow si ferma se la cartella non è quella del suo sito.
 - lftp parte con `set cmd:fail-exit yes`: un errore di caricamento ferma il workflow (prima un `rm -f` finale poteva nasconderlo).
 - Il deploy non cancella dal server i file tolti dal repository e non tocca le cartelle degli altri siti.
@@ -172,3 +172,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 03/12/2026 — Leggibilità: etichetta «STAMPATO/A IN 3D» a 12 px (era 10) e nota del banner di Natale a 13 px (era 12), in `common.css`; Lito e Traccia sincronizzati.
 - 03/12/2026 — Focus da tastiera arancione anche sugli elementi con `tabindex` (es. anteprima 3D di Traccia), in `common.css`. Recensioni: in Lito e Traccia la sezione resta nascosta finché non ci sono recensioni approvate.
 - 03/12/2026 — Pulsante chiaro del banner di Natale con testo scuro fisso (in modalità scura era bianco su bianco); simbolo ✳ sempre come testo (`&#xFE0E;`), non come emoji verde su iPhone.
+- 09/12/2026 — Sezione 5 corretta: `FTP_PASSWORD` sta nell'Environment `produzione` di ciascun repository, non tra i secret del repository (password già ruotata il 02/12/2026).
