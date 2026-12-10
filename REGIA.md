@@ -55,7 +55,7 @@ Parole che indicano il progetto:
 Le idee e le implementazioni da valutare più avanti stanno nella sezione **"Idee future"** del file di stato di ogni progetto
 (Fiatone `STATO.md`, Lito `STATO_PROGETTO.md`, Traccia `STATO.md`), una riga per idea con data, stato (da valutare,
 rimandata, scartata) e note. Qui solo le idee che toccano più progetti:
-- Link dalla home di fiatone.it a Lito e Traccia (Fiatone; Lito solo dopo il live).
+- Link dalla home di fiatone.it a Lito e Traccia: Traccia fatto il 10/12/2026 (banner); Lito solo dopo il live.
 - 09/12/2026 — Regalo senza GPX anche in Lito (buono prepagato, la foto la carica chi lo riceve) — da valutare dopo il live di Lito
   e dopo la prova del regalo in Traccia. Nota in "Idee future" di `lito/STATO_PROGETTO.md`.
 - 07/12/2026 — Rimborsi PayPal visibili nel pannello, email di annullamento al cliente, modulo di contatto per assistenza e informazioni (Traccia e Lito) — da valutare. Dettagli in "Idee future" di `traccia/STATO.md`.
@@ -74,6 +74,9 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 10/12/2026 — **Banner verso Traccia sulla home di fiatone.it** (Fiatone, rimanda a Traccia; `c1ac0fc`): riquadro fisso in basso
+  "Cerchi Traccia? … Anche da regalare. Vai a Traccia →", chiudibile, nascosto sul modulo di contatto, più link nel footer.
+  Eccezione voluta alla regola "il sito parla solo agli organizzatori". Se cambia il nome o l'indirizzo di Traccia, aggiornare anche lì.
 - 09/12/2026 — **Regalo Traccia pronto da accendere**: prova Sandbox riuscita, condizioni sez. 7 e privacy con le parti del regalo
   (recesso 14 giorni finché non è usato). Condizioni e privacy di Traccia ora hanno una parte in più rispetto a Lito, che non
   vende regali. (Traccia)
