@@ -35,6 +35,7 @@ Rete di sicurezza automatica, in ciascun sito:
 | `common.css` | `public/common.css` (non nel sito principale, che ha `CSS=no` in `comune.conf`) | token (colori, font, raggi), topbar e marchio, hero, eyebrow, pulsanti, sezioni, card "come funziona", configuratore (pannello, passi, riepilogo prezzi), consensi, avvisi Sandbox, pagamento, recensioni, FAQ, pagine legali, pagina ordine, footer scuro, banner di Natale |
 | `REGOLE_COMUNI.md` | `REGOLE_COMUNI.md` | queste regole |
 | `famiglia.css` | `public/famiglia.css` (tutti e tre i siti, anche il principale) | barra «famiglia» in cima alla home: link agli altri due siti e interruttore del link a Lito (sezione 2) |
+| `admin_gate.php` | `public/_admin_gate.php` (solo Lito e Traccia, i siti con `public/admin`) | link segreto del pannello (sezione 4) |
 | `headers.php` | `public/_headers.php` | header di sicurezza (HSTS, nosniff, X-Frame-Options, Referrer-Policy, CSP minima, Permissions-Policy) |
 | `tools/sync-comune.sh`, `tools/check-comune.sh` | stessi percorsi | sincronizzazione e controllo |
 | `sync-comune.yml` | `.github/workflows/sync-comune.yml` | sincronizzazione automatica (copiato a mano: i workflow non si aggiornano da soli) |
@@ -90,6 +91,12 @@ va spostata in `common.css`.
 - Ordine: link privato di monitoraggio (token nell'hash), stati con storico, email di spedizione e richiesta recensione.
 - Recensioni: pubblicate solo con consenso e dopo moderazione (solo spam, offese, dati personali).
 - Pannello: stesso stile, limite di 8 tentativi ogni 15 minuti per IP, sessione con cookie tecnico.
+- Pannello nascosto dal link segreto (`_admin_gate.php`): con il secret `ADMIN_KEY` (almeno 24 tra lettere e numeri,
+  diversa per sito) pagina, file e API del pannello rispondono «404 Not Found» a chi non ha il cookie `admin_chiave`.
+  Il cookie si ottiene aprendo una volta per dispositivo `…/admin/?chiave=<ADMIN_KEY>` (solo https): dura un anno, la
+  chiave sparisce dalla barra degli indirizzi, cambiare `ADMIN_KEY` invalida link e cookie. Senza `ADMIN_KEY` il pannello
+  si apre con la sola password. Pagina, `admin.js.php` e `admin.css.php` sono file PHP (nessun file statico in `admin/`).
+  A ogni accesso riuscito parte un'email di avviso a `ORDER_TO` con data, indirizzo e browser.
 - Pannello: nella scheda dell'ordine un registro con tappe spuntate (ricevuto, pagamento, stati fino a consegnato) e
   cronologia completa (stati, email con esito, modifiche o nuove foto). Email al cliente solo a Spedito e Consegnato.
 - Manutenzione automatica (pagamenti incerti, email da ritentare, conservazione dei dati): parte dalle visite
@@ -201,3 +208,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
   sempre i file comuni aggiornati. Copia su Drive (sezione 3) solo per Traccia.
 - 11/12/2026 — Lito spedisce da Cervia come Traccia; nei testi legali resta Tivoli (RM), residenza di Daniele (sezione 3). Decisione di Daniele.
 - 11/12/2026 — Barra «famiglia» con i link tra i tre siti (`famiglia.css`, copiata anche nel sito principale); link a Lito nascosto finché Lito è in Sandbox, con un solo interruttore in `famiglia.css`. Decisione di Daniele.
+- 11/12/2026 — Link segreto del pannello (`admin_gate.php`, sezione 4) e email di avviso a ogni accesso, in Lito e Traccia. Decisione di Daniele.

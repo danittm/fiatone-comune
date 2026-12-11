@@ -1,5 +1,6 @@
 #!/bin/sh
 # Copia i file comuni di fiatone-comune in questo sito (Lito, Traccia o il sito principale Fiatone) e aggiorna il ?v= di common.css e famiglia.css.
+# Ai siti con il pannello (public/admin) copia anche _admin_gate.php, il link segreto del pannello.
 # Un sito senza common.css (il sito principale) lo dichiara con la riga CSS=no nel file comune.conf alla radice.
 # Uso, dalla radice del repository del sito:
 #   sh tools/sync-comune.sh            # scarica da GitHub (repository pubblico)
@@ -11,6 +12,8 @@ CSS=yes
 [ -f comune.conf ] && grep -q '^CSS=no' comune.conf && CSS=no
 FILES="REGOLE_COMUNI.md:REGOLE_COMUNI.md famiglia.css:public/famiglia.css tools/sync-comune.sh:tools/sync-comune.sh tools/check-comune.sh:tools/check-comune.sh headers.php:public/_headers.php"
 [ "$CSS" = yes ] && FILES="common.css:public/common.css $FILES"
+# link segreto del pannello: solo nei siti che hanno il pannello (Lito e Traccia)
+[ -d public/admin ] && FILES="$FILES admin_gate.php:public/_admin_gate.php"
 for pair in $FILES; do
   from="${pair%%:*}"; to="${pair#*:}"
   mkdir -p "$(dirname "$to")"
