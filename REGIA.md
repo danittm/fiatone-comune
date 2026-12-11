@@ -80,6 +80,8 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 11/12/2026 — **Versione nel footer** (regola sez. 5): a ogni modifica online si aumenta in tutti e tre i siti. Allineate
+  le versioni ferme: Lito 0.2.0 → 0.3.0, Traccia 2.0.2 → 2.1.0; Fiatone già aggiornata (`v. 10/12b`). Istruzioni dei siti aggiornate. (comune, Lito, Traccia, Fiatone)
 - 11/12/2026 — **Project «Regia Fiatone»**: diventa il Project claude.ai di riferimento al posto di «Fiatone · Lito · Traccia»;
   aggiornati `REGIA.md`, `CLAUDE.md` e `STATO.md` di Fiatone e Traccia (Lito non lo nominava). (comune, Traccia, Fiatone)
 - 11/12/2026 — **Riordino della regia**: un solo Project claude.ai per i tre progetti; autore dei commit unico (`REGOLE_COMUNI.md`

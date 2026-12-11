@@ -101,6 +101,10 @@ va spostata in `common.css`.
   `index.html`), pannello `admin/index.php`, pagine `.php` e `api/_lib.php`. nginx ignora `.htaccess`: le pagine `.html`
   aperte direttamente non hanno header; HSTS vale comunque per tutto fiatone.it dalla prima visita.
 - Ogni push su `main` pubblica: prima i test, poi commit, push e verifica del sito.
+- Numero di versione nel footer: a ogni modifica di ciò che va online (`public/`) di un sito, si aumenta e si aggiorna
+  nel footer di quel sito, nello stesso commit. Fiatone: `v. gg/mm` + lettera se nello stesso giorno (`v. 10/12b`);
+  Lito e Traccia: `Versione X.Y.Z` in `public/index.html` (Z per correzioni, Y per novità, X per cambi grandi).
+  Le modifiche solo a documenti, test o strumenti non cambiano la versione.
 - Autore dei commit, in tutti i repository e da qualunque strumento: `danittm <352024926+danittm@users.noreply.github.com>`
   (es. `git -c user.name=danittm -c user.email=352024926+danittm@users.noreply.github.com commit`). Con un altro autore
   si rischia di perdere i workflow pianificati di GitHub.
@@ -182,3 +186,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 09/12/2026 — Sezione 5 corretta: `FTP_PASSWORD` sta nell'Environment `produzione` di ciascun repository, non tra i secret del repository (password già ruotata il 02/12/2026).
 - 09/12/2026 — Manutenzione dalle visite e riga «Ultima manutenzione» nel pannello (sezione 4), in Lito e Traccia. Il cron di GitHub non basta: parte circa 2 volte al giorno.
 - 11/12/2026 — Autore dei commit unico in tutti i repository: l'email noreply di danittm (sezione 5).
+- 11/12/2026 — Numero di versione nel footer aumentato a ogni modifica online, in tutti e tre i siti (sezione 5). Decisione di Daniele.
