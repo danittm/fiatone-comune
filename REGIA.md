@@ -43,7 +43,6 @@ Parole che indicano il progetto:
     (`410c838`, 04/12/2026); privacy riallineata a Traccia il 09/12/2026. Da verificare con la prima cancellazione reale;
     restano da verificare condizioni e trasferimenti verso MakerWorld.
   - Dopo i bloccanti: versioni dell'ordine come in Traccia (rimandato il 03/12/2026).
-  - Da chiedere a Daniele prima del live: da dove spedisce Lito (Cervia come Traccia?). I repository non lo dicono.
 - **Traccia**: in vendita con PayPal Live dal 07/12/2026 (ordine vero di collaudo riuscito). Aperti: link tracking dei
   corrieri alla prima spedizione; prova 3D su smartphone vero e GPX reali Strava/Garmin; pulizia facoltativa di ordini e
   recensioni di prova; pulizia annuale della copia su Drive (entro dicembre 2027). Facoltativo: banner di Natale più festivo.
@@ -80,6 +79,8 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 11/12/2026 — **Mittente dei pacchi**: Lito spedisce da Cervia come Traccia (se cambia per Traccia cambia anche per Lito);
+  testi legali con Tivoli (RM), residenza di Daniele. Decisione di Daniele. (comune, Lito)
 - 11/12/2026 — **Verifica di coerenza dei tre siti**: testo della rete di sicurezza allineato alla realtà (~2 avvii al giorno)
   in `REGOLE_COMUNI.md`, README e istruzioni dei siti; copia su Drive solo Traccia (sez. 3); condizioni di Lito con la data
   «Ultimo aggiornamento» come Traccia (Lito 0.3.1); voci superate tolte da `STATO.md` di Traccia e Fiatone. (comune, Lito, Traccia, Fiatone)

@@ -58,7 +58,8 @@ va spostata in `common.css`.
 ## 3. Testi legali (uguali nella sostanza)
 
 - Venditore e titolare: Daniele Salvati, Tivoli (RM), info@fiatone.it; privato occasionale senza partita IVA,
-  prezzo finale senza IVA. Il mittente dei pacchi può essere diverso (Traccia spedisce da Cervia).
+  prezzo finale senza IVA. Il mittente dei pacchi è diverso: Lito e Traccia spediscono da Cervia (RA),
+  dove Daniele lavora; se cambia per Traccia cambia anche per Lito.
 - Recesso escluso per prodotto personalizzato (art. 59, comma 1, lettera c, Codice del Consumo).
 - Danni o difetti: segnalazione entro 14 giorni dalla consegna con codice ordine e foto; reclami: risposta entro 7 giorni lavorativi.
 - Pagine `condizioni.html` e `privacy.html` con la stessa struttura numerata; privacy con titolare, dati, destinatari
@@ -191,3 +192,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 11/12/2026 — Rete di sicurezza descritta com'è davvero: il workflow "Sincronizza fiatone-comune" è programmato ogni 15 minuti ma
   GitHub lo avvia circa 2 volte al giorno; resta solo una riserva, perché la sincronizzazione la fa Claude e la pubblicazione usa
   sempre i file comuni aggiornati. Copia su Drive (sezione 3) solo per Traccia.
+- 11/12/2026 — Lito spedisce da Cervia come Traccia; nei testi legali resta Tivoli (RM), residenza di Daniele (sezione 3). Decisione di Daniele.
