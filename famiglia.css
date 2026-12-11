@@ -1,0 +1,39 @@
+/* fiatone-comune · famiglia.css
+   Barra "famiglia" in cima ai tre siti (fiatone.it, Lito, Traccia): link sottili agli altri siti, stile Apple.
+   FONTE UNICA: https://github.com/danittm/fiatone-comune — copiata in public/famiglia.css da tools/sync-comune.sh.
+   Markup (uguale nei tre siti, la voce del sito corrente ha aria-current="page"):
+   <div class="famiglia" role="navigation" aria-label="I siti di fiatone.it">
+     <a href="https://fiatone.it/" data-sito="fiatone">Fiatone<span> · fotografia sportiva</span></a>
+     <a href="https://fiatone.it/traccia/" data-sito="traccia">Traccia<span> · medagliere 3D</span></a>
+     <a href="https://fiatone.it/lito/" data-sito="lito">Lito<span> · litofanie a colori</span></a>
+   </div> */
+.famiglia {
+  position: relative;
+  z-index: 40;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 4vw, 40px);
+  padding: 0 16px;
+  background: #0b0b0c;
+  font: 500 12px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+  letter-spacing: -.005em;
+  white-space: nowrap;
+}
+.famiglia a {
+  display: inline-block;
+  line-height: 34px;
+  color: #a1a1a6;
+  text-decoration: none;
+  transition: color .18s ease;
+}
+.famiglia a span { color: #6e6e73; transition: color .18s ease; }
+.famiglia a:hover, .famiglia a:hover span { color: #f5f5f7; }
+.famiglia a[aria-current] { color: #f5f5f7; }
+.famiglia a:focus-visible { outline: 2px solid #ff5a1f; outline-offset: -2px; border-radius: 4px; }
+@media (max-width: 560px) { .famiglia a span { display: none; } }
+
+/* INTERRUTTORE LITO: finché Lito è in Sandbox il suo link resta nascosto negli altri siti.
+   Per accenderlo cancella la regola qui sotto, poi commit, push e sincronizzazione dei tre siti. */
+.famiglia a[data-sito="lito"]:not([aria-current]) { display: none; }

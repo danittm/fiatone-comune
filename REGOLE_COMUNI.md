@@ -34,6 +34,7 @@ Rete di sicurezza automatica, in ciascun sito:
 |---|---|---|
 | `common.css` | `public/common.css` (non nel sito principale, che ha `CSS=no` in `comune.conf`) | token (colori, font, raggi), topbar e marchio, hero, eyebrow, pulsanti, sezioni, card "come funziona", configuratore (pannello, passi, riepilogo prezzi), consensi, avvisi Sandbox, pagamento, recensioni, FAQ, pagine legali, pagina ordine, footer scuro, banner di Natale |
 | `REGOLE_COMUNI.md` | `REGOLE_COMUNI.md` | queste regole |
+| `famiglia.css` | `public/famiglia.css` (tutti e tre i siti, anche il principale) | barra «famiglia» in cima alla home: link agli altri due siti e interruttore del link a Lito (sezione 2) |
 | `headers.php` | `public/_headers.php` | header di sicurezza (HSTS, nosniff, X-Frame-Options, Referrer-Policy, CSP minima, Permissions-Policy) |
 | `tools/sync-comune.sh`, `tools/check-comune.sh` | stessi percorsi | sincronizzazione e controllo |
 | `sync-comune.yml` | `.github/workflows/sync-comune.yml` | sincronizzazione automatica (copiato a mano: i workflow non si aggiornano da soli) |
@@ -53,6 +54,11 @@ va spostata in `common.css`.
 - Titoli di sezione: eyebrow in maiuscoletto + titolo con una parola in `<em>` (arancione).
 - Tono: italiano, diretto, seconda persona, frasi brevi; niente promesse o numeri non confermati; niente recensioni inventate.
 - Immagini di persone solo con consenso; immagini illustrative dichiarate come tali.
+- Barra «famiglia» (tutti e tre i siti, `famiglia.css`): striscia nera sottile (34 px) in cima alla home, sopra l'intestazione,
+  con Fiatone · Traccia · Lito; la voce del sito corrente è bianca (`aria-current="page"`). Scorre via con la pagina
+  (in fiatone.it la barra di navigazione fissa scende di 34 px solo in cima). Il markup è uguale nei tre siti (commento in testa
+  a `famiglia.css`). **Interruttore Lito**: finché Lito è in Sandbox il suo link è nascosto negli altri siti da una regola di
+  `famiglia.css`; per accenderlo si cancella quella regola, poi commit, push e sincronizzazione.
 - Banner di Natale: si nasconde da solo dal 27 dicembre; un'eventuale data limite compare solo in live con vendite attive.
 
 ## 3. Testi legali (uguali nella sostanza)
@@ -129,6 +135,7 @@ va spostata in `common.css`.
 
 - Landing per gli organizzatori di gare (agenzia fotografica Fiatone) + `foto/` (reindirizzamento del QR alla galleria).
   Grafica propria (stile Apple), non usa `common.css`.
+- Barra «famiglia» in cima (sezione 2); il banner verso Traccia compare solo alle prime visite e sparisce da solo.
 - Footer con link a Lito e Traccia facoltativo; marchio e colori: arancione `#FF5A1F`, nero `#0B0B0C`, chiaro `#F5F5F7`.
 - Tono verso gli organizzatori: italiano, "voi" rivolto all'associazione, parla l'agenzia ("noi"), emozionale/sportivo;
   parole vietate: gratis, vendita, incassi, guadagno, anticipo (controllate dai test). Niente numeri né promesse non confermati.
@@ -193,3 +200,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
   GitHub lo avvia circa 2 volte al giorno; resta solo una riserva, perché la sincronizzazione la fa Claude e la pubblicazione usa
   sempre i file comuni aggiornati. Copia su Drive (sezione 3) solo per Traccia.
 - 11/12/2026 — Lito spedisce da Cervia come Traccia; nei testi legali resta Tivoli (RM), residenza di Daniele (sezione 3). Decisione di Daniele.
+- 11/12/2026 — Barra «famiglia» con i link tra i tre siti (`famiglia.css`, copiata anche nel sito principale); link a Lito nascosto finché Lito è in Sandbox, con un solo interruttore in `famiglia.css`. Decisione di Daniele.

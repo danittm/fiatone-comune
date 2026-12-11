@@ -6,7 +6,7 @@ RAW="https://raw.githubusercontent.com/danittm/fiatone-comune/main"
 bad=0
 CSS=yes
 [ -f comune.conf ] && grep -q '^CSS=no' comune.conf && CSS=no
-PAIRS="REGOLE_COMUNI.md:REGOLE_COMUNI.md headers.php:public/_headers.php"
+PAIRS="REGOLE_COMUNI.md:REGOLE_COMUNI.md famiglia.css:public/famiglia.css headers.php:public/_headers.php"
 [ "$CSS" = yes ] && PAIRS="common.css:public/common.css $PAIRS"
 for pair in $PAIRS; do
   from="${pair%%:*}"; to="${pair#*:}"

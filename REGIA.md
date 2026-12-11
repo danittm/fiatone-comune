@@ -31,7 +31,7 @@ Parole che indicano il progetto:
 - **Fiatone**: sostituire le foto del sito con 6-8 foto vere di gare podistiche (oggi ciclismo, nuoto, equitazione);
   togliere dal server i file non più usati; ripulire il CSS non usato. Prima gara coperta registrata: Vignola, 05/12/2026
   (fuori dai test). Vecchi secret FTP già tolti il 02/12/2026. Daniele: vedere dal telefono il banner verso Traccia
-  (in fondo alla pagina «v. 10/12b»).
+  (in fondo alla pagina «v. 11/12»), ora a scomparsa, e la barra famiglia in cima.
 - **Lito**: prototipo, solo Sandbox, vendite spente. Il live non va attivato finché i bloccanti non sono chiusi:
   - **Scheduler**: il cron di GitHub parte solo ~2 volte al giorno; dal 09/12/2026 la manutenzione ordini parte anche
     dalle visite (max ogni 30 minuti), heartbeat per il live a 26 ore. Verificato online il 09/12/2026 (pannello: «Ultima manutenzione» riuscita).
@@ -60,7 +60,7 @@ Parole che indicano il progetto:
 Le idee e le implementazioni da valutare più avanti stanno nella sezione **"Idee future"** del file di stato di ogni progetto
 (Fiatone `STATO.md`, Lito `STATO_PROGETTO.md`, Traccia `STATO.md`), una riga per idea con data, stato (da valutare,
 rimandata, scartata) e note. Qui solo le idee che toccano più progetti:
-- Link dalla home di fiatone.it a Lito e Traccia: Traccia fatto il 10/12/2026 (banner); Lito solo dopo il live.
+- Link tra i tre siti: barra «famiglia» dall'11/12/2026; il link a Lito si accende al live (regola «INTERRUTTORE LITO» in `famiglia.css`).
 - 09/12/2026 — Regalo senza GPX anche in Lito (buono prepagato, la foto la carica chi lo riceve) — da valutare dopo il live di Lito
   e dopo la prova del regalo in Traccia. Nota in "Idee future" di `lito/STATO_PROGETTO.md`.
 - 07/12/2026 — Rimborsi PayPal visibili nel pannello, email di annullamento al cliente, modulo di contatto per assistenza e informazioni (Traccia e Lito) — da valutare. Dettagli in "Idee future" di `traccia/STATO.md`.
@@ -79,6 +79,10 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 11/12/2026 — **Barra «famiglia»** con i link tra i tre siti (`famiglia.css` nel comune, copiata anche nel sito principale da
+  `sync-comune.sh`); link a Lito nascosto finché Lito è in Sandbox (interruttore unico in `famiglia.css`). Banner verso Traccia su
+  fiatone.it: sparisce dopo 8 secondi e non ricompare per 7 giorni. Versioni: Lito 0.4.0, Traccia 2.2.0, Fiatone `v. 11/12`.
+  (comune, Lito, Traccia, Fiatone)
 - 11/12/2026 — **Mittente dei pacchi**: Lito spedisce da Cervia come Traccia (se cambia per Traccia cambia anche per Lito);
   testi legali con Tivoli (RM), residenza di Daniele. Decisione di Daniele. (comune, Lito)
 - 11/12/2026 — **Verifica di coerenza dei tre siti**: testo della rete di sicurezza allineato alla realtà (~2 avvii al giorno)
