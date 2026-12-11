@@ -97,6 +97,9 @@ va spostata in `common.css`.
   chiave sparisce dalla barra degli indirizzi, cambiare `ADMIN_KEY` invalida link e cookie. Senza `ADMIN_KEY` il pannello
   si apre con la sola password. Pagina, `admin.js.php` e `admin.css.php` sono file PHP (nessun file statico in `admin/`).
   A ogni accesso riuscito parte un'email di avviso a `ORDER_TO` con data, indirizzo e browser.
+- Pannello unico: in cima ai pannelli di Lito e Traccia le schede «Lito | Traccia» (`admin_tabs()` in `_admin_gate.php`);
+  un clic apre il pannello dell'altro sito. Colori per sito: Lito blu `#1f6feb`, Traccia arancione `#ff5b14` (accenti,
+  pulsanti, sfondo). Password, link segreto, sessione ed email di accesso restano separati per sito.
 - Pannello: nella scheda dell'ordine un registro con tappe spuntate (ricevuto, pagamento, stati fino a consegnato) e
   cronologia completa (stati, email con esito, modifiche o nuove foto). Email al cliente solo a Spedito e Consegnato.
 - Manutenzione automatica (pagamenti incerti, email da ritentare, conservazione dei dati): parte dalle visite
@@ -209,3 +212,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 11/12/2026 — Lito spedisce da Cervia come Traccia; nei testi legali resta Tivoli (RM), residenza di Daniele (sezione 3). Decisione di Daniele.
 - 11/12/2026 — Barra «famiglia» con i link tra i tre siti (`famiglia.css`, copiata anche nel sito principale); link a Lito nascosto finché Lito è in Sandbox, con un solo interruttore in `famiglia.css`. Decisione di Daniele.
 - 11/12/2026 — Link segreto del pannello (`admin_gate.php`, sezione 4) e email di avviso a ogni accesso, in Lito e Traccia. Decisione di Daniele.
+- 11/12/2026 — Pannello unico: schede «Lito | Traccia» in cima ai due pannelli e un colore per sito (sezione 4); accessi separati. Decisione di Daniele.

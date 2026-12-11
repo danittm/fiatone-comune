@@ -79,6 +79,8 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 11/12/2026 — **Pannello unico Lito + Traccia**: schede «Lito | Traccia» in cima ai due pannelli (`admin_tabs()` in
+  `admin_gate.php` del comune), Lito blu e Traccia arancione; password, link segreto e sessioni restano separati. Lito 0.5.1, Traccia 2.3.1.
 - 11/12/2026 — **Pannello nascosto da un link segreto** (`admin_gate.php` nel comune → `public/_admin_gate.php`): senza il
   cookie del link pannello e API rispondono 404; email di avviso a ogni accesso riuscito. Versioni: Lito 0.5.0, Traccia 2.3.0.
   `ADMIN_KEY` messa da Daniele nei due siti e verificato online lo stesso giorno. (comune, Lito, Traccia)
