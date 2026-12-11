@@ -79,6 +79,9 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 11/12/2026 — **Pannelli coerenti + Andamento**: admin di Lito rifatto sul modello di Traccia (elenco + scheda ordine);
+  in entrambi miniature e icone di stato nell'elenco e scheda «Andamento» con grafici (`admin_comune.php` nel comune →
+  `public/_admin_comune.php`, sincronizzato da `sync-comune.sh`). Traccia: nuova API `admin/api.php?a=img` (anteprima). Lito 0.6.0, Traccia 2.4.0.
 - 11/12/2026 — **Pannello unico Lito + Traccia**: schede «Lito | Traccia» in cima ai due pannelli (`admin_tabs()` in
   `admin_gate.php` del comune), Lito blu e Traccia arancione; password, link segreto e sessioni restano separati. Lito 0.5.1, Traccia 2.3.1.
 - 11/12/2026 — **Pannello nascosto da un link segreto** (`admin_gate.php` nel comune → `public/_admin_gate.php`): senza il

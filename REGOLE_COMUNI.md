@@ -35,7 +35,8 @@ Rete di sicurezza automatica, in ciascun sito:
 | `common.css` | `public/common.css` (non nel sito principale, che ha `CSS=no` in `comune.conf`) | token (colori, font, raggi), topbar e marchio, hero, eyebrow, pulsanti, sezioni, card "come funziona", configuratore (pannello, passi, riepilogo prezzi), consensi, avvisi Sandbox, pagamento, recensioni, FAQ, pagine legali, pagina ordine, footer scuro, banner di Natale |
 | `REGOLE_COMUNI.md` | `REGOLE_COMUNI.md` | queste regole |
 | `famiglia.css` | `public/famiglia.css` (tutti e tre i siti, anche il principale) | barra «famiglia» in cima alla home: link agli altri due siti e interruttore del link a Lito (sezione 2) |
-| `admin_gate.php` | `public/_admin_gate.php` (solo Lito e Traccia, i siti con `public/admin`) | link segreto del pannello (sezione 4) |
+| `admin_gate.php` | `public/_admin_gate.php` (solo Lito e Traccia, i siti con `public/admin`) | link segreto del pannello e schede «Lito \| Traccia» (sezione 4) |
+| `admin_comune.php` | `public/_admin_comune.php` (solo Lito e Traccia) | parti comuni del pannello: scheda «Andamento» (grafici) e miniature dell'elenco, incluse da `admin.js.php` e `admin.css.php` (sezione 4) |
 | `headers.php` | `public/_headers.php` | header di sicurezza (HSTS, nosniff, X-Frame-Options, Referrer-Policy, CSP minima, Permissions-Policy) |
 | `tools/sync-comune.sh`, `tools/check-comune.sh` | stessi percorsi | sincronizzazione e controllo |
 | `sync-comune.yml` | `.github/workflows/sync-comune.yml` | sincronizzazione automatica (copiato a mano: i workflow non si aggiornano da soli) |
@@ -100,6 +101,11 @@ va spostata in `common.css`.
 - Pannello unico: in cima ai pannelli di Lito e Traccia le schede «Lito | Traccia» (`admin_tabs()` in `_admin_gate.php`);
   un clic apre il pannello dell'altro sito. Colori per sito: Lito blu `#1f6feb`, Traccia arancione `#ff5b14` (accenti,
   pulsanti, sfondo). Password, link segreto, sessione ed email di accesso restano separati per sito.
+- Pannelli uguali (dall'11/12/2026 il modello è quello di Traccia): elenco ordini con filtri, ricerca, CSV e miniatura
+  (foto di Lito, anteprima del medagliere di Traccia), icona dello stato; scheda dell'ordine a due colonne (registro,
+  avanzamento con «Segna come», email, note | file e pacco, prodotto, cliente e pagamento); menu Ordini, Andamento,
+  Recensioni, Impostazioni (Traccia anche Regali). «Andamento» (`admin_comune.php`): ordini, incassi, ultimi 30 giorni,
+  da evadere, grafici per settimana o mese e per stato; esclusi pagamenti in sospeso e annullati, ordini di prova a scelta.
 - Pannello: nella scheda dell'ordine un registro con tappe spuntate (ricevuto, pagamento, stati fino a consegnato) e
   cronologia completa (stati, email con esito, modifiche o nuove foto). Email al cliente solo a Spedito e Consegnato.
 - Manutenzione automatica (pagamenti incerti, email da ritentare, conservazione dei dati): parte dalle visite
@@ -213,3 +219,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 11/12/2026 — Barra «famiglia» con i link tra i tre siti (`famiglia.css`, copiata anche nel sito principale); link a Lito nascosto finché Lito è in Sandbox, con un solo interruttore in `famiglia.css`. Decisione di Daniele.
 - 11/12/2026 — Link segreto del pannello (`admin_gate.php`, sezione 4) e email di avviso a ogni accesso, in Lito e Traccia. Decisione di Daniele.
 - 11/12/2026 — Pannello unico: schede «Lito | Traccia» in cima ai due pannelli e un colore per sito (sezione 4); accessi separati. Decisione di Daniele.
+- 11/12/2026 — Pannelli uguali sul modello di Traccia, miniature e icone di stato nell'elenco, scheda «Andamento» con grafici comune (`admin_comune.php`, sezione 4). Decisione di Daniele.
