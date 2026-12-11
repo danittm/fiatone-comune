@@ -16,7 +16,7 @@ Repository pubblico: niente segreti, password o dati dei clienti.
 | Istruzioni | `CLAUDE.md` | `AGENTS.md` (+ `CLAUDE.md`) | `CLAUDE.md` | `CLAUDE.md` |
 | Stato | `STATO.md` | `STATO_PROGETTO.md` (+ `COLLAUDI.md`) | `STATO.md` | registro in `REGOLE_COMUNI.md` |
 | Test | `sh tests/site_test.sh` | `php tests/api_test.php` | `php tests/api_test.php` | — |
-| Project claude.ai | "Fiatone · Lito · Traccia" (unico) | idem | idem | idem |
+| Project claude.ai | "Regia Fiatone" (unico) | idem | idem | idem |
 | Fase | online, foto vere da sostituire | prototipo, solo Sandbox, vendite spente | in vendita, PayPal Live dal 07/12/2026 | — |
 
 Parole che indicano il progetto:
@@ -53,7 +53,8 @@ Parole che indicano il progetto:
 - **Comune**: il cron di GitHub parte solo ~2 volte al giorno (verificato 09/12/2026 su Lito): "Sincronizza fiatone-comune"
   non gira davvero ogni 15 minuti come dice `REGOLE_COMUNI.md` sez. 1. Da decidere se correggere il testo o la rete di sicurezza.
   Artefatto «Project status» (https://claude.ai/artifact/NGzULBRHv1S2iKzV7mpxKT) fermo al 09/12/2026: da ripubblicare.
-  Project claude.ai: Daniele aggiorna le istruzioni del Project unico e chiude i due Project vecchi (`01a226d2…` e `01a23552…`).
+  Project claude.ai: dall'11/12/2026 il Project di riferimento è «Regia Fiatone» (al posto di «Fiatone · Lito · Traccia»).
+  Daniele chiude i Project vecchi («Fiatone · Lito · Traccia», `01a226d2…` e `01a23552…`).
 
 ## Idee future
 
@@ -79,6 +80,8 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 11/12/2026 — **Project «Regia Fiatone»**: diventa il Project claude.ai di riferimento al posto di «Fiatone · Lito · Traccia»;
+  aggiornati `REGIA.md`, `CLAUDE.md` e `STATO.md` di Fiatone e Traccia (Lito non lo nominava). (comune, Traccia, Fiatone)
 - 11/12/2026 — **Riordino della regia**: un solo Project claude.ai per i tre progetti; autore dei commit unico (`REGOLE_COMUNI.md`
   sez. 5); documenti superati corretti in Lito e Traccia; lavori in sospeso riportati nei file di stato. (comune, Lito, Traccia, Fiatone)
 - 10/12/2026 — **Banner verso Traccia sulla home di fiatone.it** (Fiatone, rimanda a Traccia; `c1ac0fc`): riquadro fisso in basso
