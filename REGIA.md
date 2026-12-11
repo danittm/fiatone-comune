@@ -43,6 +43,7 @@ Parole che indicano il progetto:
     (`410c838`, 04/12/2026); privacy riallineata a Traccia il 09/12/2026. Da verificare con la prima cancellazione reale;
     restano da verificare condizioni e trasferimenti verso MakerWorld.
   - Dopo i bloccanti: versioni dell'ordine come in Traccia (rimandato il 03/12/2026).
+  - Da chiedere a Daniele prima del live: da dove spedisce Lito (Cervia come Traccia?). I repository non lo dicono.
 - **Traccia**: in vendita con PayPal Live dal 07/12/2026 (ordine vero di collaudo riuscito). Aperti: link tracking dei
   corrieri alla prima spedizione; prova 3D su smartphone vero e GPX reali Strava/Garmin; pulizia facoltativa di ordini e
   recensioni di prova; pulizia annuale della copia su Drive (entro dicembre 2027). Facoltativo: banner di Natale più festivo.
@@ -50,9 +51,8 @@ Parole che indicano il progetto:
   di un legale (scelta di Daniele). Restano a Daniele: 1 regalo vero da 39,80 € rimborsato (per ultimo); domanda al
   commercialista su incassi e IVA dei regali; chiavi PayPal Sandbox da rigenerare. Il checkout dei pagamenti è stato riordinato (`paypal_capture_verified` + `finalize_order`): da controllare al
   primo ordine vero.
-- **Comune**: il cron di GitHub parte solo ~2 volte al giorno (verificato 09/12/2026 su Lito): "Sincronizza fiatone-comune"
-  non gira davvero ogni 15 minuti come dice `REGOLE_COMUNI.md` sez. 1. Da decidere se correggere il testo o la rete di sicurezza.
-  Artefatto «Project status» (https://claude.ai/artifact/NGzULBRHv1S2iKzV7mpxKT) fermo al 09/12/2026: da ripubblicare.
+- **Comune**: testo della rete di sicurezza corretto l'11/12/2026 (il workflow parte circa 2 volte al giorno, resta una riserva).
+  Artefatto «Project status» (https://claude.ai/artifact/NGzULBRHv1S2iKzV7mpxKT) ripubblicato con lo stato dell'11/12/2026.
   Project claude.ai: dall'11/12/2026 il Project di riferimento è «Regia Fiatone» (al posto di «Fiatone · Lito · Traccia»).
   Daniele chiude i Project vecchi («Fiatone · Lito · Traccia», `01a226d2…` e `01a23552…`).
 
@@ -80,6 +80,9 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 11/12/2026 — **Verifica di coerenza dei tre siti**: testo della rete di sicurezza allineato alla realtà (~2 avvii al giorno)
+  in `REGOLE_COMUNI.md`, README e istruzioni dei siti; copia su Drive solo Traccia (sez. 3); condizioni di Lito con la data
+  «Ultimo aggiornamento» come Traccia (Lito 0.3.1); voci superate tolte da `STATO.md` di Traccia e Fiatone. (comune, Lito, Traccia, Fiatone)
 - 11/12/2026 — **Versione nel footer** (regola sez. 5): a ogni modifica online si aumenta in tutti e tre i siti. Allineate
   le versioni ferme: Lito 0.2.0 → 0.3.0, Traccia 2.0.2 → 2.1.0; Fiatone già aggiornata (`v. 10/12b`). Istruzioni dei siti aggiornate. (comune, Lito, Traccia, Fiatone)
 - 11/12/2026 — **Project «Regia Fiatone»**: diventa il Project claude.ai di riferimento al posto di «Fiatone · Lito · Traccia»;

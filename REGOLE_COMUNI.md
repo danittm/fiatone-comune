@@ -19,11 +19,12 @@ Ordine di lavoro:
 
 Chi lavora con Claude non deve fare nulla a mano: **Claude fa commit, push e sincronizzazione** in tutti e tre
 i repository (comune, Lito, Traccia, Fiatone) nella stessa sessione, e verifica i siti online. Se la sessione non può
-scrivere in un repository, ci pensa la rete di sicurezza qui sotto entro 15 minuti: verificalo comunque.
+scrivere in un repository, ci pensa la rete di sicurezza qui sotto, di solito entro qualche ora: verificalo comunque.
 
 Rete di sicurezza automatica, in ciascun sito:
-- workflow **"Sincronizza fiatone-comune"** (ogni 15 minuti e su richiesta): se i file comuni sono cambiati li copia,
-  fa commit e push (github-actions[bot]) e ripubblica il sito;
+- workflow **"Sincronizza fiatone-comune"** (programmato ogni 15 minuti, ma GitHub in pratica lo avvia circa 2 volte
+  al giorno; si può avviare anche a mano): se i file comuni sono cambiati li copia, fa commit e push
+  (github-actions[bot]) e ripubblica il sito;
 - workflow di **pubblicazione**: usa sempre i file comuni più recenti al momento del caricamento e segnala
   con un avviso se la copia nel repository è indietro.
 
@@ -67,7 +68,7 @@ va spostata in `common.css`.
 - Conservazione: i dati del cliente (nome, email, telefono, indirizzo, note, nome sul prodotto) diventano anonimi
   26 mesi dopo la chiusura dell'ordine (consegna o annullamento; 2 anni di garanzia legale + margine), in automatico;
   restano codice, date, importi e dati non personali. I file di produzione hanno tempi propri del prodotto
-  (foto e STL: 90 giorni dopo la chiusura, uguale per tutti i prodotti). Copia su Drive: stessi tempi,
+  (foto e STL: 90 giorni dopo la chiusura, uguale per tutti i prodotti). Copia su Drive (solo Traccia; Lito non la fa): stessi tempi,
   pulizia manuale almeno una volta l'anno. La privacy scrive i tempi in chiaro.
 
 ## 4. Logiche comuni (da tenere uguali a mano)
@@ -187,3 +188,6 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 09/12/2026 — Manutenzione dalle visite e riga «Ultima manutenzione» nel pannello (sezione 4), in Lito e Traccia. Il cron di GitHub non basta: parte circa 2 volte al giorno.
 - 11/12/2026 — Autore dei commit unico in tutti i repository: l'email noreply di danittm (sezione 5).
 - 11/12/2026 — Numero di versione nel footer aumentato a ogni modifica online, in tutti e tre i siti (sezione 5). Decisione di Daniele.
+- 11/12/2026 — Rete di sicurezza descritta com'è davvero: il workflow "Sincronizza fiatone-comune" è programmato ogni 15 minuti ma
+  GitHub lo avvia circa 2 volte al giorno; resta solo una riserva, perché la sincronizzazione la fa Claude e la pubblicazione usa
+  sempre i file comuni aggiornati. Copia su Drive (sezione 3) solo per Traccia.
