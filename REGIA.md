@@ -50,8 +50,6 @@ Parole che indicano il progetto:
   di un legale (scelta di Daniele). Restano a Daniele: 1 regalo vero da 39,80 € rimborsato (per ultimo); domanda al
   commercialista su incassi e IVA dei regali; chiavi PayPal Sandbox da rigenerare. Il checkout dei pagamenti è stato riordinato (`paypal_capture_verified` + `finalize_order`): da controllare al
   primo ordine vero.
-- **Link segreto del pannello** (Lito e Traccia, 11/12/2026): Daniele mette il secret `ADMIN_KEY` nell'Environment
-  `produzione` di entrambi, ripubblica e apre il link una volta per dispositivo. Finché manca, il pannello si apre con la sola password.
 - **Comune**: testo della rete di sicurezza corretto l'11/12/2026 (il workflow parte circa 2 volte al giorno, resta una riserva).
   Artefatto «Project status» (https://claude.ai/artifact/NGzULBRHv1S2iKzV7mpxKT) ripubblicato con lo stato dell'11/12/2026.
   Project claude.ai: dall'11/12/2026 il Project di riferimento è «Regia Fiatone» (al posto di «Fiatone · Lito · Traccia»).
@@ -83,7 +81,7 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 - 11/12/2026 — **Pannello nascosto da un link segreto** (`admin_gate.php` nel comune → `public/_admin_gate.php`): senza il
   cookie del link pannello e API rispondono 404; email di avviso a ogni accesso riuscito. Versioni: Lito 0.5.0, Traccia 2.3.0.
-  Attivo solo dopo che Daniele mette il secret `ADMIN_KEY` nei due repository. (comune, Lito, Traccia)
+  `ADMIN_KEY` messa da Daniele nei due siti e verificato online lo stesso giorno. (comune, Lito, Traccia)
 - 11/12/2026 — **Barra «famiglia»** con i link tra i tre siti (`famiglia.css` nel comune, copiata anche nel sito principale da
   `sync-comune.sh`); link a Lito nascosto finché Lito è in Sandbox (interruttore unico in `famiglia.css`). Banner verso Traccia su
   fiatone.it: sparisce dopo 8 secondi e non ricompare per 7 giorni. Versioni: Lito 0.4.0, Traccia 2.2.0, Fiatone `v. 11/12`.
