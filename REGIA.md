@@ -48,7 +48,7 @@ Parole che indicano il progetto:
   recensioni di prova; pulizia annuale della copia su Drive (entro dicembre 2027). Facoltativo: banner di Natale più festivo.
   **Regalo senza GPX**: acceso dal 09/12/2026 (`GIFTS_ENABLED=true`, `0853c57`); testi legali pubblicati senza verifica
   di un legale (scelta di Daniele). Restano a Daniele: 1 regalo vero da 39,80 € rimborsato (per ultimo); domanda al
-  commercialista su incassi e IVA dei regali; chiavi PayPal Sandbox da rigenerare. Il checkout dei pagamenti è stato riordinato (`paypal_capture_verified` + `finalize_order`): da controllare al
+  commercialista su incassi e IVA dei regali (non bloccante, più avanti). Chiavi PayPal Sandbox rigenerate (11/12/2026). Il checkout dei pagamenti è stato riordinato (`paypal_capture_verified` + `finalize_order`): da controllare al
   primo ordine vero.
 - **Comune**: testo della rete di sicurezza corretto l'11/12/2026 (il workflow parte circa 2 volte al giorno, resta una riserva).
   Artefatto «Project status» (https://claude.ai/artifact/NGzULBRHv1S2iKzV7mpxKT) ripubblicato con lo stato dell'11/12/2026.
