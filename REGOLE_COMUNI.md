@@ -101,6 +101,9 @@ va spostata in `common.css`.
   `index.html`), pannello `admin/index.php`, pagine `.php` e `api/_lib.php`. nginx ignora `.htaccess`: le pagine `.html`
   aperte direttamente non hanno header; HSTS vale comunque per tutto fiatone.it dalla prima visita.
 - Ogni push su `main` pubblica: prima i test, poi commit, push e verifica del sito.
+- Autore dei commit, in tutti i repository e da qualunque strumento: `danittm <352024926+danittm@users.noreply.github.com>`
+  (es. `git -c user.name=danittm -c user.email=352024926+danittm@users.noreply.github.com commit`). Con un altro autore
+  si rischia di perdere i workflow pianificati di GitHub.
 - Il job `deploy` usa l'Environment GitHub `produzione` (solo branch `main`): `FTP_PASSWORD` e gli altri secret
   del deploy stanno lì, non tra i secret del repository. Password FTP lunga, casuale, diversa da quella del pannello Register.it.
 - Stesso server e utente per i tre siti: `fiaton.ftp.tb-hosting.com`, `fiatoneit@fiatoneit`, secret `FTP_PASSWORD` nell'Environment `produzione` di ciascun repository.
@@ -178,3 +181,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 03/12/2026 — Pulsante chiaro del banner di Natale con testo scuro fisso (in modalità scura era bianco su bianco); simbolo ✳ sempre come testo (`&#xFE0E;`), non come emoji verde su iPhone.
 - 09/12/2026 — Sezione 5 corretta: `FTP_PASSWORD` sta nell'Environment `produzione` di ciascun repository, non tra i secret del repository (password già ruotata il 02/12/2026).
 - 09/12/2026 — Manutenzione dalle visite e riga «Ultima manutenzione» nel pannello (sezione 4), in Lito e Traccia. Il cron di GitHub non basta: parte circa 2 volte al giorno.
+- 11/12/2026 — Autore dei commit unico in tutti i repository: l'email noreply di danittm (sezione 5).

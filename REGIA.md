@@ -16,7 +16,7 @@ Repository pubblico: niente segreti, password o dati dei clienti.
 | Istruzioni | `CLAUDE.md` | `AGENTS.md` (+ `CLAUDE.md`) | `CLAUDE.md` | `CLAUDE.md` |
 | Stato | `STATO.md` | `STATO_PROGETTO.md` (+ `COLLAUDI.md`) | `STATO.md` | registro in `REGOLE_COMUNI.md` |
 | Test | `sh tests/site_test.sh` | `php tests/api_test.php` | `php tests/api_test.php` | — |
-| Project claude.ai | "Fiatone" | "Lito" | — | — |
+| Project claude.ai | "Fiatone · Lito · Traccia" (unico) | idem | idem | idem |
 | Fase | online, foto vere da sostituire | prototipo, solo Sandbox, vendite spente | in vendita, PayPal Live dal 07/12/2026 | — |
 
 Parole che indicano il progetto:
@@ -26,17 +26,19 @@ Parole che indicano il progetto:
 - **Comune** (o tutti e tre): marchio, logo, colori, font, `common.css`, testi legali, privacy, condizioni, checkout, PayPal, deploy, Register.it, SFTP.
 - Se una richiesta è ambigua, la regia chiede a quale progetto si riferisce prima di toccare file.
 
-## Lavori aperti (sintesi, dettagli nei file di stato; aggiornata il 09/12/2026)
+## Lavori aperti (sintesi, dettagli nei file di stato; aggiornata il 11/12/2026)
 
 - **Fiatone**: sostituire le foto del sito con 6-8 foto vere di gare podistiche (oggi ciclismo, nuoto, equitazione);
   togliere dal server i file non più usati; ripulire il CSS non usato. Prima gara coperta registrata: Vignola, 05/12/2026
-  (fuori dai test). Vecchi secret FTP già tolti il 02/12/2026.
+  (fuori dai test). Vecchi secret FTP già tolti il 02/12/2026. Daniele: vedere dal telefono il banner verso Traccia
+  (in fondo alla pagina «v. 10/12b»).
 - **Lito**: prototipo, solo Sandbox, vendite spente. Il live non va attivato finché i bloccanti non sono chiusi:
   - **Scheduler**: il cron di GitHub parte solo ~2 volte al giorno; dal 09/12/2026 la manutenzione ordini parte anche
     dalle visite (max ogni 30 minuti), heartbeat per il live a 26 ore. Verificato online il 09/12/2026 (pannello: «Ultima manutenzione» riuscita).
   - **Collaudi aperti** (`COLLAUDI.md`): confronto del ritaglio con la foto caricata a MakerWorld; promemoria dello
-    scheduler (ritardo consegna, copie esterne); verifica della cancellazione a 90 giorni e degli ordini Sandbox a 7 giorni
-    senza visite; eliminazione manuale delle copie esterne (email, dispositivi, MakerWorld).
+    scheduler (ritardo consegna, copie esterne); verifica della cancellazione a 90 giorni dalla chiusura (ordine Sandbox
+    con data arretrata, oppure LI-261202-WSBY a inizio marzo 2027); eliminazione manuale delle copie esterne
+    (email, dispositivi, MakerWorld).
   - **Conservazione dati**: foto e file a 90 giorni dalla chiusura, dati del cliente anonimi a 26 mesi, come Traccia
     (`410c838`, 04/12/2026); privacy riallineata a Traccia il 09/12/2026. Da verificare con la prima cancellazione reale;
     restano da verificare condizioni e trasferimenti verso MakerWorld.
@@ -44,11 +46,14 @@ Parole che indicano il progetto:
 - **Traccia**: in vendita con PayPal Live dal 07/12/2026 (ordine vero di collaudo riuscito). Aperti: link tracking dei
   corrieri alla prima spedizione; prova 3D su smartphone vero e GPX reali Strava/Garmin; pulizia facoltativa di ordini e
   recensioni di prova; pulizia annuale della copia su Drive (entro dicembre 2027). Facoltativo: banner di Natale più festivo.
-  **Regalo senza GPX** (09/12/2026): da accendere con la variabile `GIFTS_ENABLED=true` (la imposta Daniele) dopo la prova Sandbox sul Mac riuscita; testi legali
-  pubblicati senza verifica di un legale (scelta di Daniele). Resta: 1 regalo vero da 39,80 € rimborsato (Daniele, per ultimo). Il checkout dei pagamenti è stato riordinato (`paypal_capture_verified` + `finalize_order`): da controllare al
+  **Regalo senza GPX**: acceso dal 09/12/2026 (`GIFTS_ENABLED=true`, `0853c57`); testi legali pubblicati senza verifica
+  di un legale (scelta di Daniele). Restano a Daniele: 1 regalo vero da 39,80 € rimborsato (per ultimo); domanda al
+  commercialista su incassi e IVA dei regali; chiavi PayPal Sandbox da rigenerare. Il checkout dei pagamenti è stato riordinato (`paypal_capture_verified` + `finalize_order`): da controllare al
   primo ordine vero.
 - **Comune**: il cron di GitHub parte solo ~2 volte al giorno (verificato 09/12/2026 su Lito): "Sincronizza fiatone-comune"
   non gira davvero ogni 15 minuti come dice `REGOLE_COMUNI.md` sez. 1. Da decidere se correggere il testo o la rete di sicurezza.
+  Artefatto «Project status» (https://claude.ai/artifact/NGzULBRHv1S2iKzV7mpxKT) fermo al 09/12/2026: da ripubblicare.
+  Project claude.ai: Daniele aggiorna le istruzioni del Project unico e chiude i due Project vecchi (`01a226d2…` e `01a23552…`).
 
 ## Idee future
 
@@ -74,6 +79,8 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 11/12/2026 — **Riordino della regia**: un solo Project claude.ai per i tre progetti; autore dei commit unico (`REGOLE_COMUNI.md`
+  sez. 5); documenti superati corretti in Lito e Traccia; lavori in sospeso riportati nei file di stato. (comune, Lito, Traccia, Fiatone)
 - 10/12/2026 — **Banner verso Traccia sulla home di fiatone.it** (Fiatone, rimanda a Traccia; `c1ac0fc`): riquadro fisso in basso
   "Cerchi Traccia? … Anche da regalare. Vai a Traccia →", chiudibile, nascosto sul modulo di contatto, più link nel footer.
   Eccezione voluta alla regola "il sito parla solo agli organizzatori". Se cambia il nome o l'indirizzo di Traccia, aggiornare anche lì.
