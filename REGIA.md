@@ -50,6 +50,7 @@ Parole che indicano il progetto:
   di un legale (scelta di Daniele). Restano a Daniele: 1 regalo vero da 39,80 € rimborsato (per ultimo); domanda al
   commercialista su incassi e IVA dei regali (non bloccante, più avanti). Chiavi PayPal Sandbox rigenerate (11/12/2026). Il checkout dei pagamenti è stato riordinato (`paypal_capture_verified` + `finalize_order`): da controllare al
   primo ordine vero.
+- **Design (12/12/2026)**: racconto allo scorrimento online in Lito e Traccia, Fiatone ritoccato. Da guardare da Daniele su iPhone e Mac (anche con «Riduci movimento»); dal cloud fiatone.it non è raggiungibile.
 - **Comune**: testo della rete di sicurezza corretto l'11/12/2026 (il workflow parte circa 2 volte al giorno, resta una riserva).
   Artefatto «Project status» (https://claude.ai/artifact/NGzULBRHv1S2iKzV7mpxKT) ripubblicato con lo stato dell'11/12/2026.
   Project claude.ai: dall'11/12/2026 il Project di riferimento è «Regia Fiatone» (al posto di «Fiatone · Lito · Traccia»).
@@ -79,6 +80,7 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 12/12/2026 — Nuovo design allo scorrimento (strada B, scelta di Daniele): racconto dopo l'hero in Traccia («dal percorso al muro») e Lito («la luce»), comparsa `.rv` delle sezioni, banner di Natale dopo la scena; Fiatone: scena iniziale al «voi», riquadro Traccia in basso (resta: è il prodotto da spingere). Bozze: Traccia https://claude.ai/artifact/3EBMSQr2Nu3m9dcxF2H6yQ, Lito https://claude.ai/artifact/PPWinwSJBd2dyRUNSoxtJR. (comune, Lito, Traccia, Fiatone)
 - 11/12/2026 — **Pannelli coerenti + Andamento**: admin di Lito rifatto sul modello di Traccia (elenco + scheda ordine);
   in entrambi miniature e icone di stato nell'elenco e scheda «Andamento» con grafici (`admin_comune.php` nel comune →
   `public/_admin_comune.php`, sincronizzato da `sync-comune.sh`). Traccia: nuova API `admin/api.php?a=img` (anteprima). Lito 0.6.0, Traccia 2.4.0.

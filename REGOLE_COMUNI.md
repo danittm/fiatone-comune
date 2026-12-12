@@ -50,7 +50,7 @@ va spostata in `common.css`.
 - Marchio: icona + nome in Archivo Black + "by fiatone.it" (Lito "Lito", Traccia "traccia"): regole complete nella sezione 8.
 - Struttura della home: topbar (Come funziona, prodotto, Domande, pulsante "Crea il tuo/la tua") → hero (eyebrow,
   titolo su due righe con punto finale, testo, prezzo "+ spedizione in Italia", pulsante scuro + pulsante contorno,
-  nota modalità pagamento, timbro "STAMPATO/A IN 3D ✳") → banner di Natale → Come funziona (3 card 01-02-03) →
+  nota modalità pagamento, timbro "STAMPATO/A IN 3D ✳") → racconto allo scorrimento → banner di Natale → Come funziona (3 card 01-02-03) →
   configuratore → dettagli prodotto (4 card + prezzo) → recensioni → FAQ (+/−) → footer scuro
   (Contatti, Privacy, Condizioni, Fiatone, Versione).
 - Titoli di sezione: eyebrow in maiuscoletto + titolo con una parola in `<em>` (arancione).
@@ -61,6 +61,13 @@ va spostata in `common.css`.
   (in fiatone.it la barra di navigazione fissa scende di 34 px solo in cima). Il markup è uguale nei tre siti (commento in testa
   a `famiglia.css`). **Interruttore Lito**: finché Lito è in Sandbox il suo link è nascosto negli altri siti da una regola di
   `famiglia.css`; per accenderlo si cancella quella regola, poi commit, push e sincronizzazione.
+- Racconto allo scorrimento (dal 12/12/2026): dopo l'hero una sola scena fissa (`.story` in `common.css`, `racconto.js` del sito)
+  che racconta il prodotto in cinque tempi mentre si scorre (Traccia: linea del GPX → forma → nome e tempo → medaglia → muro;
+  Lito: foto → ritaglio → spenta → accesa → pezzo unico). Regole: si animano solo opacità e trasformazioni (più il tratto della
+  linea); i calcoli girano solo mentre la scena è visibile; con «Riduci movimento» o senza JavaScript niente scena fissa,
+  testi in colonna e oggetto finito; nota «illustrativa» sotto la scena. Le altre sezioni compaiono con `.rv` (solo CSS, dove
+  supportato). Il configuratore, i pulsanti e i moduli non si animano mai. Fonti: Apple HIG «Motion», Chrome for Developers
+  «Scrollytelling», web.dev «Animation and motion».
 - Banner di Natale: si nasconde da solo dal 27 dicembre; un'eventuale data limite compare solo in live con vendite attive.
 
 ## 3. Testi legali (uguali nella sostanza)
@@ -220,3 +227,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 11/12/2026 — Link segreto del pannello (`admin_gate.php`, sezione 4) e email di avviso a ogni accesso, in Lito e Traccia. Decisione di Daniele.
 - 11/12/2026 — Pannello unico: schede «Lito | Traccia» in cima ai due pannelli e un colore per sito (sezione 4); accessi separati. Decisione di Daniele.
 - 11/12/2026 — Pannelli uguali sul modello di Traccia, miniature e icone di stato nell'elenco, scheda «Andamento» con grafici comune (`admin_comune.php`, sezione 4). Decisione di Daniele.
+- 12/12/2026 — Racconto allo scorrimento dopo l'hero in Lito e Traccia (sezione 2: struttura della home e regole del movimento), banner di Natale spostato dopo la scena; base CSS `.story` e comparsa `.rv` in `common.css`. Fiatone: testi della scena iniziale al «voi» e riquadro Traccia in basso. Decisione di Daniele (strada B).

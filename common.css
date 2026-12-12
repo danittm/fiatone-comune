@@ -418,6 +418,29 @@ footer > div a:hover { color: #fff; }
   .xmas-copy { position: static; width: auto; padding: 32px 22px 38px; }
 }
 
+/* Racconto allo scorrimento (REGOLE_COMUNI sez. 2): una sola scena fissa dopo l'hero, guidata da racconto.js del sito.
+   Senza JavaScript o con «Riduci movimento» la scena non è fissa: testi in colonna e oggetto finito. */
+.story { position: relative; height: 480vh; background: #0b0b0c; color: #f5f5f7; }
+.story-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.story-caps { position: relative; z-index: 2; min-height: 9.5em; padding: clamp(56px, 10vh, 110px) 20px 0; text-align: center; }
+.story-cap { position: absolute; left: 0; right: 0; padding: 0 20px; opacity: 0; }
+.story-cap h2 { margin: 0; color: inherit; font-size: clamp(30px, 5vw, 56px); line-height: 1.05; }
+.story-cap p { margin: 12px auto 0; max-width: 30em; color: #c2c2c7; font-size: 17px; line-height: 1.5; }
+.story-art { position: relative; z-index: 1; align-self: center; justify-self: center; }
+.story-note { position: absolute; z-index: 2; left: 0; right: 0; bottom: 16px; margin: 0; text-align: center; color: #a1a1a6; font-size: 13px; }
+.story:not(.story-on) { height: auto; }
+.story:not(.story-on) .story-stage { position: relative; height: auto; min-height: 0; padding-bottom: 72px; }
+.story:not(.story-on) .story-caps { min-height: 0; }
+.story:not(.story-on) .story-cap { position: static; opacity: 1; margin-bottom: 26px; }
+
+/* Comparsa allo scorrimento: solo CSS, solo dove il browser la supporta e senza «Riduci movimento». Mai sul configuratore. */
+@keyframes rv-rise { from { opacity: 0; transform: translateY(40px) scale(.98); } }
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 30%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rv { animation: rv-rise linear both; animation-timeline: view(); animation-range: entry 5% cover 30%; }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
