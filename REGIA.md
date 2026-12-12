@@ -92,18 +92,18 @@ Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 - 11/12/2026 — **Barra «famiglia»** con i link tra i tre siti (`famiglia.css` nel comune, copiata anche nel sito principale da
   `sync-comune.sh`); link a Lito nascosto finché Lito è in Sandbox (interruttore unico in `famiglia.css`). Banner verso Traccia su
   fiatone.it: sparisce dopo 8 secondi e non ricompare per 7 giorni. Versioni: Lito 0.4.0, Traccia 2.2.0, Fiatone `v. 11/12`.
-  (comune `e5d8236`, Lito `20d760e`, Traccia `a4f18a9`, Fiatone `08b5d56`)
+  (comune, Lito, Traccia, Fiatone)
 - 11/12/2026 — **Mittente dei pacchi**: Lito spedisce da Cervia come Traccia (se cambia per Traccia cambia anche per Lito);
   testi legali con Tivoli (RM), residenza di Daniele. Decisione di Daniele. (comune, Lito)
 - 11/12/2026 — **Verifica di coerenza dei tre siti**: testo della rete di sicurezza allineato alla realtà (~2 avvii al giorno)
   in `REGOLE_COMUNI.md`, README e istruzioni dei siti; copia su Drive solo Traccia (sez. 3); condizioni di Lito con la data
-  «Ultimo aggiornamento» come Traccia (Lito 0.3.1); voci superate tolte da `STATO.md` di Traccia e Fiatone. (comune `e5d8236`, Lito `20d760e`, Traccia `a4f18a9`, Fiatone `08b5d56`)
+  «Ultimo aggiornamento» come Traccia (Lito 0.3.1); voci superate tolte da `STATO.md` di Traccia e Fiatone. (comune, Lito, Traccia, Fiatone)
 - 11/12/2026 — **Versione nel footer** (regola sez. 5): a ogni modifica online si aumenta in tutti e tre i siti. Allineate
-  le versioni ferme: Lito 0.2.0 → 0.3.0, Traccia 2.0.2 → 2.1.0; Fiatone già aggiornata (`v. 10/12b`). Istruzioni dei siti aggiornate. (comune `e5d8236`, Lito `20d760e`, Traccia `a4f18a9`, Fiatone `08b5d56`)
+  le versioni ferme: Lito 0.2.0 → 0.3.0, Traccia 2.0.2 → 2.1.0; Fiatone già aggiornata (`v. 10/12b`). Istruzioni dei siti aggiornate. (comune, Lito, Traccia, Fiatone)
 - 11/12/2026 — **Project «Regia Fiatone»**: diventa il Project claude.ai di riferimento al posto di «Fiatone · Lito · Traccia»;
   aggiornati `REGIA.md`, `CLAUDE.md` e `STATO.md` di Fiatone e Traccia (Lito non lo nominava). (comune, Traccia, Fiatone)
 - 11/12/2026 — **Riordino della regia**: un solo Project claude.ai per i tre progetti; autore dei commit unico (`REGOLE_COMUNI.md`
-  sez. 5); documenti superati corretti in Lito e Traccia; lavori in sospeso riportati nei file di stato. (comune `e5d8236`, Lito `20d760e`, Traccia `a4f18a9`, Fiatone `08b5d56`)
+  sez. 5); documenti superati corretti in Lito e Traccia; lavori in sospeso riportati nei file di stato. (comune, Lito, Traccia, Fiatone)
 - 10/12/2026 — **Banner verso Traccia sulla home di fiatone.it** (Fiatone, rimanda a Traccia; `c1ac0fc`): riquadro fisso in basso
   "Cerchi Traccia? … Anche da regalare. Vai a Traccia →", chiudibile, nascosto sul modulo di contatto, più link nel footer.
   Eccezione voluta alla regola "il sito parla solo agli organizzatori". Se cambia il nome o l'indirizzo di Traccia, aggiornare anche lì.
@@ -135,7 +135,7 @@ Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
 - 03/12/2026 — **Colori PLA**: tabella Bambu Lab PLA Basic come riferimento in `COLORI_PLA.md` (sez. 10); in Traccia
   scelta rapida dei colori Bambu nel pannello. Lito: stesso riferimento per i PLA. Fiatone: non applicabile. (comune, Traccia)
 - 03/12/2026 — **Idee future**: sezione nel file di stato di ogni progetto (regola in `REGOLE_COMUNI.md` sez. 9);
-  spostate lì le voci "facoltativo"/"futuro" di Traccia e "da valutare dopo i bloccanti" di Lito. (comune `e5d8236`, Lito `20d760e`, Traccia `a4f18a9`, Fiatone `08b5d56`)
+  spostate lì le voci "facoltativo"/"futuro" di Traccia e "da valutare dopo i bloccanti" di Lito. (comune, Lito, Traccia, Fiatone)
 - 03/12/2026 — **Colori disponibili** gestibili dalle Impostazioni del pannello di Traccia (`1af6514`). Lito: non applicabile. (Traccia)
 - 03/12/2026 — **Registro dell'ordine** nei pannelli: tappe con spunta e cronologia completa (stati, email con esito,
   versioni o nuove foto, Drive); orario di conferma dei pagamenti in sospeso. Email ai cambi di stato invariate
@@ -144,11 +144,11 @@ Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
   leggimi.txt; `aed6c6d`) e stampa piatta tolta (`12a73d8`). Fiatone: non applicabile. Lito: solo la parte dati
   cliente e storico sarebbe utile, rimandata a dopo i bloccanti. (Traccia; Lito e comune solo note)
 - 02/12/2026 — **Password FTP** cambiata dall'utente e salvata nell'Environment `produzione` (solo `main`) dei tre
-  repository; pubblicazioni verificate. lftp con `cmd:fail-exit`. (comune `e5d8236`, Lito `20d760e`, Traccia `a4f18a9`, Fiatone `08b5d56`)
+  repository; pubblicazioni verificate. lftp con `cmd:fail-exit`. (comune, Lito, Traccia, Fiatone)
 - 02/12/2026 — **Deploy**: job `deploy` con `environment: produzione` nei tre siti, per limitare i secret a `main`.
-  (comune `e5d8236`, Lito `20d760e`, Traccia `a4f18a9`, Fiatone `08b5d56`)
+  (comune, Lito, Traccia, Fiatone)
 - 02/12/2026 — **Header di sicurezza** comuni in `headers.php` (copia `public/_headers.php`), inclusi da `index.php`,
-  pannello, pagine PHP e API; il controllo dei file comuni verifica che siano inclusi. (comune `e5d8236`, Lito `20d760e`, Traccia `a4f18a9`, Fiatone `08b5d56`)
+  pannello, pagine PHP e API; il controllo dei file comuni verifica che siano inclusi. (comune, Lito, Traccia, Fiatone)
 - 02/12/2026 — **Audit regia**: Mac e GitHub allineati; `sync-comune.yml` nuovo (`git add -A`) in Lito e Traccia;
   spedizione di Traccia uniformata a Lito (9,90 €); `.gitignore` nel comune; tolti dal Mac `Fiatone-ssl/` (non usata)
   e `lito/Claude outputs/`. (comune, Lito, Traccia)
