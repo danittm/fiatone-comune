@@ -124,6 +124,47 @@ window.AdminVisits = (() => {
   }
   return {render};
 })();
+/* Selezione multipla nell'elenco ordini (comune a Lito e Traccia).
+   AdminBulk.row(codice, html della riga) mette la casella davanti alla riga;
+   AdminBulk.wire(elenco, barra, archivio, azione, fine) disegna la barra. azione(op, codici) chiama il server
+   (op: annulla, archivia, ripristina) e restituisce {done, skipped:[{code, why}]}; fine(messaggio, errore) avvisa e ricarica. */
+window.AdminBulk = (() => {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const picked = new Set();
+  const row = (code, html) => `<div class="pick"><input type="checkbox" class="sel" value="${esc(code)}" aria-label="Seleziona ${esc(code)}"${picked.has(code) ? " checked" : ""}>${html}</div>`;
+  const words = {annulla: ["annullato", "annullati"], archivia: ["archiviato", "archiviati"], ripristina: ["tolto dall'archivio", "tolti dall'archivio"]};
+  function wire(list, bar, archived, act, finish) {
+    const boxes = () => [...list.querySelectorAll("input.sel")];
+    const chosen = () => boxes().filter(b => b.checked).map(b => b.value);
+    const draw = () => {
+      const all = boxes(), n = chosen().length, off = n ? "" : " disabled";
+      bar.hidden = !all.length;
+      bar.innerHTML = `<label class="check"><input type="checkbox" id="selAll"${n && n === all.length ? " checked" : ""}> Seleziona tutti (${all.length})</label>
+        <span class="mute">${n ? n + (n === 1 ? " selezionato" : " selezionati") : "Spunta gli ordini"}</span>
+        ${archived ? `<button type="button" data-op="ripristina"${off}>Togli dall'archivio</button>`
+          : `<button type="button" class="danger" data-op="annulla"${off}>Annulla</button><button type="button" data-op="archivia"${off} title="Solo ordini consegnati o annullati">Archivia</button>`}`;
+      bar.querySelector("#selAll").onchange = e => { boxes().forEach(b => { b.checked = e.target.checked; b.checked ? picked.add(b.value) : picked.delete(b.value); }); draw(); };
+      bar.querySelectorAll("[data-op]").forEach(btn => btn.onclick = () => go(btn, btn.dataset.op));
+    };
+    async function go(btn, op) {
+      const codes = chosen(), n = codes.length;
+      if (!n) return;
+      if (op === "annulla" && !confirm(`Annullare ${n} ${n === 1 ? "ordine" : "ordini"}?\n\nNon parte nessun rimborso e il cliente non riceve email: se un ordine era pagato, il rimborso lo fai tu da PayPal. Gli ordini già consegnati o annullati restano come sono.`)) return;
+      btn.disabled = true;
+      try {
+        const r = await act(op, codes);
+        codes.forEach(c => picked.delete(c));
+        const w = words[op], skip = r.skipped || [];
+        const msg = `${r.done} ${r.done === 1 ? w[0] : w[1]}` + (skip.length ? ` · ${skip.length} ${skip.length === 1 ? "saltato" : "saltati"}: ` + skip.slice(0, 3).map(s => s.code + " (" + s.why + ")").join(", ") + (skip.length > 3 ? "…" : "") : "");
+        finish(msg, false);
+      } catch (e) { finish(e.message, true); } finally { btn.disabled = false; }
+    }
+    list.onchange = e => { if (e.target.matches("input.sel")) { e.target.checked ? picked.add(e.target.value) : picked.delete(e.target.value); draw(); } };
+    draw();
+  }
+  const clear = () => picked.clear();
+  return {row, wire, clear};
+})();
 JS;
 }
 
@@ -153,6 +194,10 @@ function admin_common_css(): string {
 .thumb{width:52px;height:52px;border-radius:6px;object-fit:cover;background:var(--line);display:block}
 @media(max-width:600px){.list a.with-thumb{grid-template-columns:52px minmax(0,1fr) auto}.list a.with-thumb .c1{grid-column:2/-1}.list a.with-thumb .thumb{grid-row:span 2}}
 .tag[data-ico]::before{content:attr(data-ico);margin-right:4px}
+/* elenco ordini: selezione multipla (annulla, archivia) */
+.list .pick{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}.list .pick:last-child{border:0}
+.list .pick>a{flex:1;min-width:0;border:0}.list .pick>input.sel{width:20px;height:20px;margin:0 2px;flex:none;accent-color:var(--or)}
+.bulk{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 10px;align-items:center}.bulk label.check{margin:0;align-items:center}
 /* visite */
 .ch-days{gap:1px}.ch-days .ch-col .ch-lab{visibility:visible}
 .vis-site{margin:22px 0 10px}.vis-pages{font-size:13px;margin-top:10px}.vis-help{margin-top:14px}

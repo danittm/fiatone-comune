@@ -36,7 +36,7 @@ Rete di sicurezza automatica, in ciascun sito:
 | `REGOLE_COMUNI.md` | `REGOLE_COMUNI.md` | queste regole |
 | `famiglia.css` | `public/famiglia.css` (tutti e tre i siti, anche il principale) | barra «famiglia» in cima alla home: link agli altri due siti e interruttore del link a Lito (sezione 2) |
 | `admin_gate.php` | `public/_admin_gate.php` (solo Lito e Traccia, i siti con `public/admin`) | link segreto del pannello e schede «Lito \| Traccia» (sezione 4) |
-| `admin_comune.php` | `public/_admin_comune.php` (solo Lito e Traccia) | parti comuni del pannello: scheda «Andamento» (grafici) e miniature dell'elenco, incluse da `admin.js.php` e `admin.css.php` (sezione 4) |
+| `admin_comune.php` | `public/_admin_comune.php` (solo Lito e Traccia) | parti comuni del pannello: scheda «Andamento» (grafici), miniature e selezione multipla dell'elenco, incluse da `admin.js.php` e `admin.css.php` (sezione 4) |
 | `visite.js` | `public/visite.js` (tutti e tre i siti) | contatore visite lato pagina: manda pagina e provenienza (sezione 4) |
 | `visite.php` | `public/_visite.php` (solo Lito e Traccia) | contatore visite lato server: totali del giorno, nessun dato personale salvato (sezione 4) |
 | `headers.php` | `public/_headers.php` | header di sicurezza (HSTS, nosniff, X-Frame-Options, Referrer-Policy, CSP minima, Permissions-Policy) |
@@ -115,6 +115,10 @@ va spostata in `common.css`.
   avanzamento con «Segna come», email, note | file e pacco, prodotto, cliente e pagamento); menu Ordini, Andamento,
   Recensioni, Impostazioni (Traccia anche Regali). «Andamento» (`admin_comune.php`): ordini, incassi, ultimi 30 giorni,
   da evadere, grafici per settimana o mese e per stato; esclusi pagamenti in sospeso e annullati, ordini di prova a scelta.
+- Selezione multipla nell'elenco ordini (dal 16/12/2026, `AdminBulk` in `admin_comune.php`, azione `bulk` delle API):
+  caselle davanti agli ordini, «Seleziona tutti», «Annulla» (con conferma; niente email al cliente, niente rimborso:
+  si fa da PayPal; consegnati e già annullati saltati) e «Archivia» (solo consegnati o annullati). Gli archiviati stanno
+  solo nella scheda «Archiviati», con «Togli dall'archivio»; archiviare non cambia stato, conservazione né Andamento.
 - Contatore visite (dal 16/12/2026, `visite.js` + `visite.php`): senza cookie e senza dati sul dispositivo, quindi senza banner
   di consenso. Si salvano solo i totali del giorno (pagine viste, visitatori diversi, pagine, provenienze da `?ref=`,
   `utm_source`, `?codice=` (codici sconto) o sito di arrivo); il visitatore si riconosce solo per la giornata con un'impronta di IP + browser e un sale
