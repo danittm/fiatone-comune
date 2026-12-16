@@ -117,7 +117,7 @@ va spostata in `common.css`.
   da evadere, grafici per settimana o mese e per stato; esclusi pagamenti in sospeso e annullati, ordini di prova a scelta.
 - Contatore visite (dal 16/12/2026, `visite.js` + `visite.php`): senza cookie e senza dati sul dispositivo, quindi senza banner
   di consenso. Si salvano solo i totali del giorno (pagine viste, visitatori diversi, pagine, provenienze da `?ref=`,
-  `utm_source` o sito di arrivo); il visitatore si riconosce solo per la giornata con un'impronta di IP + browser e un sale
+  `utm_source`, `?codice=` (codici sconto) o sito di arrivo); il visitatore si riconosce solo per la giornata con un'impronta di IP + browser e un sale
   del giorno, cancellati il giorno dopo. Esclusi robot e i browser da cui si è aperto un pannello (`localStorage`
   «fiatone-non-contare», scritto da `admin_comune.php`). Numeri in «Andamento» → «Visite al sito»; fiatone.it manda le sue
   visite all'API di Traccia (`site=fiatone`) e si vedono nel pannello di Traccia. Privacy (sez. 9 di Lito e Traccia, informativa
