@@ -64,6 +64,7 @@ rimandata, scartata) e note. Qui solo le idee che toccano più progetti:
 - Link tra i tre siti: barra «famiglia» dall'11/12/2026; il link a Lito si accende al live (regola «INTERRUTTORE LITO» in `famiglia.css`).
 - 09/12/2026 — Regalo senza GPX anche in Lito (buono prepagato, la foto la carica chi lo riceve) — da valutare dopo il live di Lito
   e dopo la prova del regalo in Traccia. Nota in "Idee future" di `lito/STATO_PROGETTO.md`.
+- 16/12/2026 — Contatore visite (oggi solo Traccia) anche in Lito e Fiatone; Google Analytics rimandato (serve l'account di Daniele e il consenso ai cookie) — da valutare. Dettagli in "Idee future" di `traccia/STATO.md`.
 - 07/12/2026 — Rimborsi PayPal visibili nel pannello, email di annullamento al cliente, modulo di contatto per assistenza e informazioni (Traccia e Lito) — da valutare. Dettagli in "Idee future" di `traccia/STATO.md`.
 
 ## Controllo di coerenza (a ogni cambiamento)
@@ -80,6 +81,7 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 16/12/2026 — **Contatore visite senza cookie in Traccia** (2.6.0): totali giornalieri, visitatori riconosciuti solo per il giorno, provenienze con `?ref=`, scheda «Andamento» → «Visite al sito»; privacy aggiornata. Lito e Fiatone non toccati: estensione da decidere con Daniele (in quel caso il codice va nel comune e la privacy di Lito si allinea). (Traccia `36bd1de`)
 - 12/12/2026 — Nuovo design allo scorrimento (strada B, scelta di Daniele): racconto dopo l'hero in Traccia («dal percorso al muro») e Lito («la luce»), comparsa `.rv` delle sezioni, banner di Natale dopo la scena; Fiatone: scena iniziale al «voi», riquadro Traccia in basso (resta: è il prodotto da spingere). Bozze: Traccia https://claude.ai/artifact/3EBMSQr2Nu3m9dcxF2H6yQ, Lito https://claude.ai/artifact/PPWinwSJBd2dyRUNSoxtJR. (comune `e5d8236`, Lito `20d760e`, Traccia `a4f18a9`, Fiatone `08b5d56`)
 - 11/12/2026 — **Pannelli coerenti + Andamento**: admin di Lito rifatto sul modello di Traccia (elenco + scheda ordine);
   in entrambi miniature e icone di stato nell'elenco e scheda «Andamento» con grafici (`admin_comune.php` nel comune →
