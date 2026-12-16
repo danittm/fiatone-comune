@@ -4,7 +4,7 @@
 // admin.js.php e admin.css.php del pannello (protetti dal link segreto) la includono con admin_common_js() e
 // admin_common_css(). Aperto da solo, questo file non stampa nulla.
 
-/** Scheda «Andamento»: riquadri con i numeri e grafici a barre di ordini, incassi e stati. */
+/** Scheda «Andamento»: riquadri con i numeri e grafici a barre di ordini, incassi e stati; sotto, le visite. */
 function admin_common_js(): string {
     return <<<'JS'
 /* Andamento (comune a Lito e Traccia): window.AdminCharts.render(elemento, ordini, stati)
@@ -82,6 +82,48 @@ window.AdminCharts = (() => {
   }
   return {render};
 })();
+
+/* Visite (comune, contatore senza cookie in _visite.php): window.AdminVisits.render(elemento, siti)
+   siti: [{name, days:[{d, v, u, p, s}] dal più vecchio, pages:{chiave:"nome"}, paid?:[{created}]}];
+   con paid compare la conversione (ordini pagati su visitatori). */
+try { localStorage.setItem("fiatone-non-contare", "1"); } catch (e) {} // da questo browser le visite del titolare non contano
+window.AdminVisits = (() => {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const n = x => (+x || 0).toLocaleString("it-IT");
+  const sum = (list, k) => list.reduce((t, d) => t + d[k], 0);
+  const add = (map, o) => { for (const k in o) map[k] = (map[k] || 0) + o[k]; return map; };
+  const lab = d => new Date(d.d + "T12:00").toLocaleDateString("it-IT", {day:"numeric", month:"short"});
+  const srcName = k => ({diretto:"Diretto o sconosciuto", altro:"Altre provenienze"})[k] || k;
+  const vis = u => u === 1 ? "1 visitatore" : n(u) + " visitatori";
+  function site(s, many) {
+    const days = s.days, d30 = days.slice(-30), d7 = days.slice(-7), today = days[days.length - 1], u30 = sum(d30, "u");
+    const max = Math.max(1, ...d30.map(d => d.u));
+    const src = Object.entries(d30.reduce((m, d) => add(m, d.s), {})).sort((a, b) => b[1] - a[1]), smax = Math.max(1, ...src.map(r => r[1]));
+    const pages = d30.reduce((m, d) => add(m, d.p), {});
+    let last;
+    if (s.paid) {
+      const since = new Date(); since.setDate(since.getDate() - 29); since.setHours(0, 0, 0, 0);
+      const o30 = s.paid.filter(o => new Date(o.created) >= since).length;
+      last = `<div class="tile"><span>Conversione 30 giorni</span><b>${u30 ? (o30 / u30 * 100).toLocaleString("it-IT", {maximumFractionDigits:1}) + "%" : "–"}</b><small>${n(o30)} ordini pagati su ${vis(u30)}</small></div>`;
+    } else last = `<div class="tile"><span>Pagine viste 30 giorni</span><b>${n(sum(d30, "v"))}</b><small>${esc(Object.entries(s.pages || {}).map(([k, t]) => t + " " + n(pages[k])).join(", "))}</small></div>`;
+    return `${many ? `<h2 class="vis-site">${esc(s.name)}</h2>` : ""}<div class="tiles">
+        <div class="tile"><span>Oggi</span><b>${n(today.u)}</b><small>${n(today.v)} pagine viste</small></div>
+        <div class="tile"><span>Ultimi 7 giorni</span><b>${n(sum(d7, "u"))}</b><small>${n(sum(d7, "v"))} pagine viste</small></div>
+        <div class="tile"><span>Ultimi 30 giorni</span><b>${n(u30)}</b><small>${n(sum(d30, "v"))} pagine viste</small></div>${last}</div>
+      <div class="grid">
+        <section class="card"><figure class="ch"><figcaption>Visitatori al giorno (30 giorni)</figcaption>
+          <div class="ch-plot ch-days" role="img" aria-label="Visitatori al giorno negli ultimi 30 giorni">${d30.map((d, i) => `<div class="ch-col" tabindex="0" title="${esc(lab(d))}: ${vis(d.u)}, ${n(d.v)} pagine"><i style="height:${(d.u / max * 100).toFixed(1)}%"></i>${i % 7 === 0 ? `<span class="ch-lab">${esc(lab(d))}</span>` : ""}</div>`).join("")}</div>
+          <details class="ch-table"><summary>Vedi i numeri</summary><table>${d30.slice().reverse().map(d => `<tr><td>${esc(lab(d))}</td><td>${vis(d.u)} · ${n(d.v)} pagine</td></tr>`).join("")}</table></details></figure></section>
+        <section class="card"><figure class="ch"><figcaption>Da dove arrivano (30 giorni)</figcaption>
+          ${src.length ? `<div class="ch-h">${src.slice(0, 12).map(([k, c]) => `<div><span>${esc(srcName(k))}</span><i style="width:${(c / smax * 100).toFixed(1)}%"></i><b>${c}</b></div>`).join("")}</div>` : `<p class="mute">Ancora nessuna visita.</p>`}
+          ${s.paid ? `<p class="mute vis-pages">Pagine viste: ${esc(Object.entries(s.pages || {}).map(([k, t]) => t + " " + n(pages[k])).join(", "))}.</p>` : ""}</figure></section>
+      </div>`;
+  }
+  function render(el, sites) {
+    el.innerHTML = sites.map(s => site(s, sites.length > 1)).join("") + `<section class="card vis-help"><h2>Come leggere</h2><p class="mute">Un visitatore è una persona diversa nella stessa giornata (stesso indirizzo e stesso browser): chi torna il giorno dopo conta di nuovo. Il contatore non usa cookie e non salva dati personali, quindi non serve il banner di consenso. Non contano i robot né i browser da cui hai aperto un pannello. Per sapere quante visite porta un link aggiungi <code>?ref=nome</code> (per esempio <code>fiatone.it/traccia/?ref=instagram</code>): «nome» compare tra le provenienze. «traccia», «lito» e «fiatone.it» sono i passaggi tra i siti della famiglia.</p></section>`;
+  }
+  return {render};
+})();
 JS;
 }
 
@@ -111,5 +153,8 @@ function admin_common_css(): string {
 .thumb{width:52px;height:52px;border-radius:6px;object-fit:cover;background:var(--line);display:block}
 @media(max-width:600px){.list a.with-thumb{grid-template-columns:52px minmax(0,1fr) auto}.list a.with-thumb .c1{grid-column:2/-1}.list a.with-thumb .thumb{grid-row:span 2}}
 .tag[data-ico]::before{content:attr(data-ico);margin-right:4px}
+/* visite */
+.ch-days{gap:1px}.ch-days .ch-col .ch-lab{visibility:visible}
+.vis-site{margin:22px 0 10px}.vis-pages{font-size:13px;margin-top:10px}.vis-help{margin-top:14px}
 CSS;
 }

@@ -37,6 +37,8 @@ Rete di sicurezza automatica, in ciascun sito:
 | `famiglia.css` | `public/famiglia.css` (tutti e tre i siti, anche il principale) | barra «famiglia» in cima alla home: link agli altri due siti e interruttore del link a Lito (sezione 2) |
 | `admin_gate.php` | `public/_admin_gate.php` (solo Lito e Traccia, i siti con `public/admin`) | link segreto del pannello e schede «Lito \| Traccia» (sezione 4) |
 | `admin_comune.php` | `public/_admin_comune.php` (solo Lito e Traccia) | parti comuni del pannello: scheda «Andamento» (grafici) e miniature dell'elenco, incluse da `admin.js.php` e `admin.css.php` (sezione 4) |
+| `visite.js` | `public/visite.js` (tutti e tre i siti) | contatore visite lato pagina: manda pagina e provenienza (sezione 4) |
+| `visite.php` | `public/_visite.php` (solo Lito e Traccia) | contatore visite lato server: totali del giorno, nessun dato personale salvato (sezione 4) |
 | `headers.php` | `public/_headers.php` | header di sicurezza (HSTS, nosniff, X-Frame-Options, Referrer-Policy, CSP minima, Permissions-Policy) |
 | `tools/sync-comune.sh`, `tools/check-comune.sh` | stessi percorsi | sincronizzazione e controllo |
 | `sync-comune.yml` | `.github/workflows/sync-comune.yml` | sincronizzazione automatica (copiato a mano: i workflow non si aggiornano da soli) |
@@ -113,6 +115,13 @@ va spostata in `common.css`.
   avanzamento con «Segna come», email, note | file e pacco, prodotto, cliente e pagamento); menu Ordini, Andamento,
   Recensioni, Impostazioni (Traccia anche Regali). «Andamento» (`admin_comune.php`): ordini, incassi, ultimi 30 giorni,
   da evadere, grafici per settimana o mese e per stato; esclusi pagamenti in sospeso e annullati, ordini di prova a scelta.
+- Contatore visite (dal 16/12/2026, `visite.js` + `visite.php`): senza cookie e senza dati sul dispositivo, quindi senza banner
+  di consenso. Si salvano solo i totali del giorno (pagine viste, visitatori diversi, pagine, provenienze da `?ref=`,
+  `utm_source` o sito di arrivo); il visitatore si riconosce solo per la giornata con un'impronta di IP + browser e un sale
+  del giorno, cancellati il giorno dopo. Esclusi robot e i browser da cui si è aperto un pannello (`localStorage`
+  «fiatone-non-contare», scritto da `admin_comune.php`). Numeri in «Andamento» → «Visite al sito»; fiatone.it manda le sue
+  visite all'API di Traccia (`site=fiatone`) e si vedono nel pannello di Traccia. Privacy (sez. 9 di Lito e Traccia, informativa
+  di fiatone.it) con lo stesso testo nella sostanza. Google Analytics no: servirebbero account e banner dei cookie.
 - Pannello: nella scheda dell'ordine un registro con tappe spuntate (ricevuto, pagamento, stati fino a consegnato) e
   cronologia completa (stati, email con esito, modifiche o nuove foto). Email al cliente solo a Spedito e Consegnato.
 - Manutenzione automatica (pagamenti incerti, email da ritentare, conservazione dei dati): parte dalle visite
@@ -228,3 +237,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 11/12/2026 — Pannello unico: schede «Lito | Traccia» in cima ai due pannelli e un colore per sito (sezione 4); accessi separati. Decisione di Daniele.
 - 11/12/2026 — Pannelli uguali sul modello di Traccia, miniature e icone di stato nell'elenco, scheda «Andamento» con grafici comune (`admin_comune.php`, sezione 4). Decisione di Daniele.
 - 12/12/2026 — Racconto allo scorrimento dopo l'hero in Lito e Traccia (sezione 2: struttura della home e regole del movimento), banner di Natale spostato dopo la scena; base CSS `.story` e comparsa `.rv` in `common.css`. Fiatone: testi della scena iniziale al «voi» e riquadro Traccia in basso. Decisione di Daniele (strada B).
+- 16/12/2026 — Contatore visite senza cookie in tutti e tre i siti (sezioni 1 e 4), numeri nell'«Andamento» dei pannelli; fiatone.it nel pannello di Traccia. Google Analytics rimandato. Decisione di Daniele.

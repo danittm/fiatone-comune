@@ -6,9 +6,9 @@ RAW="https://raw.githubusercontent.com/danittm/fiatone-comune/main"
 bad=0
 CSS=yes
 [ -f comune.conf ] && grep -q '^CSS=no' comune.conf && CSS=no
-PAIRS="REGOLE_COMUNI.md:REGOLE_COMUNI.md famiglia.css:public/famiglia.css headers.php:public/_headers.php"
+PAIRS="REGOLE_COMUNI.md:REGOLE_COMUNI.md famiglia.css:public/famiglia.css headers.php:public/_headers.php visite.js:public/visite.js"
 [ "$CSS" = yes ] && PAIRS="common.css:public/common.css $PAIRS"
-[ -d public/admin ] && PAIRS="$PAIRS admin_gate.php:public/_admin_gate.php admin_comune.php:public/_admin_comune.php"
+[ -d public/admin ] && PAIRS="$PAIRS admin_gate.php:public/_admin_gate.php admin_comune.php:public/_admin_comune.php visite.php:public/_visite.php"
 for pair in $PAIRS; do
   from="${pair%%:*}"; to="${pair#*:}"
   if ! curl -fsSL -H "Cache-Control: no-cache" "$RAW/$from?t=$(date +%s)" | cmp -s - "$to"; then
