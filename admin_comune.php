@@ -93,12 +93,32 @@ window.AdminVisits = (() => {
   const sum = (list, k) => list.reduce((t, d) => t + d[k], 0);
   const add = (map, o) => { for (const k in o) map[k] = (map[k] || 0) + o[k]; return map; };
   const lab = d => new Date(d.d + "T12:00").toLocaleDateString("it-IT", {day:"numeric", month:"short"});
-  const srcName = k => ({diretto:"Diretto o sconosciuto", altro:"Altre provenienze"})[k] || k;
+  // provenienze: stesse fonti sotto un solo nome (instagram, instagram.com, ig → Instagram; tutte le anonime insieme)
+  const ALIAS = [[/^(diretto|direct|\(direct\)|none|null|undefined|-)?$/, "Diretto o sconosciuto"], [/^altro$/, "Altre provenienze"],
+    [/^(instagram|insta|ig)(\.com)?$/, "Instagram"], [/^(facebook|fb)(\.com|\.me)?$/, "Facebook"], [/^(messenger)(\.com)?$/, "Messenger"],
+    [/^google(\.[a-z]{2,3}){0,2}$/, "Google"], [/^(t\.co|x\.com|twitter(\.com)?|x)$/, "X (Twitter)"], [/^(whatsapp(\.com)?|wa\.me|wa)$/, "WhatsApp"],
+    [/^(tiktok)(\.com)?$/, "TikTok"], [/^(youtube(\.com)?|youtu\.be|yt)$/, "YouTube"], [/^strava(\.com|\.app\.link)?$/, "Strava"],
+    [/^(telegram(\.org|\.me)?|t\.me)$/, "Telegram"], [/^(linkedin(\.com)?|lnkd\.in)$/, "LinkedIn"], [/^bing(\.com)?$/, "Bing"],
+    [/^duckduckgo(\.com)?$/, "DuckDuckGo"], [/^(gmail|mail\.google\.com|email|newsletter)$/, "Email"]];
+  const srcName = k => { const low = String(k).toLowerCase().replace(/^(www|l|lm|m|mobile)\./, ""), a = ALIAS.find(([re]) => re.test(low)); return a ? a[1] : k; };
+  // le fonti «prefisso-nome» (es. iginflu-sara) stanno in un gruppo con il totale, apribile per vedere i singoli nomi
+  function sources(map) {
+    const rows = {}, groups = {};
+    for (const [k, c] of Object.entries(map)) { const n = srcName(k); rows[n] = (rows[n] || 0) + c; }
+    for (const k of Object.keys(rows)) { const m = !k.includes(".") && /^([^-]+)-(.+)$/.exec(k); if (m) (groups[m[1]] ??= {})[m[2]] = rows[k]; }
+    for (const g in groups) {
+      if (rows[g]) { groups[g]["(senza nome)"] = rows[g]; delete rows[g]; }
+      for (const n in groups[g]) delete rows[n === "(senza nome)" ? g : g + "-" + n];
+      rows[g] = {total:Object.values(groups[g]).reduce((t, c) => t + c, 0), kids:Object.entries(groups[g]).sort((a, b) => b[1] - a[1])};
+    }
+    return Object.entries(rows).map(([k, v]) => typeof v === "number" ? {k, c:v} : {k, c:v.total, kids:v.kids}).sort((a, b) => b.c - a.c);
+  }
   const vis = u => u === 1 ? "1 visitatore" : n(u) + " visitatori";
   function site(s, many) {
     const days = s.days, d30 = days.slice(-30), d7 = days.slice(-7), today = days[days.length - 1], u30 = sum(d30, "u");
     const max = Math.max(1, ...d30.map(d => d.u));
-    const src = Object.entries(d30.reduce((m, d) => add(m, d.s), {})).sort((a, b) => b[1] - a[1]), smax = Math.max(1, ...src.map(r => r[1]));
+    const src = sources(d30.reduce((m, d) => add(m, d.s), {})), smax = Math.max(1, ...src.map(r => r.c));
+    const bar = (k, c) => `<span>${esc(k)}</span><i style="width:${(c / smax * 100).toFixed(1)}%"></i><b>${c}</b>`;
     const pages = d30.reduce((m, d) => add(m, d.p), {});
     let last;
     if (s.paid) {
@@ -115,7 +135,7 @@ window.AdminVisits = (() => {
           <div class="ch-plot ch-days" role="img" aria-label="Visitatori al giorno negli ultimi 30 giorni">${d30.map((d, i) => `<div class="ch-col" tabindex="0" title="${esc(lab(d))}: ${vis(d.u)}, ${n(d.v)} pagine"><i style="height:${(d.u / max * 100).toFixed(1)}%"></i>${i % 7 === 0 ? `<span class="ch-lab">${esc(lab(d))}</span>` : ""}</div>`).join("")}</div>
           <details class="ch-table"><summary>Vedi i numeri</summary><table>${d30.slice().reverse().map(d => `<tr><td>${esc(lab(d))}</td><td>${vis(d.u)} · ${n(d.v)} pagine</td></tr>`).join("")}</table></details></figure></section>
         <section class="card"><figure class="ch"><figcaption>Da dove arrivano (30 giorni)</figcaption>
-          ${src.length ? `<div class="ch-h">${src.slice(0, 12).map(([k, c]) => `<div><span>${esc(srcName(k))}</span><i style="width:${(c / smax * 100).toFixed(1)}%"></i><b>${c}</b></div>`).join("")}</div>` : `<p class="mute">Ancora nessuna visita.</p>`}
+          ${src.length ? `<div class="ch-h">${src.slice(0, 12).map(r => r.kids ? `<details class="ch-grp"><summary>${bar(r.k + " (" + r.kids.length + ")", r.c)}</summary>${r.kids.map(([n, c]) => `<div>${bar(n, c)}</div>`).join("")}</details>` : `<div>${bar(r.k, r.c)}</div>`).join("")}</div>` : `<p class="mute">Ancora nessuna visita.</p>`}
           ${s.paid ? `<p class="mute vis-pages">Pagine viste: ${esc(Object.entries(s.pages || {}).map(([k, t]) => t + " " + n(pages[k])).join(", "))}.</p>` : ""}</figure></section>
       </div>`;
   }
@@ -200,6 +220,9 @@ function admin_common_css(): string {
 .bulk{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 10px;align-items:center}.bulk label.check{margin:0;align-items:center}
 /* visite */
 .ch-days{gap:1px}.ch-days .ch-col .ch-lab{visibility:visible}
+.ch-grp summary{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 34px;gap:10px;align-items:center;padding:4px 0;font-size:14px;cursor:pointer;list-style:none}
+.ch-grp summary::-webkit-details-marker{display:none}.ch-grp summary span::before{content:"▸ ";color:var(--mute)}.ch-grp[open] summary span::before{content:"▾ "}
+.ch-grp div{padding-left:14px!important;font-size:13px!important}.ch-grp div i{opacity:.6}
 .vis-site{margin:22px 0 10px}.vis-pages{font-size:13px;margin-top:10px}.vis-help{margin-top:14px}
 CSS;
 }
