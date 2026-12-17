@@ -36,7 +36,7 @@ Rete di sicurezza automatica, in ciascun sito:
 | `REGOLE_COMUNI.md` | `REGOLE_COMUNI.md` | queste regole |
 | `famiglia.css` | `public/famiglia.css` (tutti e tre i siti, anche il principale) | barra «famiglia» in cima alla home: link agli altri due siti e interruttore del link a Lito (sezione 2) |
 | `admin_gate.php` | `public/_admin_gate.php` (solo Lito e Traccia, i siti con `public/admin`) | link segreto del pannello e schede «Lito \| Traccia» (sezione 4) |
-| `admin_comune.php` | `public/_admin_comune.php` (solo Lito e Traccia) | parti comuni del pannello: scheda «Andamento» (grafici), miniature e selezione multipla dell'elenco, incluse da `admin.js.php` e `admin.css.php` (sezione 4) |
+| `admin_comune.php` | `public/_admin_comune.php` (solo Lito e Traccia) | parti comuni del pannello: scheda «Andamento» (grafici), miniature e selezione multipla dell'elenco, incluse da `admin.js.php` e `admin.css.php` (sezione 4). Dopo ogni modifica aumentare il `?v=` di `admin.js.php` e `admin.css.php` in `public/admin/index.php` di Lito e Traccia: il browser li tiene in memoria per un anno |
 | `visite.js` | `public/visite.js` (tutti e tre i siti) | contatore visite lato pagina: manda pagina e provenienza (sezione 4) |
 | `visite.php` | `public/_visite.php` (solo Lito e Traccia) | contatore visite lato server: totali del giorno, nessun dato personale salvato (sezione 4) |
 | `headers.php` | `public/_headers.php` | header di sicurezza (HSTS, nosniff, X-Frame-Options, Referrer-Policy, CSP minima, Permissions-Policy) |
