@@ -101,24 +101,36 @@ window.AdminVisits = (() => {
     [/^(telegram(\.org|\.me)?|t\.me)$/, "Telegram"], [/^(linkedin(\.com)?|lnkd\.in)$/, "LinkedIn"], [/^bing(\.com)?$/, "Bing"],
     [/^duckduckgo(\.com)?$/, "DuckDuckGo"], [/^(gmail|mail\.google\.com|email|newsletter)$/, "Email"]];
   const srcName = k => { const low = String(k).toLowerCase().replace(/^(www|l|lm|m|mobile)\./, ""), a = ALIAS.find(([re]) => re.test(low)); return a ? a[1] : k; };
-  // le fonti «prefisso-nome» (es. iginflu-sara) stanno in un gruppo con il totale, apribile per vedere i singoli nomi
-  function sources(map) {
+  // le fonti «prefisso-nome» (es. iginflu-sara) stanno in un gruppo con il totale, apribile per vedere i singoli nomi.
+  // Ogni riga porta anche l'ultimo giorno con visite (last): si può ordinare per visite o dal più recente.
+  function sources(days) {
     const rows = {}, groups = {};
-    for (const [k, c] of Object.entries(map)) { const n = srcName(k); rows[n] = (rows[n] || 0) + c; }
+    for (const d of days) for (const [k, c] of Object.entries(d.s || {})) {
+      const n = srcName(k), r = rows[n] ??= {c:0, last:""};
+      r.c += c; if (d.d > r.last) r.last = d.d;
+    }
     for (const k of Object.keys(rows)) { const m = !k.includes(".") && /^([^-]+)-(.+)$/.exec(k); if (m) (groups[m[1]] ??= {})[m[2]] = rows[k]; }
     for (const g in groups) {
       if (rows[g]) { groups[g]["(senza nome)"] = rows[g]; delete rows[g]; }
       for (const n in groups[g]) delete rows[n === "(senza nome)" ? g : g + "-" + n];
-      rows[g] = {total:Object.values(groups[g]).reduce((t, c) => t + c, 0), kids:Object.entries(groups[g]).sort((a, b) => b[1] - a[1])};
+      const kids = Object.entries(groups[g]).map(([n, v]) => ({k:n, c:v.c, last:v.last}));
+      rows[g] = {c:kids.reduce((t, x) => t + x.c, 0), last:kids.reduce((t, x) => x.last > t ? x.last : t, ""), kids};
     }
-    return Object.entries(rows).map(([k, v]) => typeof v === "number" ? {k, c:v} : {k, c:v.total, kids:v.kids}).sort((a, b) => b.c - a.c);
+    return Object.entries(rows).map(([k, v]) => ({k, c:v.c, last:v.last, kids:v.kids}));
   }
+  const byCount = (a, b) => b.c - a.c || (a.last < b.last ? 1 : -1);
+  const byRecent = (a, b) => (a.last < b.last ? 1 : a.last > b.last ? -1 : b.c - a.c);
   const vis = u => u === 1 ? "1 visitatore" : n(u) + " visitatori";
   function site(s, many) {
     const days = s.days, d30 = days.slice(-30), d7 = days.slice(-7), today = days[days.length - 1], u30 = sum(d30, "u");
     const max = Math.max(1, ...d30.map(d => d.u));
-    const src = sources(d30.reduce((m, d) => add(m, d.s), {})), smax = Math.max(1, ...src.map(r => r.c));
-    const bar = (k, c) => `<span>${esc(k)}</span><i style="width:${(c / smax * 100).toFixed(1)}%"></i><b>${c}</b>`;
+    const src = sources(d30), smax = Math.max(1, ...src.map(r => r.c));
+    const when = iso => { if (!iso) return ""; const t = new Date(); t.setHours(12,0,0,0);
+      const diff = Math.round((t - new Date(iso + "T12:00")) / 864e5);
+      return diff <= 0 ? "oggi" : diff === 1 ? "ieri" : new Date(iso + "T12:00").toLocaleDateString("it-IT", {day:"numeric", month:"short"}); };
+    const bar = r => `<span>${esc(r.k)} <small class="mute">· ${when(r.last)}</small></span><i style="width:${(r.c / smax * 100).toFixed(1)}%"></i><b>${r.c}</b>`;
+    const srcList = recent => { const cmp = recent ? byRecent : byCount;
+      return src.slice().sort(cmp).slice(0, 12).map(r => r.kids ? `<details class="ch-grp"><summary>${bar({...r, k:r.k + " (" + r.kids.length + ")"})}</summary>${r.kids.slice().sort(cmp).map(x => `<div>${bar(x)}</div>`).join("")}</details>` : `<div>${bar(r)}</div>`).join(""); };
     const pages = d30.reduce((m, d) => add(m, d.p), {});
     let last;
     if (s.paid) {
@@ -135,12 +147,17 @@ window.AdminVisits = (() => {
           <div class="ch-plot ch-days" role="img" aria-label="Visitatori al giorno negli ultimi 30 giorni">${d30.map((d, i) => `<div class="ch-col" tabindex="0" title="${esc(lab(d))}: ${vis(d.u)}, ${n(d.v)} pagine"><i style="height:${(d.u / max * 100).toFixed(1)}%"></i>${i % 7 === 0 ? `<span class="ch-lab">${esc(lab(d))}</span>` : ""}</div>`).join("")}</div>
           <details class="ch-table"><summary>Vedi i numeri</summary><table>${d30.slice().reverse().map(d => `<tr><td>${esc(lab(d))}</td><td>${vis(d.u)} · ${n(d.v)} pagine</td></tr>`).join("")}</table></details></figure></section>
         <section class="card"><figure class="ch"><figcaption>Da dove arrivano (30 giorni)</figcaption>
-          ${src.length ? `<div class="ch-h">${src.slice(0, 12).map(r => r.kids ? `<details class="ch-grp"><summary>${bar(r.k + " (" + r.kids.length + ")", r.c)}</summary>${r.kids.map(([n, c]) => `<div>${bar(n, c)}</div>`).join("")}</details>` : `<div>${bar(r.k, r.c)}</div>`).join("")}</div>` : `<p class="mute">Ancora nessuna visita.</p>`}
+          ${src.length ? `<p class="vis-sort"><button type="button" data-sort="count" aria-pressed="true">Più visite</button> <button type="button" data-sort="recent" aria-pressed="false">Più recenti</button></p><div class="ch-h" data-src-list>${srcList(false)}</div><div class="ch-h" data-src-list hidden>${srcList(true)}</div>` : `<p class="mute">Ancora nessuna visita.</p>`}
           ${s.paid ? `<p class="mute vis-pages">Pagine viste: ${esc(Object.entries(s.pages || {}).map(([k, t]) => t + " " + n(pages[k])).join(", "))}.</p>` : ""}</figure></section>
       </div>`;
   }
   function render(el, sites) {
     el.innerHTML = sites.map(s => site(s, sites.length > 1)).join("") + `<section class="card vis-help"><h2>Come leggere</h2><p class="mute">Un visitatore è una persona diversa nella stessa giornata (stesso indirizzo e stesso browser): chi torna il giorno dopo conta di nuovo. Il contatore non usa cookie e non salva dati personali, quindi non serve il banner di consenso. Non contano i robot né i browser da cui hai aperto un pannello. Per sapere quante visite porta un link aggiungi <code>?ref=nome</code> (per esempio <code>fiatone.it/traccia/?ref=instagram</code>): «nome» compare tra le provenienze. «traccia», «lito» e «fiatone.it» sono i passaggi tra i siti della famiglia.</p></section>`;
+    el.querySelectorAll("[data-sort]").forEach(btn => btn.onclick = () => {
+      const fig = btn.closest("figure"), recent = btn.dataset.sort === "recent";
+      fig.querySelectorAll("[data-sort]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      fig.querySelectorAll("[data-src-list]").forEach((list, i) => list.hidden = recent !== (i === 1));
+    });
   }
   return {render};
 })();
