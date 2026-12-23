@@ -32,8 +32,8 @@ Parole che indicano il progetto:
   non torna; Traccia usa una procedura provvisoria (dettagli in `traccia/STATO.md`). Al ritorno: SFTP in tutti e tre, poi
   togliere la nota da `REGOLE_COMUNI.md` sez. 5. Fino ad allora evitare modifiche ai file comuni che vanno online.
 - **tracciarun.it (22/12/2026)**, da fare quando si può pubblicare: link verso Traccia su fiatone.it e barra famiglia di Lito;
-  esempio dei link in `admin_comune.php` (ancora `fiatone.it/traccia/?ref=`); contatore visite (`visite.js`): l'esclusione
-  del titolare è salvata per dominio, quindi non vale su tracciarun.it, e dietro Cloudflare l'indirizzo dei visitatori è da verificare.
+  esempio dei link in `admin_comune.php` (ancora `fiatone.it/traccia/?ref=`); contatore visite: esclusione del titolare e
+  indirizzo dei visitatori dietro Cloudflare risolti dentro Traccia (2.8.7, 2.8.8); conferma dal vivo a Daniele.
 
 - **Fiatone**: sostituire le foto del sito con 6-8 foto vere di gare podistiche (oggi ciclismo, nuoto, equitazione);
   togliere dal server i file non più usati; ripulire il CSS non usato. Prima gara coperta registrata: Vignola, 05/12/2026
@@ -89,6 +89,7 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 23/12/2026 — **Traccia 2.8.7 e 2.8.8**: condizioni (codici con spedizione gratuita), privacy (Cloudflare), visite del titolare escluse, indirizzo vero dei visitatori dietro Cloudflare. Lito e Fiatone non passano da Cloudflare: niente da fare. (Traccia `e8ebb8e`, `11e10f2`)
 - 23/12/2026 — **Riallineamento dopo i lavori con Muse** (19-22/12): stato, regole e istruzioni aggiornati; nessuna modifica ai siti. (comune, Lito, Traccia, Fiatone: solo documenti)
 - 22/12/2026 — **Traccia su tracciarun.it** (2.8.5, 2.8.6, decisione di Daniele): Cloudflare davanti all'hosting; link, QR e testi con il nuovo indirizzo, pannello su fiatone.it. (Traccia `8683b10`, `618b440`)
 - 22/12/2026 — **Codici sconto con spedizione gratuita e bozza condivisa dei regali** (2.8.4). Solo Traccia. (Traccia `feab581`)
