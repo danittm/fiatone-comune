@@ -74,8 +74,8 @@ va spostata in `common.css`.
 
 ## 3. Testi legali (uguali nella sostanza)
 
-- Venditore e titolare: Daniele Salvati, Tivoli (RM), info@fiatone.it; privato occasionale senza partita IVA,
-  prezzo finale senza IVA. Il mittente dei pacchi è diverso: Lito e Traccia spediscono da Cervia (RA),
+- Venditore e titolare: Daniele Salvati, Tivoli (RM); privato occasionale senza partita IVA, prezzo finale senza IVA.
+  Contatto pubblico: Traccia info@tracciarun.it (dal 23/12/2026), Lito e Fiatone info@fiatone.it. Dentro un sito se ne usa uno solo. Il mittente dei pacchi è diverso: Lito e Traccia spediscono da Cervia (RA),
   dove Daniele lavora; se cambia per Traccia cambia anche per Lito.
 - Recesso escluso per prodotto personalizzato (art. 59, comma 1, lettera c, Codice del Consumo).
 - Danni o difetti: segnalazione entro 14 giorni dalla consegna con codice ordine e foto; reclami: risposta entro 7 giorni lavorativi.
@@ -247,3 +247,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 12/12/2026 — Racconto allo scorrimento dopo l'hero in Lito e Traccia (sezione 2: struttura della home e regole del movimento), banner di Natale spostato dopo la scena; base CSS `.story` e comparsa `.rv` in `common.css`. Fiatone: testi della scena iniziale al «voi» e riquadro Traccia in basso. Decisione di Daniele (strada B).
 - 16/12/2026 — Contatore visite senza cookie in tutti e tre i siti (sezioni 1 e 4), numeri nell'«Andamento» dei pannelli; fiatone.it nel pannello di Traccia. Google Analytics rimandato. Decisione di Daniele.
 - 22/12/2026 — Indirizzo pubblico di Traccia: `tracciarun.it` (testi visibili `www.tracciarun.it`), servito da Cloudflare; i file restano in `/www/traccia/` e il pannello su `fiatone.it/traccia/admin/`. Decisione di Daniele. Lito e Fiatone restano su fiatone.it.
+- 23/12/2026 — Contatto pubblico di Traccia: info@tracciarun.it (sezione 3). Lito e Fiatone restano su info@fiatone.it. Decisione di Daniele.

@@ -34,6 +34,7 @@ Parole che indicano il progetto:
 - **tracciarun.it (22/12/2026)**, da fare quando si può pubblicare: link verso Traccia su fiatone.it e barra famiglia di Lito;
   esempio dei link in `admin_comune.php` (ancora `fiatone.it/traccia/?ref=`); contatore visite: esclusione del titolare e
   indirizzo dei visitatori dietro Cloudflare a posto in Traccia (2.8.7, 2.8.12).
+- **Email di Traccia (23/12/2026)**: al ritorno di SFTP mettere `MAIL_FROM` = ordini@tracciarun.it nel deploy di Traccia (quello vecchio scriveva info@fiatone.it).
 - **Pannello (23/12/2026)**, da fare quando torna SFTP: portare in `admin_comune.php` la nuova «Da dove arrivano» di Traccia 2.8.13, così vale anche per Lito.
 
 - **Fiatone**: sostituire le foto del sito con 6-8 foto vere di gare podistiche (oggi ciclismo, nuoto, equitazione);
@@ -90,6 +91,7 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 23/12/2026 — **Traccia 2.8.14**: contatto pubblico info@tracciarun.it in testi, pagine legali, email e PDF. Lito e Fiatone restano su info@fiatone.it. Ricezione verificata; gli ordini arrivano ancora a info@fiatone.it. (Traccia `60ae057`; regole comuni sez. 3)
 - 23/12/2026 — **Traccia 2.8.13**: «Da dove arrivano» ridisegnata nel pannello, per ora solo in Traccia (file comuni fermi senza SFTP). (Traccia `7356abb`)
 - 23/12/2026 — **Traccia 2.8.12**: dietro Cloudflare l'hosting passa già l'indirizzo vero dei visitatori (verificato dal vivo); tolto il codice della 2.8.8. Vale anche per `visite.php` del comune: nessuna modifica.
 - 23/12/2026 — **Cronologia di fiatone-comune riscritta** dal commit del 19/12 in poi (scelta di Daniele): corretto l'autore di un commit, file identici. Le copie locali vanno riallineate a `origin/main` (niente merge con la vecchia cronologia).
