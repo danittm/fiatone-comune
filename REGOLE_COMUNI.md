@@ -140,6 +140,10 @@ va spostata in `common.css`.
 - Workflow: test → controllo file comuni → SFTP su Register.it (porta 2222, ProFTPD mod_sftp), chiave del server fissata:
   `ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGj4nl1VyTFwbKGtoG5c1dA0i45E0Rz0YsdTiHhObHlXEtlyyD4d68DNMcNFE7W/Krao8zeqRKIeq6vac2OeFus=`
   (SHA256:IEGR6eSSbYY353PGFZtbDaJTKDnIe0tQxA3jABv47xg). Se cambia, il deploy si ferma: verificarla prima di aggiornarla.
+- **Temporaneo dal 21/12/2026**: Register.it ha disabilitato SFTP sull'hosting comune ai tre siti (riattivazione chiesta
+  all'assistenza). Finché non torna: Lito e Fiatone non si pubblicano (stesso server e utente), Traccia usa una procedura
+  provvisoria descritta nel suo `STATO.md`. I commit di soli documenti portano `[skip ci]` nel messaggio, per non avviare
+  pubblicazioni inutili. Quando SFTP torna, tutti e tre usano di nuovo la procedura qui sopra e questa nota si toglie.
 - Script esterni (CDN) sempre con `integrity` (SRI) e `crossorigin`.
 - Header di sicurezza: ogni sito include `_headers.php` nelle pagine servite da PHP: `public/index.php` (legge
   `index.html`), pannello `admin/index.php`, pagine `.php` e `api/_lib.php`. nginx ignora `.htaccess`: le pagine `.html`
@@ -242,3 +246,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 11/12/2026 — Pannelli uguali sul modello di Traccia, miniature e icone di stato nell'elenco, scheda «Andamento» con grafici comune (`admin_comune.php`, sezione 4). Decisione di Daniele.
 - 12/12/2026 — Racconto allo scorrimento dopo l'hero in Lito e Traccia (sezione 2: struttura della home e regole del movimento), banner di Natale spostato dopo la scena; base CSS `.story` e comparsa `.rv` in `common.css`. Fiatone: testi della scena iniziale al «voi» e riquadro Traccia in basso. Decisione di Daniele (strada B).
 - 16/12/2026 — Contatore visite senza cookie in tutti e tre i siti (sezioni 1 e 4), numeri nell'«Andamento» dei pannelli; fiatone.it nel pannello di Traccia. Google Analytics rimandato. Decisione di Daniele.
+- 22/12/2026 — Indirizzo pubblico di Traccia: `tracciarun.it` (testi visibili `www.tracciarun.it`), servito da Cloudflare; i file restano in `/www/traccia/` e il pannello su `fiatone.it/traccia/admin/`. Decisione di Daniele. Lito e Fiatone restano su fiatone.it.

@@ -10,7 +10,7 @@ Repository pubblico: niente segreti, password o dati dei clienti.
 | | Fiatone | Lito | Traccia | Comune |
 |---|---|---|---|---|
 | Cos'è | agenzia fotografica: landing per organizzatori di gare + `foto/` (QR verso la galleria) | litofanie fotografiche a colori stampate in 3D | medagliere 3D con la traccia della gara (GPX) | regole, `common.css`, script condivisi |
-| Sito | https://fiatone.it/ | https://fiatone.it/lito/ | https://fiatone.it/traccia/ | — |
+| Sito | https://fiatone.it/ | https://fiatone.it/lito/ | https://tracciarun.it/ (file e pannello su https://fiatone.it/traccia/) | — |
 | Repository | `danittm/fiatone` (privato) | `danittm/lito` (privato) | `danittm/traccia` (privato) | `danittm/fiatone-comune` (pubblico) |
 | Cartella sul Mac | `~/Fiatone` | `~/Fiatone/lito` | `~/Fiatone/traccia` | `~/Fiatone/fiatone-comune` |
 | Istruzioni | `CLAUDE.md` | `AGENTS.md` (+ `CLAUDE.md`) | `CLAUDE.md` | `CLAUDE.md` |
@@ -26,7 +26,14 @@ Parole che indicano il progetto:
 - **Comune** (o tutti e tre): marchio, logo, colori, font, `common.css`, testi legali, privacy, condizioni, checkout, PayPal, deploy, Register.it, SFTP.
 - Se una richiesta è ambigua, la regia chiede a quale progetto si riferisce prima di toccare file.
 
-## Lavori aperti (sintesi, dettagli nei file di stato; aggiornata il 11/12/2026)
+## Lavori aperti (sintesi, dettagli nei file di stato; aggiornata il 23/12/2026)
+
+- **Pubblicazione (tutti)**: SFTP disabilitato da Register.it dal 21/12/2026. Lito e Fiatone non si possono pubblicare finché
+  non torna; Traccia usa una procedura provvisoria (dettagli in `traccia/STATO.md`). Al ritorno: SFTP in tutti e tre, poi
+  togliere la nota da `REGOLE_COMUNI.md` sez. 5. Fino ad allora evitare modifiche ai file comuni che vanno online.
+- **tracciarun.it (22/12/2026)**, da fare quando si può pubblicare: link verso Traccia su fiatone.it e barra famiglia di Lito;
+  esempio dei link in `admin_comune.php` (ancora `fiatone.it/traccia/?ref=`); contatore visite (`visite.js`): l'esclusione
+  del titolare è salvata per dominio, quindi non vale su tracciarun.it, e dietro Cloudflare l'indirizzo dei visitatori è da verificare.
 
 - **Fiatone**: sostituire le foto del sito con 6-8 foto vere di gare podistiche (oggi ciclismo, nuoto, equitazione);
   togliere dal server i file non più usati; ripulire il CSS non usato. Prima gara coperta registrata: Vignola, 05/12/2026
@@ -82,6 +89,12 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 23/12/2026 — **Riallineamento dopo i lavori con Muse** (19-22/12): stato, regole e istruzioni aggiornati; nessuna modifica ai siti. (comune, Lito, Traccia, Fiatone: solo documenti)
+- 22/12/2026 — **Traccia su tracciarun.it** (2.8.5, 2.8.6, decisione di Daniele): Cloudflare davanti all'hosting; link, QR e testi con il nuovo indirizzo, pannello su fiatone.it. (Traccia `8683b10`, `618b440`)
+- 22/12/2026 — **Codici sconto con spedizione gratuita e bozza condivisa dei regali** (2.8.4). Solo Traccia. (Traccia `feab581`)
+- 21/12/2026 — **SFTP disabilitato da Register.it**: pubblicazione provvisoria per Traccia, Lito e Fiatone fermi alla versione online. (Traccia `66e17c3`)
+- 20-21/12/2026 — **Traccia 2.7.12-2.8.3**: guida passo passo con PDF, pannello «Oggi» a flusso, documenti del pacco, piano di produzione. Solo Traccia: il pannello di Lito resta sul modello precedente, da valutare dopo i bloccanti.
+- 19/12/2026 — **Visite: provenienze ordinabili anche dal più recente.** Lito 0.8.4, Traccia 2.7.11. (comune `166be17`, Lito `9d3af7d`, Traccia `7cf7bc5`)
 - 17/12/2026 — Visite: provenienze accorpate (Instagram, Facebook, anonime…) e gruppi «prefisso-nome» per gli influencer (`iginflu`), in `admin_comune.php`. Lito 0.8.3, Traccia 2.7.9; Fiatone si vede nel pannello di Traccia. (comune `097b47d`, Lito `121790d`, Traccia `d5e1aad`)
 - 16/12/2026 — **Selezione multipla nel pannello ordini** (richiesta di Daniele): caselle nell'elenco, «Annulla» e «Archivia» in blocco, scheda «Archiviati» con «Togli dall'archivio» (`AdminBulk` in `admin_comune.php`, azione `bulk` in entrambi i siti, REGOLE_COMUNI sez. 4). Annullare non tocca PayPal né manda email, come l'annullamento singolo. Lito 0.8.2, Traccia 2.7.3. (commit qui sotto)
 - 16/12/2026 — **Link dei codici sconto più corti** (scelta di Daniele): `visite.js` conta come provenienza anche `?codice=` (dopo `ref` e `utm_source`), così il link degli influencer è solo `traccia/?codice=X`; i vecchi link con `&ref=` restano validi. Lito e Fiatone: solo copia di `visite.js`, nessun effetto. (Traccia 2.7.2)
