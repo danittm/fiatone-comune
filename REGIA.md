@@ -33,7 +33,7 @@ Parole che indicano il progetto:
   togliere la nota da `REGOLE_COMUNI.md` sez. 5. Fino ad allora evitare modifiche ai file comuni che vanno online.
 - **tracciarun.it (22/12/2026)**, da fare quando si può pubblicare: link verso Traccia su fiatone.it e barra famiglia di Lito;
   esempio dei link in `admin_comune.php` (ancora `fiatone.it/traccia/?ref=`); contatore visite: esclusione del titolare e
-  indirizzo dei visitatori dietro Cloudflare risolti dentro Traccia (2.8.7, 2.8.8); conferma dal vivo a Daniele.
+  indirizzo dei visitatori dietro Cloudflare a posto in Traccia (2.8.7, 2.8.12).
 
 - **Fiatone**: sostituire le foto del sito con 6-8 foto vere di gare podistiche (oggi ciclismo, nuoto, equitazione);
   togliere dal server i file non più usati; ripulire il CSS non usato. Prima gara coperta registrata: Vignola, 05/12/2026
@@ -89,6 +89,7 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 23/12/2026 — **Traccia 2.8.12**: dietro Cloudflare l'hosting passa già l'indirizzo vero dei visitatori (verificato dal vivo); tolto il codice della 2.8.8. Vale anche per `visite.php` del comune: nessuna modifica.
 - 23/12/2026 — **Cronologia di fiatone-comune riscritta** dal commit del 19/12 in poi (scelta di Daniele): corretto l'autore di un commit, file identici. Le copie locali vanno riallineate a `origin/main` (niente merge con la vecchia cronologia).
 - 23/12/2026 — **Traccia 2.8.9**: colori (Rosa acceso non disponibile, Giallo ufficiale Bambu). Solo Traccia.
 - 23/12/2026 — **Traccia 2.8.7 e 2.8.8**: condizioni (codici con spedizione gratuita), privacy (Cloudflare), visite del titolare escluse, indirizzo vero dei visitatori dietro Cloudflare. Lito e Fiatone non passano da Cloudflare: niente da fare. (Traccia `e8ebb8e`, `11e10f2`)
