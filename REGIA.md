@@ -34,6 +34,7 @@ Parole che indicano il progetto:
 - **tracciarun.it (22/12/2026)**, da fare quando si può pubblicare: link verso Traccia su fiatone.it e barra famiglia di Lito;
   esempio dei link in `admin_comune.php` (ancora `fiatone.it/traccia/?ref=`); contatore visite: esclusione del titolare e
   indirizzo dei visitatori dietro Cloudflare a posto in Traccia (2.8.7, 2.8.12).
+- **Pannello (23/12/2026)**, da fare quando torna SFTP: portare in `admin_comune.php` la nuova «Da dove arrivano» di Traccia 2.8.13, così vale anche per Lito.
 
 - **Fiatone**: sostituire le foto del sito con 6-8 foto vere di gare podistiche (oggi ciclismo, nuoto, equitazione);
   togliere dal server i file non più usati; ripulire il CSS non usato. Prima gara coperta registrata: Vignola, 05/12/2026
@@ -89,6 +90,7 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 23/12/2026 — **Traccia 2.8.13**: «Da dove arrivano» ridisegnata nel pannello, per ora solo in Traccia (file comuni fermi senza SFTP). (Traccia `7356abb`)
 - 23/12/2026 — **Traccia 2.8.12**: dietro Cloudflare l'hosting passa già l'indirizzo vero dei visitatori (verificato dal vivo); tolto il codice della 2.8.8. Vale anche per `visite.php` del comune: nessuna modifica.
 - 23/12/2026 — **Cronologia di fiatone-comune riscritta** dal commit del 19/12 in poi (scelta di Daniele): corretto l'autore di un commit, file identici. Le copie locali vanno riallineate a `origin/main` (niente merge con la vecchia cronologia).
 - 23/12/2026 — **Traccia 2.8.9**: colori (Rosa acceso non disponibile, Giallo ufficiale Bambu). Solo Traccia.
