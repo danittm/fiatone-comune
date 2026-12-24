@@ -91,6 +91,7 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 24/12/2026 — **Traccia 2.10.5**: le pagine aperte su fiatone.it/traccia passano a tracciarun.it (pannello escluso). I link a fiatone.it/traccia ancora presenti in Fiatone e Lito quindi funzionano; si cambiano quando torna SFTP.
 - 24/12/2026 — **Traccia 2.10.4: prezzi con la spedizione compresa** (scelta di Daniele): pulsanti, idee e barra mostrano 39,80 / 44,80 / 49,80 €; voci separate solo nel riepilogo, importi invariati. Lito resta «+ spedizione in Italia» (`REGOLE_COMUNI.md` sez. 2) finché non riprende il lavoro: valutare allora la stessa scelta. Con la 2.10.3 corretti codici sconto, omaggi e inserto. Commit Traccia 0f7cbf5, 1878420.
 - 24/12/2026 — **Traccia 2.10.0: sito nuovo principale** (scelta di Daniele): percorso a passi, gare in elenco senza GPX, regali nel nuovo percorso, testi legali e guida nuovi; via il marchio Fiatone dalle pagine. La home di prima resta nel pannello (Impostazioni → Versione del sito). Pannello, casella degli ordini e Instagram ancora con il nome Fiatone. Regole comuni sez. 2 e 8. Lito e Fiatone: niente da fare per ora, prenderanno le migliorie più avanti.
 - 23/12/2026 — **Traccia 2.8.14**: contatto pubblico info@tracciarun.it in testi, pagine legali, email e PDF. Lito e Fiatone restano su info@fiatone.it. Ricezione verificata; gli ordini arrivano ancora a info@fiatone.it. (Traccia `60ae057`; regole comuni sez. 3)
