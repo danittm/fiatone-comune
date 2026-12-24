@@ -91,6 +91,7 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 24/12/2026 — **Traccia 2.10.0: sito nuovo principale** (scelta di Daniele): percorso a passi, gare in elenco senza GPX, regali nel nuovo percorso, testi legali e guida nuovi; via il marchio Fiatone dalle pagine. La home di prima resta nel pannello (Impostazioni → Versione del sito). Pannello, casella degli ordini e Instagram ancora con il nome Fiatone. Regole comuni sez. 2 e 8. Lito e Fiatone: niente da fare per ora, prenderanno le migliorie più avanti.
 - 23/12/2026 — **Traccia 2.8.14**: contatto pubblico info@tracciarun.it in testi, pagine legali, email e PDF. Lito e Fiatone restano su info@fiatone.it. Ricezione verificata; gli ordini arrivano ancora a info@fiatone.it. (Traccia `60ae057`; regole comuni sez. 3)
 - 23/12/2026 — **Traccia 2.8.13**: «Da dove arrivano» ridisegnata nel pannello, per ora solo in Traccia (file comuni fermi senza SFTP). (Traccia `7356abb`)
 - 23/12/2026 — **Traccia 2.8.12**: dietro Cloudflare l'hosting passa già l'indirizzo vero dei visitatori (verificato dal vivo); tolto il codice della 2.8.8. Vale anche per `visite.php` del comune: nessuna modifica.

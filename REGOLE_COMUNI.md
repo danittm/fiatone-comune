@@ -49,7 +49,7 @@ va spostata in `common.css`.
 
 ## 2. Aspetto e comunicazione (da tenere uguali a mano)
 
-- Marchio: icona + nome in Archivo Black + "by fiatone.it" (Lito "Lito", Traccia "traccia"): regole complete nella sezione 8.
+- Marchio: icona + nome in Archivo Black; "by fiatone.it" solo per Lito, Traccia non lo usa più dal 24/12/2026: regole complete nella sezione 8.
 - Struttura della home: topbar (Come funziona, prodotto, Domande, pulsante "Crea il tuo/la tua") → hero (eyebrow,
   titolo su due righe con punto finale, testo, prezzo "+ spedizione in Italia", pulsante scuro + pulsante contorno,
   nota modalità pagamento, timbro "STAMPATO/A IN 3D ✳") → racconto allo scorrimento → banner di Natale → Come funziona (3 card 01-02-03) →
@@ -58,7 +58,7 @@ va spostata in `common.css`.
 - Titoli di sezione: eyebrow in maiuscoletto + titolo con una parola in `<em>` (arancione).
 - Tono: italiano, diretto, seconda persona, frasi brevi; niente promesse o numeri non confermati; niente recensioni inventate.
 - Immagini di persone solo con consenso; immagini illustrative dichiarate come tali.
-- Barra «famiglia» (tutti e tre i siti, `famiglia.css`): striscia nera sottile (34 px) in cima alla home, sopra l'intestazione,
+- Barra «famiglia» (Lito e Fiatone; tolta da Traccia il 24/12/2026, `famiglia.css`): striscia nera sottile (34 px) in cima alla home, sopra l'intestazione,
   con Fiatone · Traccia · Lito; la voce del sito corrente è bianca (`aria-current="page"`). Scorre via con la pagina
   (in fiatone.it la barra di navigazione fissa scende di 34 px solo in cima). Il markup è uguale nei tre siti (commento in testa
   a `famiglia.css`). **Interruttore Lito**: finché Lito è in Sandbox il suo link è nascosto negli altri siti da una regola di
@@ -182,7 +182,7 @@ va spostata in `common.css`.
 
 ## 8. Marchio comune (Fiatone, Lito, Traccia)
 
-Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia sono prodotti "by fiatone.it".
+Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito è un prodotto "by fiatone.it". Traccia dal 24/12/2026 è un marchio a sé: solo "traccia", senza "by fiatone.it" né link a Fiatone (decisione di Daniele).
 - Carattere: **Archivo Black** (font OFL) per nomi e iniziali; Archivo 500 per "by fiatone.it".
 - Colori: arancione `#FF5A1F` (solo per i simboli del logo), nero `#0B0B0C`, grigio `#5F6670` per "by fiatone.it"
   (`#A9AFB8` su fondo scuro). L'arancione più scuro dei siti (`--accent` in `common.css`) resta per pulsanti e testi:
@@ -248,3 +248,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito e Traccia so
 - 16/12/2026 — Contatore visite senza cookie in tutti e tre i siti (sezioni 1 e 4), numeri nell'«Andamento» dei pannelli; fiatone.it nel pannello di Traccia. Google Analytics rimandato. Decisione di Daniele.
 - 22/12/2026 — Indirizzo pubblico di Traccia: `tracciarun.it` (testi visibili `www.tracciarun.it`), servito da Cloudflare; i file restano in `/www/traccia/` e il pannello su `fiatone.it/traccia/admin/`. Decisione di Daniele. Lito e Fiatone restano su fiatone.it.
 - 23/12/2026 — Contatto pubblico di Traccia: info@tracciarun.it (sezione 3). Lito e Fiatone restano su info@fiatone.it. Decisione di Daniele.
+- 24/12/2026 — Traccia si stacca dal marchio Fiatone: sulle sue pagine niente più "by fiatone.it", barra «famiglia» e link a Fiatone; email e PayPal firmano «Traccia» (sezioni 2 e 8). Nuova home di Traccia (`public/nuovo/`), con quella di prima sempre disponibile dal pannello. Per ora si lavora solo su Traccia: Lito e Fiatone restano come sono e prenderanno le migliorie più avanti. Decisioni di Daniele.
