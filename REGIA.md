@@ -28,6 +28,7 @@ Parole che indicano il progetto:
 
 ## Lavori aperti (sintesi, dettagli nei file di stato; aggiornata il 23/12/2026)
 
+- **Traccia, gestione articoli (25/12/2026)**: Daniele prova la copia dal pannello e decide se attivarla; prima servono i suoi ok ai testi delle condizioni. Dettagli in `traccia/STATO.md`.
 - **Pubblicazione (tutti)**: SFTP disabilitato da Register.it dal 21/12/2026. Lito e Fiatone non si possono pubblicare finché
   non torna; Traccia usa una procedura provvisoria (dettagli in `traccia/STATO.md`). Al ritorno: SFTP in tutti e tre, poi
   togliere la nota da `REGOLE_COMUNI.md` sez. 5. Fino ad allora evitare modifiche ai file comuni che vanno online.
@@ -91,6 +92,7 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 25/12/2026 — **Traccia 2.11.0: gestione articoli nel pannello** (commit 6d9abb0): cosa mostrare, prezzi, offerte e copia di prova del sito, non ancora attiva per i clienti. Lito: nessuna modifica; se servirà anche lì, il modello è `traccia/public/api/_negozio.php`.
 - 24/12/2026 — **Traccia 2.10.5**: le pagine aperte su fiatone.it/traccia passano a tracciarun.it (pannello escluso). I link a fiatone.it/traccia ancora presenti in Fiatone e Lito quindi funzionano; si cambiano quando torna SFTP.
 - 24/12/2026 — **Traccia 2.10.4: prezzi con la spedizione compresa** (scelta di Daniele): pulsanti, idee e barra mostrano 39,80 / 44,80 / 49,80 €; voci separate solo nel riepilogo, importi invariati. Lito resta «+ spedizione in Italia» (`REGOLE_COMUNI.md` sez. 2) finché non riprende il lavoro: valutare allora la stessa scelta. Con la 2.10.3 corretti codici sconto, omaggi e inserto. Commit Traccia 0f7cbf5, 1878420.
 - 24/12/2026 — **Traccia 2.10.0: sito nuovo principale** (scelta di Daniele): percorso a passi, gare in elenco senza GPX, regali nel nuovo percorso, testi legali e guida nuovi; via il marchio Fiatone dalle pagine. La home di prima resta nel pannello (Impostazioni → Versione del sito). Pannello, casella degli ordini e Instagram ancora con il nome Fiatone. Regole comuni sez. 2 e 8. Lito e Fiatone: niente da fare per ora, prenderanno le migliorie più avanti.
