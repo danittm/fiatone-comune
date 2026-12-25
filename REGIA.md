@@ -92,6 +92,7 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 25/12/2026 — **Traccia 2.13.0 e 2.14.0, copia di prova**: codice sconto sempre visibile, offerta di prova di Natale (−10%, 25/12–06/01), mattonelle medagliere + Cresta, Cresta pronta a prezzo più basso di quella personalizzata. Non attivo per i clienti. Lito: nessuna modifica.
 - 25/12/2026 — **Traccia 2.12.0: carrello e Cresta (porta pettorali) nella copia di prova** (commit 19cf271): più pezzi con una spedizione sola, Cresta abbinata al medagliere. Non attivo per i clienti. Lito: nessuna modifica.
 - 25/12/2026 — **Traccia 2.11.0: gestione articoli nel pannello** (commit 6d9abb0): cosa mostrare, prezzi, offerte e copia di prova del sito, non ancora attiva per i clienti. Lito: nessuna modifica; se servirà anche lì, il modello è `traccia/public/api/_negozio.php`.
 - 24/12/2026 — **Traccia 2.10.5**: le pagine aperte su fiatone.it/traccia passano a tracciarun.it (pannello escluso). I link a fiatone.it/traccia ancora presenti in Fiatone e Lito quindi funzionano; si cambiano quando torna SFTP.
