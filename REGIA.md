@@ -92,6 +92,7 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 25/12/2026 — **Traccia 2.19.0 e 2.20.0**: avviso del tempo sbagliato secondo distanza e salita (anche sito pubblico); nella copia di prova il profilo delle gare si può distendere su medagliere e Cresta. Lito: nessuna modifica.
 - 25/12/2026 — **Traccia 2.16.0 e 2.17.0, copia di prova**: icona del carrello, niente pulsanti sovrapposti, proposte abbinate nel carrello e fino al pagamento. Lito: nessuna modifica.
 - 25/12/2026 — **Traccia 2.15.0, copia di prova**: vetrina unica (Traccia, Cresta, coppie) con anteprime che si aprono; i codici con spedizione gratuita non tolgono la spedizione già compresa nel prezzo. Lito: nessuna modifica.
 - 25/12/2026 — **Traccia 2.13.0 e 2.14.0, copia di prova**: codice sconto sempre visibile, offerta di prova di Natale (−10%, 25/12–06/01), mattonelle medagliere + Cresta, Cresta pronta a prezzo più basso di quella personalizzata. Non attivo per i clienti. Lito: nessuna modifica.
