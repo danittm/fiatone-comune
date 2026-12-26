@@ -2,7 +2,7 @@
 // Parti comuni dei pannelli di Lito e Traccia (fonte: danittm/fiatone-comune/admin_comune.php).
 // Copia identica in public/_admin_comune.php dei siti con pannello: non modificarla lì.
 // admin.js.php e admin.css.php del pannello (protetti dal link segreto) la includono con admin_common_js() e
-// admin_common_css(). Aperto da solo, questo file non stampa nulla.
+// admin_common_css(); admin/index.php la include per admin_menu(). Aperto da solo, questo file non stampa nulla.
 
 /** Scheda «Andamento»: riquadri con i numeri e grafici a barre di ordini, incassi e stati; sotto, le visite. */
 function admin_common_js(): string {
@@ -202,7 +202,89 @@ window.AdminBulk = (() => {
   const clear = () => picked.clear();
   return {row, wire, clear};
 })();
+/* Menu e riquadri richiudibili (comuni a Lito e Traccia): window.AdminPanel.
+   Ogni .card con un <h2> come primo figlio parte chiusa; aprendone una si chiudono le altre della pagina. Il contenuto resta nella
+   pagina (è solo nascosto), quindi campi e pulsanti funzionano come sempre. Attributi del riquadro: data-s = riassunto accanto al
+   titolo, data-open = aperto all'arrivo, data-keep = da chiuso si riduce ma resta attivo (configuratore 3D), data-k = nome fisso.
+   Dopo un salvataggio la pagina si ridisegna e resta aperto quello di prima; cambiando pagina si riparte da capo. */
+window.AdminPanel = (() => {
+  const app = document.querySelector("#app"), all = s => [...document.querySelectorAll(s)];
+  let key, last; // key undefined: appena arrivati; "": chiusi tutti; altrimenti il riquadro aperto
+  const set = (card, on) => { card.classList.toggle("open", on); card.querySelector(".fb")?.setAttribute("aria-expanded", String(on)); };
+  function fold() {
+    app.querySelectorAll(".card").forEach(card => {
+      const h = card.firstElementChild;
+      if (h?.tagName !== "H2" || h.querySelector(".fb") || card.matches(".nextact") || card.parentElement.closest(".card")) return;
+      const fresh = !card.classList.contains("fold"), b = document.createElement("button");
+      b.type = "button"; b.className = "fb";
+      card.dataset.k ||= h.textContent.replace(/\(.*?\)/g, "").trim();
+      const t = document.createElement("span"); t.className = "ft"; t.append(...h.childNodes); b.append(t);
+      if (card.dataset.s) { const x = document.createElement("span"); x.className = "fs"; x.textContent = card.dataset.s; b.append(x); }
+      h.append(b); card.classList.add("fold");
+      b.onclick = () => toggle(card);
+      set(card, fresh ? !card.hidden && (key === undefined ? "open" in card.dataset : key === card.dataset.k) : card.classList.contains("open"));
+    });
+  }
+  function toggle(card, on = !card.classList.contains("open")) {
+    const b = card.querySelector(".fb"), top = b.getBoundingClientRect().top;
+    app.querySelectorAll(".card.fold").forEach(x => set(x, x === card && on));
+    key = on ? card.dataset.k : "";
+    scrollBy(0, b.getBoundingClientRect().top - top); // il titolo toccato resta sotto il dito anche se sopra si chiude qualcosa
+  }
+  /** Apre il riquadro che contiene l'elemento e ci porta la pagina. Nel testo: <a href="#" data-openfold="selettore">. */
+  function open(el) {
+    fold();
+    const card = el?.closest(".card.fold"); if (!card) return;
+    toggle(card, true); card.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  /** Riquadro da trovare aperto al prossimo ridisegno. */
+  const remember = k => { key = k; };
+  /** Evidenzia la pagina nel menu e mostra quelle del suo gruppo (se è una sola, niente seconda riga). */
+  function page(here) {
+    const links = all("#subnav a"), group = links.find(a => a.getAttribute("href") === "#" + here)?.dataset.g;
+    links.forEach(a => { a.hidden = a.dataset.g !== group; a.classList.toggle("on", a.getAttribute("href") === "#" + here); });
+    document.querySelector("#subnav").hidden = links.filter(a => !a.hidden).length < 2;
+    all("[data-group]").forEach(a => a.classList.toggle("on", a.dataset.group === group));
+    if (last !== location.hash) { last = location.hash; key = undefined; }
+  }
+  /** Numero accanto alla pagina e, sommato, accanto al suo gruppo. */
+  function badge(sel, n) {
+    const b = document.querySelector(sel); if (!b) return; b.textContent = n; b.hidden = !n;
+    const g = b.closest("a").dataset.g, tot = all(`#subnav a[data-g="${g}"] .badge`).reduce((t, x) => t + (+x.textContent || 0), 0);
+    all(`[data-group="${g}"] .badge`).forEach(x => { x.textContent = tot; x.hidden = !tot; });
+  }
+  const show = on => all("#top, #bottomnav").forEach(x => { x.hidden = !on; });
+  // un campo obbligatorio vuoto dentro un riquadro chiuso: si apre, altrimenti il salvataggio si fermerebbe senza dire perché
+  app.addEventListener("invalid", e => { if (e.target.form?.querySelector(":invalid") === e.target && !e.target.closest(".card.fold")?.classList.contains("open")) open(e.target); }, true);
+  app.addEventListener("click", e => { const a = e.target.closest("[data-openfold]"); if (a) { e.preventDefault(); open(app.querySelector(a.dataset.openfold)); } });
+  new MutationObserver(fold).observe(app, {childList:true, subtree:true});
+  return {open, remember, page, badge, show};
+})();
 JS;
+}
+
+/** Menu del pannello: intestazione con voci e pagine del gruppo, più la barra bassa del telefono.
+    $groups: [[icona, voce, [indirizzo => nome | [nome, id del contatore]]], …]; la voce porta alla prima pagina del gruppo. */
+function admin_menu(string $name, array $groups): string {
+    $badge = ' <span class="badge" hidden></span>';
+    $pills = $bottom = $sub = '';
+    foreach ($groups as $g => [$icon, $label, $pages]) {
+        $attr = ' href="' . array_key_first($pages) . '" data-group="' . $g . '"';
+        $pills .= "<a$attr><span class=\"ic\">$icon</span>$label$badge</a>";
+        $bottom .= "<a$attr><b>$icon</b>$label$badge</a>";
+        foreach ($pages as $href => $page) {
+            [$text, $id] = is_array($page) ? $page : [$page, ''];
+            $sub .= '<a href="' . $href . '" data-g="' . $g . '"' . ($href[0] === '#' ? '' : ' target="_blank" rel="noopener"') . ' hidden>' . $text
+                . ($id === '' ? '' : ' <span id="' . $id . '" class="badge" hidden></span>') . '</a>';
+        }
+    }
+    return '<header id="top" hidden>
+  <div class="brandrow"><b>' . $name . ' <small>ordini</small></b><button id="logout" class="link" type="button">Esci</button></div>
+  <nav class="pills" aria-label="Sezioni pannello">' . $pills . '</nav>
+  <nav id="subnav" aria-label="Pagine della sezione" hidden>' . $sub . '</nav>
+</header>
+<nav id="bottomnav" hidden aria-label="Sezioni pannello">' . $bottom . '</nav>
+';
 }
 
 /** Stile della scheda «Andamento» e della barra di caricamento: usa i colori del pannello (--or, --line, --mute). */
@@ -231,6 +313,15 @@ function admin_common_css(): string {
 .thumb{width:52px;height:52px;border-radius:6px;object-fit:cover;background:var(--line);display:block}
 @media(max-width:600px){.list a.with-thumb{grid-template-columns:52px minmax(0,1fr) auto}.list a.with-thumb .c1{grid-column:2/-1}.list a.with-thumb .thumb{grid-row:span 2}}
 .tag[data-ico]::before{content:attr(data-ico);margin-right:4px}
+/* righe compatte degli elenchi: una riga per informazione, etichette mai in colonna che schiaccia il testo */
+.grow-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.grow-tags{display:inline-flex;gap:6px;flex-wrap:wrap}
+.grow-who{display:block;margin-top:2px;font-size:16px;overflow-wrap:anywhere}
+.grow-meta{display:block;margin-top:1px;font-size:13px;overflow-wrap:anywhere}
+#rows a.orow,.list a.crow{display:block;padding:10px 4px}
+.orow-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.orow-top .thumb{width:44px;height:44px;flex:none}
+.orow-top .grow-tags{margin-left:auto;justify-content:flex-end}
 /* elenco ordini: selezione multipla (annulla, archivia) */
 .list .pick{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}.list .pick:last-child{border:0}
 .list .pick>a{flex:1;min-width:0;border:0}.list .pick>input.sel{width:20px;height:20px;margin:0 2px;flex:none;accent-color:var(--or)}
@@ -241,5 +332,73 @@ function admin_common_css(): string {
 .ch-grp summary::-webkit-details-marker{display:none}.ch-grp summary span::before{content:"▸ ";color:var(--mute)}.ch-grp[open] summary span::before{content:"▾ "}
 .ch-grp div{padding-left:14px!important;font-size:13px!important}.ch-grp div i{opacity:.6}
 .vis-site{margin:22px 0 10px}.vis-pages{font-size:13px;margin-top:10px}.vis-help{margin-top:14px}
+/* menu del pannello e riquadri richiudibili (admin_menu e AdminPanel) */
+#top{max-width:1100px;margin:0 auto;padding:0 14px 7px;position:sticky;top:-51px;z-index:6;background:inherit}
+#top::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--line)}
+.brandrow{display:flex;align-items:baseline;gap:8px;padding:14px 2px 8px}
+.brandrow b{font-size:19px}.brandrow small{color:var(--mute);font-weight:500}
+.brandrow button.link{margin-left:auto;font-weight:600}
+nav.pills{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.pills::-webkit-scrollbar{display:none}
+nav.pills a{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:var(--card);border-radius:99px;padding:7px 13px 7px 8px;box-shadow:0 4px 16px light-dark(#00000014,#00000066);text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;min-height:44px}
+nav.pills a .ic{width:30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:16px;flex:none}
+nav.pills a.on{background:var(--ink);color:var(--card)}
+nav.pills a.on .ic{background:var(--or)}
+nav.pills a:active{transform:scale(.97)}
+.panel-version{padding:18px 16px 28px;text-align:center;font-size:13px;color:var(--mute,#6b6b6b)}
+#bottomnav{display:none}
+@media(max-width:760px){
+ #app{padding-bottom:104px}
+ .panel-version{padding-bottom:104px}
+ #bottomnav{position:fixed;left:10px;right:10px;bottom:10px;z-index:8;display:flex;background:var(--ink);color:var(--card);border-radius:20px;padding:8px 4px;box-shadow:0 6px 24px #0004}
+ #bottomnav[hidden]{display:none!important}
+ #bottomnav a{flex:1;text-align:center;text-decoration:none;font-size:11px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:14px}
+ #bottomnav a b{font-size:20px;line-height:1.1}
+ #bottomnav a:active{background:#ffffff26}
+ #toast{bottom:92px}
+}
+#subnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:2px 2px 8px;padding:4px;border-radius:12px;background:var(--card);border:1px solid var(--line);width:fit-content;max-width:100%}
+#subnav::-webkit-scrollbar{display:none}
+#subnav a{flex:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:9px;text-decoration:none;font-weight:600;font-size:14px;color:var(--mute)}
+#subnav a.on{background:var(--ink);color:var(--card)}
+.card.fold{padding:0 14px;margin-bottom:8px}
+.card.fold>h2{margin:0;font-size:16px}
+.card.fold.open{padding-bottom:14px}
+.card.fold.open>h2{margin-bottom:6px}
+.card.fold:not(.open):not([data-keep])>:not(:first-child){display:none!important}
+.card.fold[data-keep]:not(.open)>:not(:first-child){height:0;margin:0;padding:0;overflow:hidden;visibility:hidden}
+.fb{display:flex;width:100%;min-height:48px;padding:6px 0;gap:10px;justify-content:flex-start;border:0;border-radius:8px;background:none;color:inherit;font:inherit;font-weight:700;text-align:left}
+.ft{flex:none;max-width:75%}
+.fs{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;font-size:13px;font-weight:500;color:var(--mute)}
+.fb::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 0 auto;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.fb:has(.fs)::after{margin-left:0}
+.open>h2>.fb::after{transform:translateY(2px) rotate(225deg)}
+.fb:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.card.fold{scroll-margin-top:130px}
+.grid:has(>.card.fold),.grid:has(>div>.card.fold){gap:0 12px}
+.card.fold .card{padding:0;border:0;margin:0 0 16px;background:none}
+.card.fold .tile{padding:9px 11px;border-top-width:3px}.card.fold .tiles{gap:8px}
+.wide{grid-column:1/-1}
+@media(prefers-reduced-motion:reduce){.fb::after{transition:none}}
+@media(max-width:760px){
+ nav.pills{display:none}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-10px;padding-right:10px}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+ #bottomnav a{position:relative}#bottomnav a.on{background:#ffffff26;font-weight:700}
+ #bottomnav .badge{position:absolute;top:2px;left:calc(50% + 8px)}
+ .card.fold{padding:0 12px;scroll-margin-top:76px}
+}
+@media(max-width:760px) and (prefers-color-scheme:dark){#bottomnav a.on{background:#00000022}}
+/* scheda ordine: tappe e prossima azione */
+.flowstep{display:flex;gap:4px;list-style:none;margin:14px 0;padding:0}
+.flowstep li{flex:1 1 0;text-align:center;color:var(--mute);font-size:11px;position:relative}
+.flowstep i{display:flex;align-items:center;justify-content:center;width:42px;height:42px;margin:0 auto 4px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-style:normal;font-size:18px;position:relative;z-index:1}
+.flowstep li:not(:last-child)::after{content:"";position:absolute;top:21px;left:calc(50% + 24px);right:calc(-50% + 24px);height:3px;background:var(--line);border-radius:2px}
+.flowstep li.done{color:var(--ink)}
+.flowstep li.done i{background:#1f8a3b;border-color:#1f8a3b;color:#fff;font-weight:800}
+.flowstep li.done:not(:last-child)::after{background:#1f8a3b}
+.flowstep li.now{color:var(--ink);font-weight:700}
+.flowstep li.now i{border-color:var(--or);box-shadow:0 0 0 4px light-dark(#ffe3d3,#3a2415)}
+.nextact{border:2px solid var(--or)}
+.bigbtn{width:100%;min-height:56px;font-size:17px;border-radius:14px}
 CSS;
 }

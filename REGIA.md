@@ -92,6 +92,7 @@ prossimi passi di ciascuno e in "Lavori aperti" qui sopra.
 ## Registro dei cambiamenti trasversali
 
 Dal più recente. Una riga per cambiamento, con i progetti toccati e i commit.
+- 26/12/2026 — **Pannelli allineati: Lito 0.9.0 e Traccia 2.24.1**: menu compatto e riquadri richiudibili (uno aperto alla volta) nel comune, `admin_comune.php`. In Lito anche tappe e «Prossima azione» nella scheda ordine. Le prossime migliorie al pannello di Traccia si portano anche in Lito.
 - 25/12/2026 — **Traccia 2.21.1 attiva**: carrello e gestione articoli online dalle 16:59, attivati da Daniele; Cresta spenta fino alla prova di stampa (28/12). Lito: nessuna modifica.
 - 25/12/2026 — **Traccia 2.19.0 e 2.20.0**: avviso del tempo sbagliato secondo distanza e salita (anche sito pubblico); nella copia di prova il profilo delle gare si può distendere su medagliere e Cresta. Lito: nessuna modifica.
 - 25/12/2026 — **Traccia 2.16.0 e 2.17.0, copia di prova**: icona del carrello, niente pulsanti sovrapposti, proposte abbinate nel carrello e fino al pagamento. Lito: nessuna modifica.

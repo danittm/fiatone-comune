@@ -36,7 +36,7 @@ Rete di sicurezza automatica, in ciascun sito:
 | `REGOLE_COMUNI.md` | `REGOLE_COMUNI.md` | queste regole |
 | `famiglia.css` | `public/famiglia.css` (tutti e tre i siti, anche il principale) | barra «famiglia» in cima alla home: link agli altri due siti e interruttore del link a Lito (sezione 2) |
 | `admin_gate.php` | `public/_admin_gate.php` (solo Lito e Traccia, i siti con `public/admin`) | link segreto del pannello e schede «Lito \| Traccia» (sezione 4) |
-| `admin_comune.php` | `public/_admin_comune.php` (solo Lito e Traccia) | parti comuni del pannello: scheda «Andamento» (grafici), miniature e selezione multipla dell'elenco, incluse da `admin.js.php` e `admin.css.php` (sezione 4). Dopo ogni modifica aumentare il `?v=` di `admin.js.php` e `admin.css.php` in `public/admin/index.php` di Lito e Traccia: il browser li tiene in memoria per un anno |
+| `admin_comune.php` | `public/_admin_comune.php` (solo Lito e Traccia) | parti comuni del pannello: scheda «Andamento» (grafici), miniature, righe compatte e selezione multipla dell'elenco, menu (`admin_menu()`) e riquadri richiudibili (`AdminPanel`), incluse da `admin/index.php`, `admin.js.php` e `admin.css.php` (sezione 4). Dopo ogni modifica aumentare il `?v=` di `admin.js.php` e `admin.css.php` in `public/admin/index.php` di Lito e Traccia: il browser li tiene in memoria per un anno |
 | `visite.js` | `public/visite.js` (tutti e tre i siti) | contatore visite lato pagina: manda pagina e provenienza (sezione 4) |
 | `visite.php` | `public/_visite.php` (solo Lito e Traccia) | contatore visite lato server: totali del giorno, nessun dato personale salvato (sezione 4) |
 | `headers.php` | `public/_headers.php` | header di sicurezza (HSTS, nosniff, X-Frame-Options, Referrer-Policy, CSP minima, Permissions-Policy) |
@@ -126,6 +126,9 @@ va spostata in `common.css`.
   «fiatone-non-contare», scritto da `admin_comune.php`). Nel pannello le provenienze uguali si accorpano (instagram/instagram.com/ig → Instagram, anonime insieme) e le fonti «prefisso-nome» (`?ref=iginflu-sara`) si raggruppano con il totale. Numeri in «Andamento» → «Visite al sito»; fiatone.it manda le sue
   visite all'API di Traccia (`site=fiatone`) e si vedono nel pannello di Traccia. Privacy (sez. 9 di Lito e Traccia, informativa
   di fiatone.it) con lo stesso testo nella sostanza. Google Analytics no: servirebbero account e banner dei cookie.
+- Pannello compatto e uguale nei due siti: voci principali uguali su computer (in alto) e telefono (barra bassa), con le pagine del
+  gruppo in una seconda riga; in ogni pagina i riquadri partono chiusi con un riassunto accanto al titolo e aprendone uno si chiudono
+  gli altri. Si fa da sé: ogni `.card` con un `<h2>` come primo figlio (attributi `data-s`, `data-open`, `data-keep`, `data-k`).
 - Pannello: nella scheda dell'ordine un registro con tappe spuntate (ricevuto, pagamento, stati fino a consegnato) e
   cronologia completa (stati, email con esito, modifiche o nuove foto). Email al cliente solo a Spedito e Consegnato.
 - Manutenzione automatica (pagamenti incerti, email da ritentare, conservazione dei dati): parte dalle visite
@@ -249,3 +252,4 @@ Un solo sistema per i tre marchi: Fiatone è il marchio madre, Lito è un prodot
 - 22/12/2026 — Indirizzo pubblico di Traccia: `tracciarun.it` (testi visibili `www.tracciarun.it`), servito da Cloudflare; i file restano in `/www/traccia/` e il pannello su `fiatone.it/traccia/admin/`. Decisione di Daniele. Lito e Fiatone restano su fiatone.it.
 - 23/12/2026 — Contatto pubblico di Traccia: info@tracciarun.it (sezione 3). Lito e Fiatone restano su info@fiatone.it. Decisione di Daniele.
 - 24/12/2026 — Traccia si stacca dal marchio Fiatone: sulle sue pagine niente più "by fiatone.it", barra «famiglia» e link a Fiatone; email e PayPal firmano «Traccia» (sezioni 2 e 8). Nuova home di Traccia (`public/nuovo/`), con quella di prima sempre disponibile dal pannello. Per ora si lavora solo su Traccia: Lito e Fiatone restano come sono e prenderanno le migliorie più avanti. Decisioni di Daniele.
+- 26/12/2026 — Pannelli di Lito e Traccia con lo stesso menu e gli stessi riquadri richiudibili, nel codice comune (sezione 4). Daniele vuole il pannello di Lito sempre allineato a quello di Traccia, anche se Lito per ora è in secondo piano.
