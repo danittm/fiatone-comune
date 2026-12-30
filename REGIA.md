@@ -29,7 +29,7 @@ Parole che indicano il progetto:
 ## Lavori aperti (sintesi, dettagli nei file di stato; aggiornata il 23/12/2026)
 
 - **Traccia, gestione articoli, carrello e Cresta (25/12/2026)**: Daniele prova la copia dal pannello e decide se attivarla; prima servono i suoi ok ai testi delle condizioni. Dettagli in `traccia/STATO.md`.
-- **Traccia, portachiavi (30/12/2026)**: nuovo articolo in bozza (2.37.0), solo nella copia di prova; 4,90 € con Traccia o Cresta, stampato all'ordine. Aperti: stampa nella misura nuova, testi da confermare. Pensato anche come gadget per le gare. Dettagli in `traccia/STATO.md`.
+- **Traccia, «Tappa» il portachiavi (30/12/2026)**: nome scelto da Daniele; nuovo articolo in bozza (2.38.0), solo nella copia di prova; 4,90 € con Traccia o Cresta, stampato all'ordine. Aperti: stampa nella misura nuova, testi da confermare, nome da cercare su TMview. Pensato anche come gadget per le gare. Dettagli in `traccia/STATO.md`.
 - **Pubblicazione (tutti)**: SFTP disabilitato da Register.it dal 21/12/2026. Lito e Fiatone non si possono pubblicare finché
   non torna; Traccia usa una procedura provvisoria (dettagli in `traccia/STATO.md`). Al ritorno: SFTP in tutti e tre, poi
   togliere la nota da `REGOLE_COMUNI.md` sez. 5. Fino ad allora evitare modifiche ai file comuni che vanno online.
